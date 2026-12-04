@@ -126,16 +126,25 @@ class StackComposeContractTests(unittest.TestCase):
                 "ai-check",
             },
         )
-        self.assertEqual(config["services"]["backend"]["build"]["context"], str(self.backend))
-        self.assertEqual(config["services"]["frontend"]["build"]["context"], str(self.frontend))
-        self.assertEqual(config["services"]["ai-service"]["build"]["context"], str(self.ai_service))
+        self.assertEqual(
+            config["services"]["backend"]["build"]["context"],
+            str(self.backend.resolve()),
+        )
+        self.assertEqual(
+            config["services"]["frontend"]["build"]["context"],
+            str(self.frontend.resolve()),
+        )
+        self.assertEqual(
+            config["services"]["ai-service"]["build"]["context"],
+            str(self.ai_service.resolve()),
+        )
         self.assertEqual(
             config["services"]["frontend"]["volumes"][0]["source"],
-            str(self.frontend / "src"),
+            str((self.frontend / "src").resolve()),
         )
         self.assertEqual(
             config["services"]["ai-service"]["volumes"][0]["source"],
-            str(self.ai_service / "app"),
+            str((self.ai_service / "app").resolve()),
         )
 
     def test_project_name_and_all_port_overrides_are_preserved(self) -> None:
