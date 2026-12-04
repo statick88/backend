@@ -8,6 +8,12 @@ This repository provides the NestJS backend baseline. It exposes only `GET /heal
 
 It has no API wiring between applications, database, authentication, business APIs, migrations, or other product integrations.
 
+## Startup and module organization
+
+`src/main.ts` bootstraps the root `AppModule`. The root module composes only the health controller in this baseline; domain modules are introduced only when their contracts are approved.
+
+The service resolves `PORT` from the environment. When `PORT` is absent, it starts on port `3000`. This fallback is intentional and is covered by tests, so a missing optional port configuration remains visible in the documented startup behavior without requiring a `.env` file or exposing a secret.
+
 ## Team stack: three sibling repositories
 
 The coordinated stack needs three published repositories checked out as siblings: `frontend`, `backend`, and `ai-service`. The versioned entrypoint is `backend/compose.stack.yaml`; it includes each repository's own `compose.yaml`, so every build context and read-only source mount remains in that repository even when the parent directory is relocated.
