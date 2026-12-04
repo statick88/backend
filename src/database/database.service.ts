@@ -11,6 +11,10 @@ export class DatabaseService implements OnModuleDestroy {
     query_timeout: 3_000,
   });
 
+  constructor() {
+    this.pool.on('error', () => undefined);
+  }
+
   async isReady(): Promise<boolean> {
     try {
       await this.pool.query('SELECT 1');
