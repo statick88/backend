@@ -7,6 +7,8 @@ import { resolveDatabaseUrl } from '../config/database';
 export class DatabaseService implements OnModuleDestroy {
   private readonly pool = new Pool({
     connectionString: resolveDatabaseUrl(process.env.DATABASE_URL),
+    connectionTimeoutMillis: 3_000,
+    query_timeout: 3_000,
   });
 
   async isReady(): Promise<boolean> {
