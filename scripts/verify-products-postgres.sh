@@ -1,0 +1,71 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+project_name="${COMPOSE_PROJECT_NAME:-backend-products-postgres-check}"
+backend_port="${BACKEND_PORT:-13001}"
+base_url="http://127.0.0.1:${backend_port}"
+
+export COMPOSE_DISABLE_ENV_FILE=1
+export BACKEND_PORT="${backend_port}"
+
+docker compose -p "${project_name}" -f compose.yaml up -d --build --wait
+curl --fail --silent --show-error "${base_url}/health" >/dev/null
+
+created="$(curl --fail --silent --show-error --request POST "${base_url}/api/products" --header 'Content-Type: application/json' --data '{"name":"Integration product","category":"Verification"}')"
+product_id="$(printf '%s' "${created}" | node -e '
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const product = JSON.parse(input);
+  if (typeof product.id !== "string" || product.name !== "Integration product" || product.category !== "Verification") process.exit(1);
+  process.stdout.write(product.id);
+});
+')"
+
+curl --fail --silent --show-error "${base_url}/api/products" | node -e '
+const id = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const response = JSON.parse(input);
+  if (!Array.isArray(response.products) || !response.products.some((product) => product.id === id)) process.exit(1);
+});
+' "${product_id}"
+
+curl --fail --silent --show-error "${base_url}/api/products/${product_id}" | node -e '
+const id = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const product = JSON.parse(input);
+  if (product.id !== id || product.name !== "Integration product" || product.category !== "Verification") process.exit(1);
+});
+' "${product_id}"
+
+updated="$(curl --fail --silent --show-error --request PATCH "${base_url}/api/products/${product_id}" --header 'Content-Type: application/json' --data '{"name":"Updated integration product"}')"
+printf '%s' "${updated}" | node -e '
+const id = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const product = JSON.parse(input);
+  if (product.id !== id || product.name !== "Updated integration product" || product.category !== "Verification") process.exit(1);
+});
+' "${product_id}"
+
+curl --fail --silent --show-error "${base_url}/api/products/${product_id}" | node -e '
+const id = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const product = JSON.parse(input);
+  if (product.id !== id || product.name !== "Updated integration product" || product.category !== "Verification") process.exit(1);
+});
+' "${product_id}"
+
+echo "PostgreSQL product API verification passed."

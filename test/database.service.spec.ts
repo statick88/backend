@@ -1,0 +1,36 @@
+jest.mock('pg', () => ({ Pool: jest.fn() }));
+
+import { Pool } from 'pg';
+
+import { DatabaseService } from '../src/database/database.service';
+
+describe('DatabaseService readiness', () => {
+  const originalDatabaseUrl = process.env.DATABASE_URL;
+
+  afterEach(() => {
+    if (originalDatabaseUrl === undefined) {
+      delete process.env.DATABASE_URL;
+    } else {
+      process.env.DATABASE_URL = originalDatabaseUrl;
+    }
+    jest.resetAllMocks();
+  });
+
+  it('reports unavailable when product schema initialization fails despite a working SELECT 1 query', async () => {
+    process.env.DATABASE_URL = 'postgresql://postgres@localhost:5432/backend';
+    const query = jest.fn((statement: string): Promise<{ rows: never[] }> => {
+      if (statement.includes('CREATE TABLE')) {
+        return Promise.reject(new Error('schema initialization failed'));
+      }
+
+      return Promise.resolve({ rows: [] });
+    });
+    const pool = { query, on: jest.fn(), end: jest.fn(() => Promise.resolve()) };
+    jest.mocked(Pool).mockImplementation(() => pool as unknown as Pool);
+    const database = new DatabaseService();
+
+    await database.onModuleInit();
+
+    await expect(database.isReady()).resolves.toBe(false);
+  });
+});

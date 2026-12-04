@@ -1,18 +1,31 @@
 # Backend development baseline
 
-This repository provides the NestJS backend baseline. It exposes only `GET /health`, which returns exactly:
+This repository provides the NestJS backend. It exposes `GET /health`, which returns exactly:
 
 ```json
 {"status":"ok"}
 ```
 
-It has no API wiring between applications, authentication, business APIs, migrations, or other product integrations. Its local Compose environment includes PostgreSQL solely for verified connection and readiness behavior; it does not define a product data model or business API.
+It has no API wiring between applications, authentication, migrations, or other product integrations. Its local Compose environment includes PostgreSQL for verified connection, readiness behavior, and the product catalog schema.
 
 ## Startup and module organization
 
-`src/main.ts` bootstraps the root `AppModule`. The root module composes only the health controller in this baseline; domain modules are introduced only when their contracts are approved.
+`src/main.ts` bootstraps the root `AppModule`, which composes the health and product controllers.
 
 The service resolves `PORT` from the environment. When `PORT` is absent, it starts on port `3000`. This fallback is intentional and is covered by tests, so a missing optional port configuration remains visible in the documented startup behavior without requiring a `.env` file or exposing a secret.
+
+## Product catalog API
+
+The product API is available under `/api/products` and persists products in PostgreSQL.
+
+| Method | Route | Response |
+| --- | --- | --- |
+| `POST` | `/api/products` | `201` with the persisted product |
+| `GET` | `/api/products` | `200` with `{ "products": Product[] }` |
+| `GET` | `/api/products/:id` | `200` with the product |
+| `PATCH` | `/api/products/:id` | `200` with the updated product |
+
+A product has a server-generated UUID `id`, a trimmed required `name` (1–160 characters), and a trimmed required `category` (1–80 characters). `PATCH` accepts at least one of `name` and `category`. Invalid JSON, unsupported fields, invalid values, and non-UUID identifiers return `400`; missing products return `404` using the NestJS default error envelope. There is no delete operation and the API does not include SKU, price, stock, suppliers, images, tax, availability, orders, or logistics.
 
 ## Team stack: three sibling repositories
 
