@@ -6,7 +6,13 @@ This repository provides the NestJS backend baseline. It exposes only `GET /heal
 {"status":"ok"}
 ```
 
-It has no API wiring between applications, database, authentication, business APIs, migrations, or other product integrations.
+It has no API wiring between applications, authentication, business APIs, migrations, or other product integrations. Its local Compose environment includes PostgreSQL solely for verified connection and readiness behavior; it does not define a product data model or business API.
+
+## Startup and module organization
+
+`src/main.ts` bootstraps the root `AppModule`. The root module composes only the health controller in this baseline; domain modules are introduced only when their contracts are approved.
+
+The service resolves `PORT` from the environment. When `PORT` is absent, it starts on port `3000`. This fallback is intentional and is covered by tests, so a missing optional port configuration remains visible in the documented startup behavior without requiring a `.env` file or exposing a secret.
 
 ## Team stack: three sibling repositories
 
@@ -48,7 +54,7 @@ docker compose up --wait --wait-timeout 180
 docker compose down --remove-orphans
 ```
 
-The initial baselines are independently healthy at their own ports: frontend on 4200, backend on 3000 (`/health` returns `{"status":"ok"}`), and ai-service on 8000 (`/health`). This is not application-to-application API integration.
+The initial baselines are independently healthy at their own ports: frontend on 4200, backend on 3000 (`/health` returns `{"status":"ok"}` only while PostgreSQL is reachable; otherwise HTTP 503), and ai-service on 8000 (`/health`). This is not application-to-application API integration.
 
 Alternatively, do not export `COMPOSE_FILE` and name the entrypoint explicitly:
 
@@ -101,7 +107,7 @@ python3 -m unittest tests/test_compose_contract.py
 COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml run --build --rm --no-deps backend-check
 ```
 
-`backend-check` has no host mounts and runs ESLint, TypeScript type checks, Jest's HTTP health test, and the Nest build. The stack contract test uses temporary minimal public Compose fixtures, so CI neither checks out private siblings nor uses secrets or write tokens. A full private-sibling integration run is not automatically available to same-repository GitHub Actions.
+`backend-check` has no host mounts and runs ESLint, TypeScript type checks, Jest's HTTP health tests, and the Nest build. It replaces the PostgreSQL provider in HTTP tests, so it requires no external database. The standalone `backend` runtime receives its non-secret internal `DATABASE_URL` from Compose, waits for PostgreSQL health, and exposes readiness through `/health`. PostgreSQL is not published to the host; its local-only Compose configuration uses internal trust authentication and must not be reused outside development. The stack contract test uses temporary minimal public Compose fixtures, so CI neither checks out private siblings nor uses secrets or write tokens. A full private-sibling integration run is not automatically available to same-repository GitHub Actions.
 
 For one standalone runtime, use a unique project and port when needed:
 
