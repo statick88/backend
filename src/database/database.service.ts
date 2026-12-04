@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 
 import { resolveDatabaseUrl } from '../config/database';
+import type { Order } from '../orders/order';
 import type { Product, ProductChanges } from '../products/product';
 
 @Injectable()
@@ -12,7 +13,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     connectionTimeoutMillis: 3_000,
     query_timeout: 3_000,
   });
-  private productSchemaInitialization: Promise<void> | undefined;
+  private schemaInitialization: Promise<void> | undefined;
 
   constructor() {
     this.pool.on('error', () => undefined);
@@ -20,7 +21,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
   async onModuleInit(): Promise<void> {
     try {
-      await this.initializeProductSchema();
+      await this.initializeSchema();
     } catch {
       // Keep the health endpoint available to report database readiness.
     }
@@ -28,7 +29,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
   async isReady(): Promise<boolean> {
     try {
-      await this.initializeProductSchema();
+      await this.initializeSchema();
       await this.pool.query('SELECT 1');
       return true;
     } catch {
@@ -37,7 +38,7 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   }
 
   async createProduct(name: string, category: string): Promise<Product> {
-    await this.initializeProductSchema();
+    await this.initializeSchema();
     const result = await this.pool.query<Product>(
       'INSERT INTO products (id, name, category) VALUES ($1, $2, $3) RETURNING id, name, category',
       [randomUUID(), name, category],
@@ -46,19 +47,19 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
   }
 
   async listProducts(): Promise<Product[]> {
-    await this.initializeProductSchema();
+    await this.initializeSchema();
     const result = await this.pool.query<Product>('SELECT id, name, category FROM products ORDER BY name, id');
     return result.rows;
   }
 
   async findProduct(id: string): Promise<Product | undefined> {
-    await this.initializeProductSchema();
+    await this.initializeSchema();
     const result = await this.pool.query<Product>('SELECT id, name, category FROM products WHERE id = $1', [id]);
     return result.rows[0];
   }
 
   async updateProduct(id: string, changes: ProductChanges): Promise<Product | undefined> {
-    await this.initializeProductSchema();
+    await this.initializeSchema();
     const assignments: string[] = [];
     const values: string[] = [id];
 
@@ -78,27 +79,59 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     return result.rows[0];
   }
 
+  async createOrder(productId: string, quantity: number): Promise<Order> {
+    await this.initializeSchema();
+    const result = await this.pool.query<Order>(
+      'INSERT INTO orders (id, product_id, quantity) VALUES ($1, $2, $3) RETURNING id, product_id AS "productId", quantity',
+      [randomUUID(), productId, quantity],
+    );
+    return result.rows[0];
+  }
+
+  async listOrders(): Promise<Order[]> {
+    await this.initializeSchema();
+    const result = await this.pool.query<Order>('SELECT id, product_id AS "productId", quantity FROM orders ORDER BY id');
+    return result.rows;
+  }
+
+  async findOrder(id: string): Promise<Order | undefined> {
+    await this.initializeSchema();
+    const result = await this.pool.query<Order>(
+      'SELECT id, product_id AS "productId", quantity FROM orders WHERE id = $1',
+      [id],
+    );
+    return result.rows[0];
+  }
+
   async onModuleDestroy(): Promise<void> {
     await this.pool.end();
   }
 
-  private async initializeProductSchema(): Promise<void> {
-    if (this.productSchemaInitialization === undefined) {
-      this.productSchemaInitialization = this.pool
-        .query(`
-          CREATE TABLE IF NOT EXISTS products (
-            id UUID PRIMARY KEY,
-            name VARCHAR(160) NOT NULL CHECK (char_length(btrim(name)) BETWEEN 1 AND 160),
-            category VARCHAR(80) NOT NULL CHECK (char_length(btrim(category)) BETWEEN 1 AND 80)
-          )
-        `)
-        .then(() => undefined)
-        .catch((error: unknown) => {
-          this.productSchemaInitialization = undefined;
-          throw error;
-        });
+  private async initializeSchema(): Promise<void> {
+    if (this.schemaInitialization === undefined) {
+      this.schemaInitialization = this.createSchema().catch((error: unknown) => {
+        this.schemaInitialization = undefined;
+        throw error;
+      });
     }
 
-    await this.productSchemaInitialization;
+    await this.schemaInitialization;
+  }
+
+  private async createSchema(): Promise<void> {
+    await this.pool.query(`
+      CREATE TABLE IF NOT EXISTS products (
+        id UUID PRIMARY KEY,
+        name VARCHAR(160) NOT NULL CHECK (char_length(btrim(name)) BETWEEN 1 AND 160),
+        category VARCHAR(80) NOT NULL CHECK (char_length(btrim(category)) BETWEEN 1 AND 80)
+      )
+    `);
+    await this.pool.query(`
+      CREATE TABLE IF NOT EXISTS orders (
+        id UUID PRIMARY KEY,
+        product_id UUID NOT NULL REFERENCES products(id),
+        quantity INTEGER NOT NULL CHECK (quantity > 0)
+      )
+    `);
   }
 }
