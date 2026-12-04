@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 
 import { resolveDatabaseUrl } from '../config/database';
+import type { Distribution, DistributionStatus } from '../distributions/distribution';
 import type { Order } from '../orders/order';
 import type { Product, ProductChanges } from '../products/product';
 
@@ -103,6 +104,45 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
     return result.rows[0];
   }
 
+  async createDistribution(orderId: string): Promise<Distribution> {
+    await this.initializeSchema();
+    const result = await this.pool.query<Distribution>(
+      'INSERT INTO distributions (id, order_id, status) VALUES ($1, $2, $3) RETURNING id, order_id AS "orderId", status',
+      [randomUUID(), orderId, 'pending'],
+    );
+    return result.rows[0];
+  }
+
+  async listDistributions(): Promise<Distribution[]> {
+    await this.initializeSchema();
+    const result = await this.pool.query<Distribution>(
+      'SELECT id, order_id AS "orderId", status FROM distributions ORDER BY id',
+    );
+    return result.rows;
+  }
+
+  async findDistribution(id: string): Promise<Distribution | undefined> {
+    await this.initializeSchema();
+    const result = await this.pool.query<Distribution>(
+      'SELECT id, order_id AS "orderId", status FROM distributions WHERE id = $1',
+      [id],
+    );
+    return result.rows[0];
+  }
+
+  async updateDistribution(id: string, status: DistributionStatus): Promise<Distribution | undefined> {
+    await this.initializeSchema();
+    const result = await this.pool.query<Distribution>(
+      `UPDATE distributions
+       SET status = $2
+       WHERE id = $1
+         AND ((status = 'pending' AND $2 = 'in_transit') OR (status = 'in_transit' AND $2 = 'delivered'))
+       RETURNING id, order_id AS "orderId", status`,
+      [id, status],
+    );
+    return result.rows[0];
+  }
+
   async onModuleDestroy(): Promise<void> {
     await this.pool.end();
   }
@@ -131,6 +171,13 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
         id UUID PRIMARY KEY,
         product_id UUID NOT NULL REFERENCES products(id),
         quantity INTEGER NOT NULL CHECK (quantity > 0)
+      )
+    `);
+    await this.pool.query(`
+      CREATE TABLE IF NOT EXISTS distributions (
+        id UUID PRIMARY KEY,
+        order_id UUID NOT NULL REFERENCES orders(id),
+        status VARCHAR(20) NOT NULL CHECK (status IN ('pending', 'in_transit', 'delivered'))
       )
     `);
   }

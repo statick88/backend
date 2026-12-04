@@ -104,4 +104,53 @@ process.stdin.on("end", () => {
 });
 ' "${order_id}" "${product_id}"
 
-echo "PostgreSQL product and order API verification passed."
+created_distribution="$(curl --fail --silent --show-error --request POST "${base_url}/api/distributions" --header 'Content-Type: application/json' --data "{\"orderId\":\"${order_id}\"}")"
+distribution_id="$(printf '%s' "${created_distribution}" | node -e '
+const orderId = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const distribution = JSON.parse(input);
+  if (typeof distribution.id !== "string" || distribution.orderId !== orderId || distribution.status !== "pending") process.exit(1);
+  process.stdout.write(distribution.id);
+});
+' "${order_id}")"
+
+curl --fail --silent --show-error "${base_url}/api/distributions/${distribution_id}" | node -e '
+const id = process.argv[1];
+const orderId = process.argv[2];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const distribution = JSON.parse(input);
+  if (distribution.id !== id || distribution.orderId !== orderId || distribution.status !== "pending") process.exit(1);
+});
+' "${distribution_id}" "${order_id}"
+
+updated_distribution="$(curl --fail --silent --show-error --request PATCH "${base_url}/api/distributions/${distribution_id}" --header 'Content-Type: application/json' --data '{"status":"in_transit"}')"
+printf '%s' "${updated_distribution}" | node -e '
+const id = process.argv[1];
+const orderId = process.argv[2];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const distribution = JSON.parse(input);
+  if (distribution.id !== id || distribution.orderId !== orderId || distribution.status !== "in_transit") process.exit(1);
+});
+' "${distribution_id}" "${order_id}"
+
+curl --fail --silent --show-error "${base_url}/api/distributions" | node -e '
+const id = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const response = JSON.parse(input);
+  if (!Array.isArray(response.distributions) || !response.distributions.some((distribution) => distribution.id === id && distribution.status === "in_transit")) process.exit(1);
+});
+' "${distribution_id}"
+
+echo "PostgreSQL product, order, and distribution API verification passed."
