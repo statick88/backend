@@ -10,7 +10,7 @@ It has no API wiring between applications, authentication, migrations, or other 
 
 ## Startup and module organization
 
-`src/main.ts` bootstraps the root `AppModule`, which composes the health, product, and order controllers.
+`src/main.ts` bootstraps the root `AppModule`, which composes the health, product, order, and distribution controllers.
 
 The service resolves `PORT` from the environment. When `PORT` is absent, it starts on port `3000`. This fallback is intentional and is covered by tests, so a missing optional port configuration remains visible in the documented startup behavior without requiring a `.env` file or exposing a secret.
 
@@ -38,6 +38,19 @@ The order API is available under `/api/orders` and persists orders in PostgreSQL
 | `GET` | `/api/orders/:id` | `200` with the order |
 
 An order has a server-generated UUID `id`, a required existing product UUID `productId`, and a required positive integer `quantity`. Invalid JSON, missing or unsupported fields, non-UUID identifiers, and invalid quantities return `400`; missing products and orders return `404`. Orders reference products through a PostgreSQL foreign key. There are no customer, address, status, payment, supplier, fulfillment, distribution, inventory-reservation, price, SKU, tax, update, or delete operations. See [the order contract](docs/order-contract.md) for details.
+
+## Distribution API
+
+The distribution API is available under `/api/distributions` and persists distributions in PostgreSQL.
+
+| Method | Route | Response |
+| --- | --- | --- |
+| `POST` | `/api/distributions` | `201` with the persisted distribution |
+| `GET` | `/api/distributions` | `200` with `{ "distributions": Distribution[] }` |
+| `GET` | `/api/distributions/:id` | `200` with the distribution |
+| `PATCH` | `/api/distributions/:id` | `200` with the updated distribution |
+
+A distribution has a server-generated UUID `id`, a required existing order UUID `orderId`, and a `status` of `pending`, `in_transit`, or `delivered`. Creation always starts at `pending`; status can only move from `pending` to `in_transit` and then to `delivered`. Invalid JSON; missing or unsupported fields; non-UUID identifiers; invalid statuses; and backward, same-state, or skipped transitions return `400`. Missing orders and distributions return `404`. Distributions reference orders through a PostgreSQL foreign key. There are no addresses, carriers, tracking codes, locations, dates, recipients, routes, costs, stock, payments, or delete operations. See [the distribution contract](docs/distribution-contract.md) for details.
 
 ## Team stack: three sibling repositories
 
