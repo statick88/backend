@@ -68,4 +68,40 @@ process.stdin.on("end", () => {
 });
 ' "${product_id}"
 
-echo "PostgreSQL product API verification passed."
+created_order="$(curl --fail --silent --show-error --request POST "${base_url}/api/orders" --header 'Content-Type: application/json' --data "{\"productId\":\"${product_id}\",\"quantity\":2}")"
+order_id="$(printf '%s' "${created_order}" | node -e '
+const productId = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const order = JSON.parse(input);
+  if (typeof order.id !== "string" || order.productId !== productId || order.quantity !== 2) process.exit(1);
+  process.stdout.write(order.id);
+});
+' "${product_id}")"
+
+curl --fail --silent --show-error "${base_url}/api/orders" | node -e '
+const id = process.argv[1];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const response = JSON.parse(input);
+  if (!Array.isArray(response.orders) || !response.orders.some((order) => order.id === id)) process.exit(1);
+});
+' "${order_id}"
+
+curl --fail --silent --show-error "${base_url}/api/orders/${order_id}" | node -e '
+const id = process.argv[1];
+const productId = process.argv[2];
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const order = JSON.parse(input);
+  if (order.id !== id || order.productId !== productId || order.quantity !== 2) process.exit(1);
+});
+' "${order_id}" "${product_id}"
+
+echo "PostgreSQL product and order API verification passed."

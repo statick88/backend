@@ -10,7 +10,7 @@ It has no API wiring between applications, authentication, migrations, or other 
 
 ## Startup and module organization
 
-`src/main.ts` bootstraps the root `AppModule`, which composes the health and product controllers.
+`src/main.ts` bootstraps the root `AppModule`, which composes the health, product, and order controllers.
 
 The service resolves `PORT` from the environment. When `PORT` is absent, it starts on port `3000`. This fallback is intentional and is covered by tests, so a missing optional port configuration remains visible in the documented startup behavior without requiring a `.env` file or exposing a secret.
 
@@ -26,6 +26,18 @@ The product API is available under `/api/products` and persists products in Post
 | `PATCH` | `/api/products/:id` | `200` with the updated product |
 
 A product has a server-generated UUID `id`, a trimmed required `name` (1–160 characters), and a trimmed required `category` (1–80 characters). `PATCH` accepts at least one of `name` and `category`. Invalid JSON, unsupported fields, invalid values, and non-UUID identifiers return `400`; missing products return `404` using the NestJS default error envelope. There is no delete operation and the API does not include SKU, price, stock, suppliers, images, tax, availability, orders, or logistics.
+
+## Order API
+
+The order API is available under `/api/orders` and persists orders in PostgreSQL.
+
+| Method | Route | Response |
+| --- | --- | --- |
+| `POST` | `/api/orders` | `201` with the persisted order |
+| `GET` | `/api/orders` | `200` with `{ "orders": Order[] }` |
+| `GET` | `/api/orders/:id` | `200` with the order |
+
+An order has a server-generated UUID `id`, a required existing product UUID `productId`, and a required positive integer `quantity`. Invalid JSON, missing or unsupported fields, non-UUID identifiers, and invalid quantities return `400`; missing products and orders return `404`. Orders reference products through a PostgreSQL foreign key. There are no customer, address, status, payment, supplier, fulfillment, distribution, inventory-reservation, price, SKU, tax, update, or delete operations. See [the order contract](docs/order-contract.md) for details.
 
 ## Team stack: three sibling repositories
 
