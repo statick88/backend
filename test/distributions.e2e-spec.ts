@@ -16,6 +16,7 @@ describe('Distribution endpoints', () => {
   const orderId = '00000000-0000-4000-8000-000000000001';
   const database = {
     isReady: jest.fn<Promise<boolean>, []>(),
+    listOrders: jest.fn((): Promise<Order[]> => Promise.resolve([...orders.values()])),
     findOrder: jest.fn((id: string): Promise<Order | undefined> => Promise.resolve(orders.get(id))),
     createDistribution: jest.fn((requestedOrderId: string): Promise<Distribution> => {
       nextId += 1;
@@ -65,8 +66,26 @@ describe('Distribution endpoints', () => {
     await app.close();
   });
 
+  async function snapshotCollections() {
+    const server = app.getHttpServer() as Server;
+    const ordersResponse = await request(server).get('/api/orders').expect(200);
+    const distributionsResponse = await request(server).get('/api/distributions').expect(200);
+    const orderBody = ordersResponse.body as { orders: Order[] };
+    const distributionBody = distributionsResponse.body as { distributions: Distribution[] };
+
+    return {
+      orders: orderBody.orders,
+      orderCount: orderBody.orders.length,
+      distributions: distributionBody.distributions,
+      distributionCount: distributionBody.distributions.length,
+    };
+  }
+
   it('creates a pending distribution for an existing order and lists and gets it', async () => {
     const server = app.getHttpServer() as Server;
+    const before = await snapshotCollections();
+    expect(before.orderCount).toBe(1);
+    expect(before.distributionCount).toBe(0);
 
     await request(server)
       .post('/api/distributions')
@@ -82,6 +101,12 @@ describe('Distribution endpoints', () => {
       .get('/api/distributions/10000000-0000-4000-8000-000000000001')
       .expect(200)
       .expect({ id: '10000000-0000-4000-8000-000000000001', orderId, status: 'pending' });
+
+    expect(await snapshotCollections()).toEqual({
+      ...before,
+      distributions: [{ id: '10000000-0000-4000-8000-000000000001', orderId, status: 'pending' }],
+      distributionCount: before.distributionCount + 1,
+    });
   });
 
   it('allows only forward status transitions', async () => {
@@ -120,29 +145,56 @@ describe('Distribution endpoints', () => {
   it('rejects malformed, missing, unsupported, and invalid input without persisting distributions', async () => {
     const server = app.getHttpServer() as Server;
 
+    // Keep existing data present so rejected requests cannot silently clear it.
+    await request(server).post('/api/distributions').send({ orderId }).expect(201);
+    const before = await snapshotCollections();
+    expect(before.orderCount).toBe(1);
+    expect(before.distributionCount).toBe(1);
+    const badRequest = { message: 'Bad Request', statusCode: 400 };
+
     for (const body of [{}, { orderId, status: 'pending' }, { orderId: 'not-a-uuid' }, { orderId: 1 }]) {
-      await request(server).post('/api/distributions').send(body).expect(400);
+      await request(server).post('/api/distributions').send(body).expect(400).expect(badRequest);
+      expect(await snapshotCollections()).toEqual(before);
     }
     await request(server).post('/api/distributions').set('Content-Type', 'application/json').send('{').expect(400);
-    expect(distributions.size).toBe(0);
+    expect(await snapshotCollections()).toEqual(before);
 
-    await request(server).post('/api/distributions').send({ orderId }).expect(201);
     const path = '/api/distributions/10000000-0000-4000-8000-000000000001';
     for (const body of [{}, { status: 'pending', orderId }, { status: 'lost' }, { status: 1 }]) {
-      await request(server).patch(path).send(body).expect(400);
+      await request(server).patch(path).send(body).expect(400).expect(badRequest);
+      expect(await snapshotCollections()).toEqual(before);
     }
-    await request(server).get('/api/distributions/not-a-uuid').expect(400);
-    await request(server).patch('/api/distributions/not-a-uuid').send({ status: 'in_transit' }).expect(400);
+    await request(server).get('/api/distributions/not-a-uuid').expect(400).expect(badRequest);
+    expect(await snapshotCollections()).toEqual(before);
+    await request(server).patch('/api/distributions/not-a-uuid').send({ status: 'in_transit' }).expect(400).expect(badRequest);
+    expect(await snapshotCollections()).toEqual(before);
     await request(server).patch(path).set('Content-Type', 'application/json').send('{').expect(400);
+    expect(await snapshotCollections()).toEqual(before);
+
+    // Rejections must not consume the next externally observable identifier.
+    await request(server).post('/api/distributions').send({ orderId }).expect(201)
+      .expect({ id: '10000000-0000-4000-8000-000000000002', orderId, status: 'pending' });
   });
 
   it('returns 404 for absent orders and distributions', async () => {
     const server = app.getHttpServer() as Server;
     const absentId = '00000000-0000-4000-8000-000000000000';
 
-    await request(server).post('/api/distributions').send({ orderId: absentId }).expect(404);
-    await request(server).get(`/api/distributions/${absentId}`).expect(404);
-    await request(server).patch(`/api/distributions/${absentId}`).send({ status: 'in_transit' }).expect(404);
+    await request(server).post('/api/distributions').send({ orderId }).expect(201);
+    const before = await snapshotCollections();
+    expect(before.orderCount).toBe(1);
+    expect(before.distributionCount).toBe(1);
+    const notFound = { message: 'Not Found', statusCode: 404 };
+
+    await request(server).post('/api/distributions').send({ orderId: absentId }).expect(404).expect(notFound);
+    expect(await snapshotCollections()).toEqual(before);
+    await request(server).get(`/api/distributions/${absentId}`).expect(404).expect(notFound);
+    expect(await snapshotCollections()).toEqual(before);
+    await request(server).patch(`/api/distributions/${absentId}`).send({ status: 'in_transit' }).expect(404).expect(notFound);
+    expect(await snapshotCollections()).toEqual(before);
+
+    await request(server).post('/api/distributions').send({ orderId }).expect(201)
+      .expect({ id: '10000000-0000-4000-8000-000000000002', orderId, status: 'pending' });
   });
 
   it('does not expose deletion or unsupported distribution fields', async () => {
