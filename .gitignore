@@ -5,3 +5,6 @@ coverage
 
 # Local AI onboarding instructions; share separately, never commit.
 /AGENTS.md
+
+# Generated local skill discovery index.
+/.atl/

@@ -147,6 +147,8 @@ COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml run --build --rm --no-
 
 `backend-check` has no host mounts and runs ESLint, TypeScript type checks, Jest's HTTP health tests, and the Nest build. It replaces the PostgreSQL provider in HTTP tests, so it requires no external database. The standalone `backend` runtime receives its non-secret internal `DATABASE_URL` from Compose, waits for PostgreSQL health, and exposes readiness through `/health`. PostgreSQL is not published to the host; its local-only Compose configuration uses internal trust authentication and must not be reused outside development. The stack contract test uses temporary minimal public Compose fixtures, so CI neither checks out private siblings nor uses secrets or write tokens. A full private-sibling integration run is not automatically available to same-repository GitHub Actions.
 
+For capability-to-evidence mapping, prerequisites, and the limits of mocked versus real-PostgreSQL checks, see the [test evidence guide](docs/test-evidence.md).
+
 For one standalone runtime, use a unique project and port when needed:
 
 ```bash
@@ -154,6 +156,18 @@ COMPOSE_DISABLE_ENV_FILE=1 BACKEND_PORT=13001 docker compose -p backend-feature-
 curl --fail --silent --show-error http://127.0.0.1:13001/health
 COMPOSE_DISABLE_ENV_FILE=1 docker compose -p backend-feature-a -f compose.yaml down --remove-orphans
 ```
+
+## Backend workflow skills
+
+Project-local runtime skills support issue analysis, bounded verification, and authorized delivery:
+
+```text
+/skill:backend-issue-flow
+/skill:backend-verification
+/skill:backend-delivery-guardrails
+```
+
+Use `/reload` in an active Pi session after these skills are added or changed. The skills defer to this README for public project rules and honor active AGENTS instructions when provided; when instructions conflict with checked artifacts, they report the exact conflict and evidence rather than inventing a baseline or overriding guards.
 
 ## CI and project tracking
 
