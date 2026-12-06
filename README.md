@@ -6,7 +6,7 @@ This repository provides the NestJS backend. It exposes `GET /health`, which ret
 {"status":"ok"}
 ```
 
-It has no API wiring between applications, authentication, migrations, or other product integrations. Its local Compose environment includes PostgreSQL for verified connection, readiness behavior, and the product catalog schema.
+It has no API wiring between applications, authentication, or versioned migrations. Its local Compose environment includes PostgreSQL for connection, readiness behavior, and persistent product, order, and distribution schemas. See the [C4 architecture](docs/architecture/README.md) for system boundaries, container responsibilities, and implemented versus planned relationships.
 
 ## Startup and module organization
 
@@ -56,7 +56,7 @@ A distribution has a server-generated UUID `id`, a required existing order UUID 
 
 The coordinated stack needs three published repositories checked out as siblings: `frontend`, `backend`, and `ai-service`. The versioned entrypoint is `backend/compose.stack.yaml`; it includes each repository's own `compose.yaml`, so every build context and read-only source mount remains in that repository even when the parent directory is relocated.
 
-> **Publication prerequisite:** all three repositories and their Compose files must be published and clone-reachable before this team path is usable. This local preparation does not claim that the upstream repositories or `main` are ready.
+> **Published baseline:** all three repositories provide their Compose files on `main`. Keep sibling clones up to date before using this entrypoint. Coordinated startup does not configure browser-to-backend routing or recommendation inference.
 
 Fork or clone each canonical repository, then place the three clones under one parent directory (replace `statick88` with your fork owner when applicable):
 
