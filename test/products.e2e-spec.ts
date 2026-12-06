@@ -55,6 +55,21 @@ describe('Product endpoints', () => {
     await app.close();
   });
 
+  const badRequest = { message: 'Bad Request', statusCode: 400 };
+
+  async function seedCatalog() {
+    const server = app.getHttpServer() as Server;
+    await request(server).post('/api/products').send({ name: 'Notebook', category: 'Stationery' }).expect(201);
+    const response = await request(server).get('/api/products').expect(200);
+    const catalog = response.body as { products: Product[] };
+    expect(catalog.products).toHaveLength(1);
+    return catalog;
+  }
+
+  async function expectCatalogUnchanged(catalog: { products: Product[] }) {
+    await request(app.getHttpServer() as Server).get('/api/products').expect(200).expect(catalog);
+  }
+
   it('creates a product with a server-generated UUID and persists trimmed supported fields', async () => {
     const server = app.getHttpServer() as Server;
 
@@ -105,6 +120,7 @@ describe('Product endpoints', () => {
 
   it('rejects invalid JSON with the default 400 error envelope', async () => {
     const server = app.getHttpServer() as Server;
+    const before = await seedCatalog();
 
     await request(server)
       .post('/api/products')
@@ -114,17 +130,20 @@ describe('Product endpoints', () => {
       .expect((response) => {
         expect(response.text).toContain('"statusCode":400');
       });
+    await expectCatalogUnchanged(before);
   });
 
   it('rejects unsupported fields without persisting a product', async () => {
     const server = app.getHttpServer() as Server;
 
-    await request(server).post('/api/products').send({ name: 'Notebook', category: 'Stationery', price: 10 }).expect(400);
-    expect(products.size).toBe(0);
+    const before = await seedCatalog();
+    await request(server).post('/api/products').send({ name: 'Notebook', category: 'Stationery', price: 10 }).expect(400).expect(badRequest);
+    await expectCatalogUnchanged(before);
   });
 
   it('rejects missing, blank, non-string, and oversized required field values without persisting a product', async () => {
     const server = app.getHttpServer() as Server;
+    const before = await seedCatalog();
 
     for (const body of [
       { category: 'Stationery' },
@@ -136,10 +155,12 @@ describe('Product endpoints', () => {
       { name: 'Notebook', category: 1 },
       { name: 'Notebook', category: 'a'.repeat(81) },
     ]) {
-      await request(server).post('/api/products').send(body).expect(400);
+      await request(server).post('/api/products').send(body).expect(400).expect(badRequest);
+      await expectCatalogUnchanged(before);
     }
 
-    expect(products.size).toBe(0);
+    await request(server).post('/api/products').send({ name: 'Journal', category: 'Stationery' }).expect(201)
+      .expect({ id: '00000000-0000-4000-8000-000000000002', name: 'Journal', category: 'Stationery' });
   });
 
   it('uses Unicode code-point limits for category values', async () => {
@@ -163,16 +184,18 @@ describe('Product endpoints', () => {
   it('rejects a non-UUID identifier without changing a product', async () => {
     const server = app.getHttpServer() as Server;
 
-    await request(server).patch('/api/products/not-a-uuid').send({ name: 'Journal' }).expect(400);
-    expect(products.size).toBe(0);
+    const before = await seedCatalog();
+    await request(server).patch('/api/products/not-a-uuid').send({ name: 'Journal' }).expect(400).expect(badRequest);
+    await expectCatalogUnchanged(before);
   });
 
   it('requires PATCH to contain at least one supported field and rejects unsupported or invalid updates', async () => {
     const server = app.getHttpServer() as Server;
-    await request(server).post('/api/products').send({ name: 'Notebook', category: 'Stationery' }).expect(201);
+    const before = await seedCatalog();
 
-    for (const body of [{}, { id: '00000000-0000-4000-8000-000000000001' }, { stock: 1 }, { name: ' ' }, { category: 'a'.repeat(81) }]) {
-      await request(server).patch('/api/products/00000000-0000-4000-8000-000000000001').send(body).expect(400);
+    for (const body of [{}, { id: '00000000-0000-4000-8000-000000000001' }, { stock: 1 }, { name: ' ' }, { category: 'a'.repeat(81) }, { name: 'Journal', category: ' ' }]) {
+      await request(server).patch('/api/products/00000000-0000-4000-8000-000000000001').send(body).expect(400).expect(badRequest);
+      await expectCatalogUnchanged(before);
     }
 
     expect(products.get('00000000-0000-4000-8000-000000000001')).toEqual({
@@ -185,8 +208,12 @@ describe('Product endpoints', () => {
   it('returns 404 for an absent product', async () => {
     const server = app.getHttpServer() as Server;
 
-    await request(server).get('/api/products/00000000-0000-4000-8000-000000000000').expect(404);
-    await request(server).patch('/api/products/00000000-0000-4000-8000-000000000000').send({ name: 'Journal' }).expect(404);
+    const before = await seedCatalog();
+    const notFound = { message: 'Not Found', statusCode: 404 };
+    await request(server).get('/api/products/00000000-0000-4000-8000-000000000000').expect(404).expect(notFound);
+    await expectCatalogUnchanged(before);
+    await request(server).patch('/api/products/00000000-0000-4000-8000-000000000000').send({ name: 'Journal' }).expect(404).expect(notFound);
+    await expectCatalogUnchanged(before);
   });
 
   it('does not expose a delete operation', async () => {
