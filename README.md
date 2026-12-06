@@ -155,6 +155,18 @@ curl --fail --silent --show-error http://127.0.0.1:13001/health
 COMPOSE_DISABLE_ENV_FILE=1 docker compose -p backend-feature-a -f compose.yaml down --remove-orphans
 ```
 
+## Backend workflow skills
+
+Project-local runtime skills support issue analysis, bounded verification, and authorized delivery:
+
+```text
+/skill:backend-issue-flow
+/skill:backend-verification
+/skill:backend-delivery-guardrails
+```
+
+Use `/reload` in an active Pi session after these skills are added or changed. The skills defer to this README for public project rules and honor active AGENTS instructions when provided; when instructions conflict with checked artifacts, they report the exact conflict and evidence rather than inventing a baseline or overriding guards.
+
 ## CI and project tracking
 
 The workflow validates standalone Compose configuration, both public Compose contracts, the immutable container checks, and the standalone runtime health endpoint. CI becomes active only after this workflow is published to GitHub; required checks remain a repository ruleset decision.
