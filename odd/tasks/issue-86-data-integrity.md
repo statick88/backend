@@ -10,7 +10,7 @@ S4. Issue acceptance: "La futura migración se valida con datos conocidos sin as
 
 ## Tasks
 T1 | S1-S4 | worker (runtime context backstop, disjoint worktree): edit only docs/data-integrity-catalog.md within scope | done | commit: 537e776a3b674ecd9dd7de5c1191ebf8d0f78255.
-T2 | S1-S4 | parent: structural/focused checks, isolated Compose suite and real PostgreSQL/public HTTP evidence; assess risk | in_progress | commit: 537e776a3b674ecd9dd7de5c1191ebf8d0f78255.
+T2 | S1-S4 | parent: structural/focused checks, isolated Compose suite and real PostgreSQL/public HTTP evidence; assess risk | done | commit: 537e776a3b674ecd9dd7de5c1191ebf8d0f78255.
 T3 | S1 | parent: publish separate PR, exact-head CI, sequential merge/update/revalidation; save Engram archive before clean owned worktree removal | in_progress | commit: final remote receipt under Engram odd/issue-86-data-integrity/tasks.
 
 ## Log
@@ -27,3 +27,5 @@ L7. ParentverificationPASS:45tests/8suites+lint/types/Nestbuild inisolatedCompos
 L8. Implementation work-unit commit: 537e776a3b674ecd9dd7de5c1191ebf8d0f78255. This checkpoint only records verified source ownership; final exact-head CI, merge and cleanup are future facts and will be archived externally in the Engram task mirror before any clean-worktree retirement. Do not infer completed remote delivery from this pre-publication Git snapshot.
 
 L9. PR134 MERGED a50cfb1f3e7c687012d371567803b6f6a039326a at2026-12-07T22:14:00Z after required verify PASS run47931274373 on exact467909bd89ffcff353f464e3f0114b4d001a4ddb. Issue86 integrated origin/main in2fc19c8e594ee3639a1bd6a456824dcde193c858 without conflicts. Catalog now traces the inherited real smoke's three public rejection cases, distinct from forced SQL negatives. T2 reopened for this updated candidate: full Compose/static contracts, actual isolated realPGsmoke, and required CI on the NEW final source head. Prior b33952e CI will not authorize merge.
+
+L10. Revalidation after integration PASS at source2c02ef87e5634fde677ff3bc107d08dc0607a10c: job39 full isolated Docker lint/types/45tests8suites/build exit0;7Composecontract tests exit0;updatedcatalog links/evidencelimits PASS. job40 isolated backend-issue86-01a24 realPGsmoke exit0 with exact3rejections/fullunchangedcollections+counts;health13086 HTTP200 exactly{"status":"ok"}. RDD mode status freshly confirms ON(global),clone-localunset;no switch change. This final log-only checkpoint adds no runtime/test behavior. Requiredverify must still pass on its NEW published head before merge.
