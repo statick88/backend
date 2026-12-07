@@ -9,9 +9,9 @@ S3. Issue acceptance: "El catálogo identifica restricciones de integridad y el 
 S4. Issue acceptance: "La futura migración se valida con datos conocidos sin asumir nombres de tablas o comandos."
 
 ## Tasks
-T1 | S1-S4 | worker (runtime context backstop, disjoint worktree): edit only docs/data-integrity-catalog.md within scope | done | commit: pending.
-T2 | S1-S4 | parent: structural/focused checks, isolated Compose suite and real PostgreSQL/public HTTP evidence; assess risk | done | commit: pending.
-T3 | S1 | parent: publish separate PR, exact-head CI, sequential merge/update/revalidation; save Engram archive before clean owned worktree removal | pending | commit: pending.
+T1 | S1-S4 | worker (runtime context backstop, disjoint worktree): edit only docs/data-integrity-catalog.md within scope | done | commit: 537e776a3b674ecd9dd7de5c1191ebf8d0f78255.
+T2 | S1-S4 | parent: structural/focused checks, isolated Compose suite and real PostgreSQL/public HTTP evidence; assess risk | done | commit: 537e776a3b674ecd9dd7de5c1191ebf8d0f78255.
+T3 | S1 | parent: publish separate PR, exact-head CI, sequential merge/update/revalidation; save Engram archive before clean owned worktree removal | in_progress | commit: final remote receipt under Engram odd/issue-86-data-integrity/tasks.
 
 ## Log
 L1. User: "ahora vamos a empezar un ciclo de tomar las issues paralelas y a proceder con el trabajo ncecesario"
@@ -23,3 +23,5 @@ L5. The blocked Archify diagram worktree and all its staged artifacts remain unt
 L6. Worker mxdta3gi-e-tugc wrote112-linecatalog,structurallinks/provenancechecksPASS. Parent DDL spotcheck matches exact3tabledefinitions; tightened concretePK/FKnull/typefixtures,unparseablequantityvsintegercoercion,andremovedambiguous63-new-caseswording. No current migration-run/forced-SQL evidence claimed. job34 running isolated fullbaselinechecks. Risk:none(initial, documentation-only); futuremigrationstillunavailable,notinvented.
 
 L7. ParentverificationPASS:45tests/8suites+lint/types/Nestbuild inisolatedCompose (job33for63,job34for86),7/7ComposecontractPythonchecksperbranch. #63liveisolatedPGsmokejob32PASSexact3rejectbodies/statusesandallpublicsnapshots/countsunchanged;health13063 HTTP200 {"status":"ok"}. #86DDLspotcheck+locallinks/constraints/evidencelimitsPASS. NativeASSESS invocationforeachcandidatewasrejectedbytoolwithoutstructuredresult;errorreasonwasnotpreservedbywrapperserialization. AssessmentUNAVAILABLE,NOapprovednativeverdictorlineageclaimed,noSTART/reset/recovery/RDDswitchchangeorretry. Actualdiffonlytestassertions/docs,notstartup/API/schema/sharedconsumercontract,soRisk:none;independenthigh-riskverifiernottriggered. GitHubmainprotectionstrictverify,enforce_admins=true;defaultmainconfirmed. EveryrequiredremoteCIgatewillstillrun. Publishedissueclosure/Projectsnotauthorized;PRsRefs-only.
+
+L8. Implementation work-unit commit: 537e776a3b674ecd9dd7de5c1191ebf8d0f78255. This checkpoint only records verified source ownership; final exact-head CI, merge and cleanup are future facts and will be archived externally in the Engram task mirror before any clean-worktree retirement. Do not infer completed remote delivery from this pre-publication Git snapshot.
