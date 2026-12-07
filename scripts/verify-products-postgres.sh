@@ -11,6 +11,98 @@ export BACKEND_PORT="${backend_port}"
 docker compose -p "${project_name}" -f compose.yaml up -d --build --wait
 curl --fail --silent --show-error "${base_url}/health" >/dev/null
 
+snapshot_collections() {
+  local products orders distributions
+
+  if ! products="$(curl --fail --silent --show-error "${base_url}/api/products")"; then
+    return 1
+  fi
+  if ! orders="$(curl --fail --silent --show-error "${base_url}/api/orders")"; then
+    return 1
+  fi
+  if ! distributions="$(curl --fail --silent --show-error "${base_url}/api/distributions")"; then
+    return 1
+  fi
+
+  printf '%s\n%s\n%s' "${products}" "${orders}" "${distributions}" | node -e '
+const assert = require("node:assert/strict");
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const [productsResponse, ordersResponse, distributionsResponse] = input.split("\n");
+  const products = JSON.parse(productsResponse);
+  const orders = JSON.parse(ordersResponse);
+  const distributions = JSON.parse(distributionsResponse);
+  assert.ok(Array.isArray(products.products));
+  assert.ok(Array.isArray(orders.orders));
+  assert.ok(Array.isArray(distributions.distributions));
+  process.stdout.write(JSON.stringify({
+    products: products.products,
+    productCount: products.products.length,
+    orders: orders.orders,
+    orderCount: orders.orders.length,
+    distributions: distributions.distributions,
+    distributionCount: distributions.distributions.length,
+  }));
+});
+'
+}
+
+expect_response() {
+  local expected_status="$1"
+  local expected_body="$2"
+  local response
+  shift 2
+
+  if ! response="$(curl --silent --show-error --write-out $'\n%{http_code}' "$@")"; then
+    return 1
+  fi
+
+  printf '%s' "${response}" | node -e '
+const assert = require("node:assert/strict");
+const expectedStatus = process.argv[1];
+const expectedBody = JSON.parse(process.argv[2]);
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const separator = input.lastIndexOf("\n");
+  assert.notStrictEqual(separator, -1);
+  assert.strictEqual(input.slice(separator + 1), expectedStatus);
+  assert.deepStrictEqual(JSON.parse(input.slice(0, separator)), expectedBody);
+});
+' "${expected_status}" "${expected_body}"
+}
+
+assert_rejection_leaves_collections_unchanged() {
+  local before after
+  local expected_status="$1"
+  local expected_body="$2"
+  shift 2
+
+  if ! before="$(snapshot_collections)"; then
+    return 1
+  fi
+  if ! expect_response "${expected_status}" "${expected_body}" "$@"; then
+    return 1
+  fi
+  if ! after="$(snapshot_collections)"; then
+    return 1
+  fi
+
+  printf '%s\0%s' "${before}" "${after}" | node -e '
+const assert = require("node:assert/strict");
+let input = "";
+process.stdin.setEncoding("utf8");
+process.stdin.on("data", (chunk) => { input += chunk; });
+process.stdin.on("end", () => {
+  const [before, after] = input.split("\0");
+  assert.deepStrictEqual(JSON.parse(after), JSON.parse(before));
+});
+'
+}
+
 created="$(curl --fail --silent --show-error --request POST "${base_url}/api/products" --header 'Content-Type: application/json' --data '{"name":"Integration product","category":"Verification"}')"
 product_id="$(printf '%s' "${created}" | node -e '
 let input = "";
@@ -128,6 +220,16 @@ process.stdin.on("end", () => {
   if (distribution.id !== id || distribution.orderId !== orderId || distribution.status !== "pending") process.exit(1);
 });
 ' "${distribution_id}" "${order_id}"
+
+assert_rejection_leaves_collections_unchanged 400 '{"message":"Bad Request","statusCode":400}' \
+  --request POST "${base_url}/api/products" --header 'Content-Type: application/json' \
+  --data '{"name":" ","category":"Verification"}'
+assert_rejection_leaves_collections_unchanged 404 '{"message":"Not Found","statusCode":404}' \
+  --request POST "${base_url}/api/orders" --header 'Content-Type: application/json' \
+  --data '{"productId":"00000000-0000-4000-8000-000000000000","quantity":1}'
+assert_rejection_leaves_collections_unchanged 400 '{"message":"Bad Request","statusCode":400}' \
+  --request PATCH "${base_url}/api/distributions/${distribution_id}" --header 'Content-Type: application/json' \
+  --data '{"status":"delivered"}'
 
 updated_distribution="$(curl --fail --silent --show-error --request PATCH "${base_url}/api/distributions/${distribution_id}" --header 'Content-Type: application/json' --data '{"status":"in_transit"}')"
 printf '%s' "${updated_distribution}" | node -e '
