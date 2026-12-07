@@ -147,7 +147,7 @@ COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml run --build --rm --no-
 
 `backend-check` has no host mounts and runs ESLint, TypeScript type checks, Jest's HTTP health tests, and the Nest build. It replaces the PostgreSQL provider in HTTP tests, so it requires no external database. The standalone `backend` runtime receives its non-secret internal `DATABASE_URL` from Compose, waits for PostgreSQL health, and exposes readiness through `/health`. PostgreSQL is not published to the host; its local-only Compose configuration uses internal trust authentication and must not be reused outside development. The stack contract test uses temporary minimal public Compose fixtures, so CI neither checks out private siblings nor uses secrets or write tokens. A full private-sibling integration run is not automatically available to same-repository GitHub Actions.
 
-For capability-to-evidence mapping, prerequisites, and the limits of mocked versus real-PostgreSQL checks, see the [test evidence guide](docs/test-evidence.md).
+For capability-to-evidence mapping, prerequisites, and the limits of mocked versus real-PostgreSQL checks, see the [test evidence guide](docs/test-evidence.md). Dependency acquisition and lockfile controls are defined in the [dependency security policy](docs/dependency-security-policy.md).
 
 For one standalone runtime, use a unique project and port when needed:
 
