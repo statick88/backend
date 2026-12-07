@@ -86,9 +86,11 @@ The existing real-PostgreSQL smoke, `npm run test:products:postgres`, follows a
 valid product → order → distribution path and reads those records through HTTP;
 it also updates the product and moves the distribution to `in_transit`. Its
 committed script is [`scripts/verify-products-postgres.sh`](../scripts/verify-products-postgres.sh).
-It does not establish the catalog's SQL-level negative fixtures, all transitions,
-fixed fixture IDs, or forced SQL failures. Public rejection checks, when added,
-remain distinct from deliberately injecting invalid SQL.
+It also checks a blank product name (`400`), an absent product reference (`404`),
+and a skipped distribution transition (`400`), comparing all three public
+collections and their derived counts before and after each rejection.
+These real-backend checks do not establish the catalog's SQL-level negative
+fixtures, all transitions, fixed fixture IDs, or deliberately forced SQL failures.
 
 ## Future migration verification plan (not executed)
 
