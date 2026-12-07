@@ -3,11 +3,11 @@ FROM node:22.23.5-bookworm-slim AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN npm ci --ignore-scripts
 
 FROM deps AS check
 
-COPY eslint.config.mjs jest.config.ts nest-cli.json tsconfig.json tsconfig.build.json ./
+COPY Dockerfile eslint.config.mjs jest.config.ts nest-cli.json tsconfig.json tsconfig.build.json ./
 COPY src ./src
 COPY test ./test
 
