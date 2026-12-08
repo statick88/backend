@@ -9,9 +9,9 @@ S3. Acceptance: "Cada duda de requisito registra fuente prevista, decisión pend
 S4. Acceptance: "El registro no convierte una respuesta pendiente en funcionalidad autorizada ni asigna responsables o fechas."
 
 ## Tasks
-T1 | S1-S4 | parent inline: bounded independent domain-documentation change, preserve existing approved/pending distinctions | done | commit: pending.
-T2 | S1-S4 | parent: full structural/spec checks, local-link preservation and native ASSESS; no fake RED for passive docs | in_progress | commit: pending.
-T3 | S1 | parent: separate exact-head CI/PR, sequential protected merge/sync, Engram ACK before owned clean published worktree retirement | pending | commit: pending.
+T1 | S1-S4 | parent inline: bounded independent domain-documentation change, preserve existing approved/pending distinctions | done | commit: eba189d0e278438f28f5ed2d288ed6a56b1621cb.
+T2 | S1-S4 | parent: full structural/spec checks, local-link preservation and native ASSESS; no fake RED for passive docs | done | commit: eba189d0e278438f28f5ed2d288ed6a56b1621cb.
+T3 | S1 | parent: separate exact-head CI/PR, sequential protected merge/sync, Engram ACK before owned clean published worktree retirement | in_progress | commit: pending.
 
 ## Log
 L1. User: "continuemos con algunos issues adicoinales en paralelo"
@@ -21,3 +21,5 @@ L4. Passive docs have no meaningful executable RED. Parent must check S1-S4, sou
 L5. Separate disjoint worktrees/PRs,79mergefirst then49sync/revalidate/finalexactheadCI. No automatic issue/Projects changes. Full specs/commit/CI/merge receipt ACK before plain retirement of clean published own worktrees; preserve branches/images/volumes/primaryoldbranch/cache/unrelatedreviewtree/blockedArchifyoriginalbytes andoldexternal scratch. No local app needed for doc-only change.
 
 L6. Parent authored only docs/requirements-register.md. S1-S4 structural/source checks and whitespace PASS; seven doubts each have planned source/pending decision/affected capability/status, allPENDIENTE; exact original RF/RNF/doubt/owner text and change rule byte-identical. Existing missing local targets github-project-context.md and calva-y-calva-product-contract-proposal.md unchanged, zero new broken links; do not claim all inherited links resolve. Passive documentation has no meaningful executable RED; none invented. Native ASSESS/publication/CI/merge/retirement remain pending.
+
+L7. Source work unit eba189d0e278438f28f5ed2d288ed6a56b1621cb observed. Native ASSESS PASSIVE/non_executable_only, reviewDuefalse, structuralReadbackOnly; no separate verifier/tests/START required. Parent S1-S4 readback/structural/local-link preservation/whitespace checks PASS with inherited missing references explicitly disclosed for79. Publication/exact-head CI/protected merge/retirement remain pending; no future receipts asserted.
