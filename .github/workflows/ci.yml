@@ -49,10 +49,6 @@ jobs:
         run: |
           set -o pipefail
           bash scripts/verify-products-postgres.sh 2>&1 | tee ci-evidence/postgres/smoke.log
-      - name: Controlled failure evidence probe (temporary)
-        run: |
-          printf '%s\n' 'Controlled evidence probe: exit42 after successful PostgreSQL smoke.'
-          exit 42
       - name: Show runtime logs on failure
         if: failure()
         env:
