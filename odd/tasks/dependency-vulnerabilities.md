@@ -1,5 +1,5 @@
 # Dependency vulnerability remediation
-Scope: fix the four observed npm advisories across every locked copy; enforce bounded dependency zero-trust controls without changing business APIs or inventing authentication.
+Scope: fix all five identified npm advisories across every locked copy; enforce bounded dependency zero-trust controls without changing business APIs or inventing authentication.
 Branch: fix/dependency-vulnerabilities; base5a76316cfd1f371835e94446645a97815e0e02bb; preserve existing primary/cache/diagram/review worktrees.
 
 ## Specs
@@ -9,8 +9,8 @@ S2. User policy phrase: "0 trust como politica"
 ## Tasks
 T1 | S1-S2 | worker via context backstop: add advisory and dependency-provenance/install-policy regression gates plus policy documentation; parent observes RED before dependency/build changes | done | commit: dfa7b4675023f268c7714c451cb234767e7cf3f1.
 T2 | S1-S2 | parent controlled acquisition + same worker: smallest compatible parent updates/scoped overrides, regenerated lockfile, disable automatic npm lifecycle scripts; no unrelated upgrades | done | commit: dfa7b4675023f268c7714c451cb234767e7cf3f1.
-T3 | S1-S2 | parent sandboxed focused/full checks + independent verifier (Risk5), native ASSESS escalation and exact offered review/consent when due | in_progress | commit: pending.
-T4 | S1-S2 | parent protected delivery/CI when authorized, exact-head confirmation, Engram receipt ACK before clean merged task-worktree/resource retirement | pending | commit: pending.
+T3 | S1-S2 | parent sandboxed focused/full checks + independent verifier (Risk5), native ASSESS escalation and exact offered review/consent when due | done | commit: 31adf97cd5aec50aba9d18a7580fd3574f8209d6.
+T4 | S1-S2 | parent protected delivery/CI when authorized, exact-head confirmation, Engram receipt ACK before clean merged task-worktree/resource retirement | done | commit: c1e3b063f65689ca5e4c22236fc2b1d5087d21be.
 
 ## Log
 L1. User: "corrige las vulnerabilidades, 0 trust como politica"
@@ -31,3 +31,6 @@ L12. Finalselfverificationjob55 exit0:7focusedsecuritygatesPASS;lint/typecheckPA
 L13. Independent verifier mxdwb312-k-cj64 PASS S1/S2, no blockers. One isolated coverage probe exit0,52/52tests9suites;installedglob14.0.6/minimatch11.0.10matchlock. Staticwholegraph5GHSA scans0affectedcopies,600lockedentriescanonicalregistry/SRI,Node22compatible,productionversions/URLs/SRIunchanged,only!Dockerfilecontextadditionprivateexclusionsintact. Coverage exercisesIstanbul/test-excludecrossmajorcompatibility. Optionaladditionaltestadvisorynotrequired/adopted(noextraunrequestedcases). Parentfullcheck/auditjob55alreadyPASS. Nativeoutsideviewstillpending;thispre-reviewGitcheckpointdoesnotclaimfutureconsent/CI/merge. Post-freezeauthority/CI/merge/cleanupfactswillbeexternalEngramreceipts.
 
 L14. Cohesive security work-unit commit dfa7b4675023f268c7714c451cb234767e7cf3f1 contains all dependency/build-policy changes, regression tests and documentation. Fullcandidate927difflines include629generatedlocklines and298otherlines;no sourcecompressedtolimitreview. This log-only checkpoint records that source ownership before native committed-range freeze against5a76316cfd1f371835e94446645a97815e0e02bb;no furtherunrelatedsourcechangesauthorizedinsidefrozenreview. Finalnative/remote/cleanupfactsarchivedexternallyratherthaninventedinthissnapshot.
+
+L15. User follow-up: "corrigamos los warning de una vez". Corrected the final scope count from four initial alerts to all five identified advisories and reconciled the completed T3/T4 states with the delivery receipts. Historical L1-L14 entries remain unchanged: they describe the evidence available at their respective checkpoints.
+L16. Closure confirmed before this documentation-only follow-up: PR136 merged as c1e3b063f65689ca5e4c22236fc2b1d5087d21be after required verify run47947348990 passed on source31adf97cd5aec50aba9d18a7580fd3574f8209d6; automatic main CI run47949283985 also passed. Native risk/readability/reliability review was approved and its exact acknowledgement consumed authority. The independent verifier passed S1/S2 with52coverage tests; local lint/types/build and52tests passed. The public npm audit including development reported0known advisories; GitHub reported0openalerts and original alerts2/4/5/8fixed with no dismissals. Engram1641 acknowledged the full receipt and owned-helper manifest before cleanupjob63 removed only the clean merged task worktree and its15verified helper/cache files. This follow-up does not reopen that review, change runtime/CI/security policy, suppress warnings, or rewrite the historical record.
