@@ -46,6 +46,26 @@ La investigación pública disponible identifica a la entidad como comercio/dist
 | D-06 | Autenticación, autorización, privacidad, retención, auditoría, respaldos, disponibilidad y rendimiento. | Patrocinador del proyecto para prioridad; líder técnico/seguridad para especificación y pruebas. |
 | D-07 | Enrutamiento y despliegue same-origin entre navegador y backend. | Liderazgo técnico de frontend, backend e infraestructura. |
 
+## Registro de validación de las dudas — #79
+
+Las fuentes de esta matriz son **previstas y todavía no aportadas como validación**. Cada decisión sigue pendiente; una implementación técnica no confirma por sí sola reglas comerciales, permisos, datos o aceptación empresarial. El [contexto C4](architecture/c4-context.md) respalda las capacidades de alto nivel, no las respuestas a estas dudas.
+
+La tabla anterior se conserva como antecedente, incluidas sus referencias de validación. Esta ampliación **no asigna responsables ni fechas**, no crea obligaciones nominales y no convierte una fuente prevista en evidencia recibida.
+
+| Duda | Fuente prevista, no acreditada como recibida | Decisión pendiente | Capacidad que quedaría afectada y trazabilidad | Estado de validación |
+|---|---|---|---|---|
+| D-01 | Catálogo y reglas de inventario documentados y autorizados para su uso en el proyecto, en una versión verificable. | Confirmar qué información y operaciones de inventario representan el negocio, sin deducirlas del catálogo técnico. | Inventarios y catálogo; RF-01, con impacto en las asociaciones de RNF-02. | PENDIENTE; no autoriza stock, movimientos ni reglas comerciales. |
+| D-02 | Descripción validada del proceso de pedidos y sus reglas, con referencia que pueda contrastarse. | Confirmar el significado comercial del pedido y sus condiciones, sin asumir pagos, reservas o cancelaciones. | Pedidos; RF-02 y sus relaciones de RNF-02. | PENDIENTE; no modifica el contrato técnico existente. |
+| D-03 | Descripción y evidencia autorizada del proceso de despacho/distribución, identificables por versión. | Confirmar el significado operativo de los estados y las excepciones logísticas. | Distribución y su presentación; RF-03/RF-05 y relaciones de RNF-02. | PENDIENTE; la secuencia técnica no acredita la operación logística real. |
+| D-04 | Catálogo de indicadores aprobado y documentación de sus definiciones, fuentes y unidades. | Confirmar cuáles indicadores pueden mostrarse y qué evidencia sustenta su interpretación; no derivar fórmulas nuevas. | Indicadores e inteligencia de negocios; RF-06. | PENDIENTE; no autoriza métricas, cálculos ni datasets. |
+| D-05 | Contrato backend–IA validado y documentación autorizada de datos, significado de la recomendación y evaluación. | Confirmar entradas, respuestas, errores y condiciones de evaluación del servicio antes de afirmar integración o resultado de negocio. | Recomendaciones; RF-04/RF-07, RNF-03/RNF-06. | PENDIENTE; no selecciona modelo, transporte ni contrato ejecutable. |
+| D-06 | Necesidades de acceso y condiciones de seguridad/operación validadas mediante una decisión verificable, sin recopilar credenciales ni datos privados. | Confirmar límites por actor y condiciones de privacidad, retención, auditoría, respaldo, disponibilidad y rendimiento. | Acceso y operación transversal de las cinco capacidades; RNF-01/RNF-04/RNF-05 y asignaciones individuales aún desconocidas. | PENDIENTE; no concede permisos ni elige mecanismos o umbrales. |
+| D-07 | Decisión documentada de enrutamiento/despliegue y evidencia de un recorrido entre interfaz y backend bajo esa decisión. | Confirmar cómo se satisface same-origin y cómo se verificará la comunicación, sin asumir proxy ni CORS. | Interacción interfaz–backend de las capacidades; RF-05/RF-07 y RNF-07. | PENDIENTE; no afirma que exista un despliegue integrado. |
+
+Los identificadores RF/RNF ubican el impacto de cada duda; no cambian sus textos ni estados. Las siete filas conservan las preguntas originales y no añaden capacidades. Las fuentes previstas deberán poder aportarse por un canal autorizado, sin acceder a sistemas privados ni inventar datos de la empresa.
+
+Una duda solo puede resolverse al conservar una fuente contrastable y la decisión explícita que responda la pregunta. Registrar esa evidencia no equivale por sí solo a aprobar funcionalidades; rige el criterio de cambio siguiente. Los enlaces heredados o las referencias a otros repositorios no sustituyen esa validación.
+
 ## Criterio de cambio
 
 Un requisito de negocio pendiente solo podrá cambiar de estado cuando su responsable aporte una fuente o decisión verificable. Hasta entonces, se conserva como duda y no autoriza cambios de reglas comerciales, métricas, analítica ni automatización.
