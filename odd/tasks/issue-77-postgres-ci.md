@@ -10,7 +10,7 @@ S4. Acceptance: "Verifica una operación válida y un fallo de integridad o cone
 S5. Acceptance: "La evidencia de fallo permanece disponible para comentarios o sugerencias de remediación."
 
 ## Tasks
-T1 | S1-S5 | worker via context backstop: implement only .github/workflows/ci.yml, tests/test_ci_workflow_contract.py, docs/test-evidence.md, with meaningful RED before behavior change or explicit passive-doc exception | done | commit: pending.
+T1 | S1-S5 | worker via context backstop: implement only .github/workflows/ci.yml, tests/test_ci_workflow_contract.py, docs/test-evidence.md, with meaningful RED before behavior change or explicit passive-doc exception | done | commit: 255a6ba802c8e14b92e3f7a088643ef99d462c60.
 T2 | S1-S5 | parent: proportionate checks, source risk assessment, independent verification only for named high-risk item; native outside review if reviewDue | in_progress | commit: pending.
 T3 | S1 | parent: separate PR, exact-head CI, sequential protected merge/update/revalidation; Engram ACK before retiring clean published merged own worktree | pending | commit: pending.
 
@@ -24,3 +24,5 @@ L6. #115 four scenarios are planned quality validation, not observed metrics or 
 L7. Prefer merging115 passive documentation first; then update77 against newmain, revalidate final CI source, independent verifier and offered native review BEFORE protected merge. No runtime delivery/publishing from workers. Archive full scope/commit/CI/native receipts and confirm Engram save before removing only proven own helpers/clean merged worktrees; keep branches/volumes/images, primarycache/oldbranch, detachedreviewtree and blocked Archifydiagram.
 
 L8. Worker mxebcwhr-n-1agt implemented3stdlibCIworkflowcontracttests; REDbeforeworkflowchange3failed(2failures1error),GREEN3/3 thenfull10/10 inclprevious7. Parent spotcheck/rerun10/10PASS;whitespacePASS. AddedPGsmokeinsideexistingrequiredverify withsameuniqueproject/port;failurestderr/service-tail80logsandimmutablepinnedartifact7dayretention;cleanupalways/alloldchecksretained. Parent correctedartifactnametoincluderun/attempt(preserveeachfailure)andmkdirfailurelogdirevenearlyjobfailure;testsasserttheseandsmokeinsideactualverifyblock. No API/schema/lock/dependency/script edits. NativeActions execution/controlledfailedartifactproof/independent/nativeoutsideview stillpending;noall-ACcompletionclaim.
+
+L9. Stable CI implementation committed255a6ba802c8e14b92e3f7a088643ef99d462c60. A clearly named temporary CI-only exit42 step was added AFTER the actual persistence smoke and BEFORE failure evidence capture/upload to observe failed-job artifact retention. This diagnostic head is not final, not merge-ready, and must not be frozen/reviewed as final. No API/source/data/schema/credentials touched. Remove probe only after observing exact failed run/artifact, then sync115/main and complete finalGREEN+independent/nativeverification. No native START yet.
