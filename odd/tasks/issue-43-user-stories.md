@@ -9,9 +9,9 @@ S3. Acceptance: "Cada historia expresa actor, capacidad aprobada y resultado obs
 S4. Acceptance: "Las historias excluyen fidelización y cualquier capacidad fuera de las ocho épicas."
 
 ## Tasks
-T1 | S1-S4 | parent inline: author bounded independent document from pinned C4/requirements sources, no invented permissions/contracts | done | commit: pending.
-T2 | S1-S4 | parent: structural/spec/local-link checks and native ASSESS; no fake RED for passive docs | in_progress | commit: pending.
-T3 | S1 | parent: exact-head protected sequential delivery, full Engram ACK and owned clean worktree retirement | pending | commit: pending.
+T1 | S1-S4 | parent inline: author bounded independent document from pinned C4/requirements sources, no invented permissions/contracts | done | commit: e2a90ca6ea3ae1c77e0e43d2f46dd8adc7d08c3c.
+T2 | S1-S4 | parent: structural/spec/local-link checks and native ASSESS; no fake RED for passive docs | done | commit: e2a90ca6ea3ae1c77e0e43d2f46dd8adc7d08c3c.
+T3 | S1 | parent: exact-head protected sequential delivery, full Engram ACK and owned clean worktree retirement | in_progress | commit: pending.
 
 ## Log
 L1. User: "continuemos con algunos issues adicoinales en paralelo"
@@ -21,3 +21,5 @@ L4. Passive domain-analysis documentation follows existing Spanish C4/requiremen
 L5. Separate branches/worktrees/PRs; merge sequentially, synchronize/revalidate second against changed main and require exact-head CI. No automatic issue/Projects changes. Engram full receipts ACK before retiring only clean published merged own worktrees; preserve branches/images/volumes/unrelated resources. Forecast below400 authored lines per feature, single-PR work units, no runtime change.
 
 L6. Parent authored docs/user-stories.md only, following Spanish domain-analysis sources. Structural/spec S1-S4 readback PASS; 7 local links resolved; all three contextual actors and five C4 capabilities present. Five histories each have actor, capability, observable outcome, evidence, status and limits; inventory technical subset/IA/BI gaps and no loyalty expansion explicit. Whitespace PASS. No code/runtime/test changes and no meaningful executable RED. Native assessment and actual CI/merge/retirement remain pending.
+
+L7. Source work unit e2a90ca6ea3ae1c77e0e43d2f46dd8adc7d08c3c observed. Native ASSESS passive/non_executable_only, reviewDuefalse, structuralReadbackOnly; no extra verifier/tests/START required. Parent full source readback and S1-S4/local-link/whitespace checks already PASS. Publication/exact-head CI/protected merge/retirement still pending; no future receipt claimed.
