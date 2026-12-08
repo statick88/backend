@@ -12,8 +12,8 @@ S6. Acceptance: "Analizar antipatrones plausibles del diseño y registrar cómo 
 S7. Acceptance: "Registrar decisiones y compromisos en ADR u otro formato versionado y enlazarlos con C4/UML."
 
 ## Tasks
-T1 | S1-S7 | parent inline from bounded explorer map: implement only docs/architecture/quality-evaluation.md, with meaningful RED before behavior change or explicit passive-doc exception | done | commit: pending.
-T2 | S1-S7 | parent: proportionate checks, source risk assessment, independent verification only for named high-risk item; native outside review if reviewDue | done | commit: pending.
+T1 | S1-S7 | parent inline from bounded explorer map: implement only docs/architecture/quality-evaluation.md, with meaningful RED before behavior change or explicit passive-doc exception | done | commit: 364ce794b7a26be549d83c45d999194400758526.
+T2 | S1-S7 | parent: proportionate checks, source risk assessment, independent verification only for named high-risk item; native outside review if reviewDue | done | commit: 364ce794b7a26be549d83c45d999194400758526.
 T3 | S1 | parent: separate PR, exact-head CI, sequential protected merge/update/revalidation; Engram ACK before retiring clean published merged own worktree | in_progress | commit: pending.
 
 ## Log
@@ -26,3 +26,5 @@ L6. #115 four scenarios are planned quality validation, not observed metrics or 
 L7. Prefer merging115 passive documentation first; then update77 against newmain, revalidate final CI source, independent verifier and offered native review BEFORE protected merge. No runtime delivery/publishing from workers. Archive full scope/commit/CI/native receipts and confirm Engram save before removing only proven own helpers/clean merged worktrees; keep branches/volumes/images, primarycache/oldbranch, detachedreviewtree and blocked Archifydiagram.
 
 L8. Parent authored one proposed quality-evaluation MD (4complete scenarios,patterns/costs/limits,prospectiveantipatterns,versionedD1-D4decisions,C4links). Structural checks PASS fields/attributes/local links/S3-S7mapping/pending-no-approval-no-UML/noSLO limits;whitespacePASS. Noexecutedqualitymetric orbusiness/academicapprovalclaimed. NativeASSESSpassive/reviewDuefalse/structuralOnly, no verifier/tests/STARTrequired. T1/T2done;passivePRfirstinmergeorder. Risk:none(documentationonly).
+
+L9. Source/doc work unit committed364ce794b7a26be549d83c45d999194400758526. This pre-publication checkpoint records source ownership only; actual future CI/merge/cleanup facts remain external Engram receipts until observed, not assumed in committed source.
