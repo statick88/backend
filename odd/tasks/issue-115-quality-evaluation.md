@@ -14,7 +14,7 @@ S7. Acceptance: "Registrar decisiones y compromisos en ADR u otro formato versio
 ## Tasks
 T1 | S1-S7 | parent inline from bounded explorer map: implement only docs/architecture/quality-evaluation.md, with meaningful RED before behavior change or explicit passive-doc exception | done | commit: 364ce794b7a26be549d83c45d999194400758526.
 T2 | S1-S7 | parent: proportionate checks, source risk assessment, independent verification only for named high-risk item; native outside review if reviewDue | done | commit: 364ce794b7a26be549d83c45d999194400758526.
-T3 | S1 | parent: separate PR, exact-head CI, sequential protected merge/update/revalidation; Engram ACK before retiring clean published merged own worktree | in_progress | commit: pending.
+T3 | S1 | parent: separate PR, exact-head CI, sequential protected merge/update/revalidation; Engram ACK before retiring clean published merged own worktree | done | commit: b63da3b5ef76f347cb0022ccd2c3423410767e3f.
 
 ## Log
 L1. User: "ahora vamos a empezar un ciclo de tomar las issues paralelas y a proceder con el trabajo ncecesario"
@@ -28,3 +28,7 @@ L7. Prefer merging115 passive documentation first; then update77 against newmain
 L8. Parent authored one proposed quality-evaluation MD (4complete scenarios,patterns/costs/limits,prospectiveantipatterns,versionedD1-D4decisions,C4links). Structural checks PASS fields/attributes/local links/S3-S7mapping/pending-no-approval-no-UML/noSLO limits;whitespacePASS. Noexecutedqualitymetric orbusiness/academicapprovalclaimed. NativeASSESSpassive/reviewDuefalse/structuralOnly, no verifier/tests/STARTrequired. T1/T2done;passivePRfirstinmergeorder. Risk:none(documentationonly).
 
 L9. Source/doc work unit committed364ce794b7a26be549d83c45d999194400758526. This pre-publication checkpoint records source ownership only; actual future CI/merge/cleanup facts remain external Engram receipts until observed, not assumed in committed source.
+
+L10. PR138 exact head20df700d3d752fe7871feb73043e4aa606931652 required verify48003852375/job147265205272 PASS before protected mergeb63da3b5ef76f347cb0022ccd2c3423410767e3f at2026-12-08T06:39:24Z. Parent source structural/local-link/whitespace PASS and native ASSESS passive/reviewDuefalse require no fabricated RED or extra verifier. Engram1659 records delivery. All four attributes remain proposed/not empirically satisfied; dependencies12/15/16 and academic/business approval remain unconsolidated. Issue/Projects unchanged. Own clean published merged worktree still awaiting archive ACK before retirement.
+
+L11. Full source/delivery/task mirrors and Engram1659/1661 ACK preceded retirement. Parent rechecked own exact20df700 source equals published branch, clean tracked/untracked/ignored state and main ancestry, then plain git worktree remove retired issue-115. No force/branch deletion/volume/image/global cleanup. Primary oldbranch/cache, detachedreviewtree and blockeddiagram preserved; proposed quality attributes/decisions remain unapproved. Separate passive closure records observed receipts only.
