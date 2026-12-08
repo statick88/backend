@@ -55,6 +55,7 @@ class CiWorkflowContractTests(unittest.TestCase):
         ):
             self.assertIn(f"- name: {existing_step}", WORKFLOW)
 
+        self.assertIn("python3 -m unittest tests/test_ci_workflow_contract.py", step("Test PostgreSQL workflow contract"))
         self.assertIn(
             "COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml run --build --rm --no-deps backend-check",
             step("Run containerized checks"),
