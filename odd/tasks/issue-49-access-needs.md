@@ -9,9 +9,9 @@ S3. Acceptance: "La matriz relaciona cada actor contextual con límites de acces
 S4. Acceptance: "No selecciona proveedor, protocolo ni rol que no haya sido aprobado."
 
 ## Tasks
-T1 | S1-S4 | parent inline: bounded independent domain-documentation change, preserve existing approved/pending distinctions | done | commit: pending.
-T2 | S1-S4 | parent: full structural/spec checks, local-link preservation and native ASSESS; no fake RED for passive docs | in_progress | commit: pending.
-T3 | S1 | parent: separate exact-head CI/PR, sequential protected merge/sync, Engram ACK before owned clean published worktree retirement | pending | commit: pending.
+T1 | S1-S4 | parent inline: bounded independent domain-documentation change, preserve existing approved/pending distinctions | done | commit: 1f4af394aa8d6b53405765dd6e319ee42bcba0ea.
+T2 | S1-S4 | parent: full structural/spec checks, local-link preservation and native ASSESS; no fake RED for passive docs | done | commit: 1f4af394aa8d6b53405765dd6e319ee42bcba0ea.
+T3 | S1 | parent: separate exact-head CI/PR, sequential protected merge/sync, Engram ACK before owned clean published worktree retirement | in_progress | commit: pending.
 
 ## Log
 L1. User: "continuemos con algunos issues adicoinales en paralelo"
@@ -21,3 +21,5 @@ L4. Passive docs have no meaningful executable RED. Parent must check S1-S4, sou
 L5. Separate disjoint worktrees/PRs,79mergefirst then49sync/revalidate/finalexactheadCI. No automatic issue/Projects changes. Full specs/commit/CI/merge receipt ACK before plain retirement of clean published own worktrees; preserve branches/images/volumes/primaryoldbranch/cache/unrelatedreviewtree/blockedArchifyoriginalbytes andoldexternal scratch. No local app needed for doc-only change.
 
 L6. Parent authored only docs/access-needs-matrix.md. S1-S4 structural/source checks and whitespace PASS; all15unique3actor×5capability rows explicitly PENDIENTE/no constituye autorización; three local links resolve, no provider/protocol/role selected and no security implementation. Passive documentation has no meaningful executable RED; none invented. Native ASSESS/publication/CI/merge/retirement remain pending.
+
+L7. Source work unit 1f4af394aa8d6b53405765dd6e319ee42bcba0ea observed. Native ASSESS PASSIVE/non_executable_only, reviewDuefalse, structuralReadbackOnly; no separate verifier/tests/START required. Parent S1-S4 readback/structural/local-link preservation/whitespace checks PASS with inherited missing references explicitly disclosed for79. Publication/exact-head CI/protected merge/retirement remain pending; no future receipts asserted.
