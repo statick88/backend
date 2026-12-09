@@ -173,7 +173,7 @@ Use `/reload` in an active Pi session after these skills are added or changed. T
 
 The workflow validates standalone Compose configuration, both public Compose contracts, the immutable container checks, and the standalone runtime health endpoint. CI becomes active only after this workflow is published to GitHub; required checks remain a repository ruleset decision.
 
-Project tracking: <https://github.com/users/statick88/projects/9>.
+Project tracking: <https://github.com/users/statick88/projects/9>. See the [dependency precedence map](docs/dependency-map.md) for source-bounded architecture, data, frontend, backend, IA, BI, and quality relationships.
 
 [Historical scope matrix for the eight epics](docs/scope-matrix.md).
 
