@@ -9,8 +9,8 @@ Selected preview, verbatim:
 "Se versionan el JSON de Archify, una captura PNG comprobada y la guía con licencia. Los HTML/SVG originales se preservan sin modificar, pero no se incluyen en el commit. Hay que comprobar la captura antes de publicarla."
 
 ## Tasks
-T1 | S1-S2 | parent inline: adapt source/guide/README to one issue, preserve links and safety controls; no second lane or second-merge dependency | done | commit: pending.
-T2 | S1-S2 | parent: pinned Archify finalize/provenance/browser gates, genuine PNG capture/perceptual inspection, source/guide consistency and original-preservation checks | done | commit: pending.
+T1 | S1-S2 | parent inline: adapt source/guide/README to one issue, preserve links and safety controls; no second lane or second-merge dependency | done | commit: bcb9d8be1234688242509a1fc1123a608dbbeff7.
+T2 | S1-S2 | parent: pinned Archify finalize/provenance/browser gates, genuine PNG capture/perceptual inspection, source/guide consistency and original-preservation checks | done | commit: bcb9d8be1234688242509a1fc1123a608dbbeff7.
 T3 | S1-S2 | parent: assess normalized candidate, exact-head required CI/protected publication, archive receipt ACK and retire only clean published owned diagram worktree | in_progress | commit: pending.
 
 ## Log
@@ -27,3 +27,5 @@ L7. Job117EXIT0: firstcompletecandidate validate/deliver/strictcheck/browser-che
 L8. Currentverificationaction: job118RUNNING extra genuinefull-frameChromiumCLIcapture(2048x1900)ofunchangedstrictlyverifiedHTML, isolatedtaskHOME/profile/shortTMPDIR,no --no-sandboxorhumanprofile. Thisaddressesviewporttoolbaroverlapwithoutchangingcandidate/sourceorrewritingnativeevidence. Nativefourviewportsetremainsintact. MCPbrowserrun-codewasNOTexecuted,noprivateexistingcontextread. PNGresult/perceptualinspection/copy/provenancelinkremainpendinguntilcompletion;trackedPNGstillold. No sourcecommit/assessment/remoteactionperformed. Originalissuepair/future5scopeunchanged.
 
 L9. Job118EXIT0 genuine2048x1900PNG223514bytes/SHA497d071b22b9b0be0c7ddc962e61b6aa30f0e6f05870907f60b4e521655281f7. Directimageinspectionconfirmedallnine mainsteps/threefailurehandlersvisiblewithouttoolbarblockingnodes; no claimtoinspecteverytheme/UIcard. CheckedPNGmagic/allchunkCRCs/IEND/dimensions/SHAandunchangedHTML743b6a73...againstnativefinalizereceipt; copiedoriginalPNGbytesintoexistingpublishedfilename,notchatJPEGpayload. Additionalpubliccaptureprovenancelinkstoredlocally,allnativefinalize/browser/visualreceiptsuntouched. Guideincludesactualisolatedfull-framecaptureprocedure. T2verifieddone; no commits/ASSESS/remoteCI yet. Originalarchivedexports/stagingremainpreservationscope; task57stillblockedindependently.
+
+L10. Sourceworkunitbcb9d8be1234688242509a1fc1123a608dbbeff7,268authoredchangedlines/5paths plusPNG. Exactmainchain1–9/4lanes12nodes/newlinks/whitespacePASS; originalstaged/unstageddiffhashesunchanged, noHTML/SVGcommitted. ASSESS ofthatunit MEDIUM(executable_change docs/workflow/README.md),reviewDuefalse/under_budget;requiredwriterselfverificationobserved, no independent/nativereviewer required orapprovalclaimed. Currentcheckpointonlyfillsactualsourcecommit evidence; finalcandidateassessment/requiredexactheadCIstillneeded beforeprotectedpublication. No #104implementation/businessapproval.
