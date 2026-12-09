@@ -4,7 +4,7 @@
 
 The human explicitly selected **“Use #62 + #66 with technical-only approval”** for this cycle. The [decision and exact selected scope](../odd/tasks/issue-66-acceptance-scenarios.md) authorize scenarios for the existing product, order and distribution contracts only. This approves the technical scenario scope, **not implementation results, business rules, commercial/logistics validation or academic acceptance**.
 
-The [requirements register](requirements-register.md) still records pending business validation. These scenarios neither resolve D-01–D-07 nor approve inventory, pricing, stock, customers, payments, logistics fields, IA/BI, permissions or new APIs. They are expected outcomes for issue #66, not a signed acceptance report or an exhaustive test catalog.
+The [requirements register](requirements-register.md) still records pending business validation. These scenarios neither resolve D-01–D-07 nor approve inventory, pricing, stock, customers, payments, logistics fields, IA/BI, permissions or new APIs. They are expected outcomes for issue #66, not a signed acceptance report or an exhaustive test catalog. The [future execution evidence matrix](scenario-evidence-matrix.md) keeps each scenario pending until a reproducible run records its evidence; it does not approve technical, business, or academic acceptance.
 
 ## Isolated preconditions and observables
 
