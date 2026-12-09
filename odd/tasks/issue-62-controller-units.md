@@ -18,9 +18,9 @@ Excluded: inventory rules, commercial/logistics validation, IA/BI, permissions, 
 ```
 
 ## Tasks
-T1 | S1-S5 | parent inline: add direct public-controller unit coverage against existing technical rules; preserve existing configuration and #100 database-error tests | done | commit: pending.
-T2 | S1-S5 | parent: focused container Jest plus normal backend-check lint/types/full-suite/build, isolated loopback runtime health; record coverage-only/no meaningful RED | in_progress | commit: pending.
-T3 | S1-S5 | parent: assess actual source unit, exact-head CI/protected delivery, archive receipt ACK and retire only clean published owned worktree | pending | commit: pending.
+T1 | S1-S5 | parent inline: add direct public-controller unit coverage against existing technical rules; preserve existing configuration and #100 database-error tests | done | commit: 96a7722b11eb6237bc9e58b0edcbd1d4ce8f58ee.
+T2 | S1-S5 | parent: focused container Jest plus normal backend-check lint/types/full-suite/build, isolated loopback runtime health; record coverage-only/no meaningful RED | done | commit: 96a7722b11eb6237bc9e58b0edcbd1d4ce8f58ee.
+T3 | S1-S5 | parent: assess actual source unit, exact-head CI/protected delivery, archive receipt ACK and retire only clean published owned worktree | in_progress | commit: pending.
 
 ## Log
 L1. User: "continuemos con algunos issues adicoinales en paralelo"
@@ -29,3 +29,7 @@ L3. Human selected "Use #62 + #66 with technical-only approval" with exact S5 pr
 L4. Route: inline, independent worktrees; no two heavy independent writer units established (scenario document is a bounded passive artifact), so no redundant writer/verifier. Overlap background deterministic container checks with independent documentation preparation. No production behavior change: coverage-only/passive work has no meaningful RED; observe actual focused/full checks, never invent RED. Every Compose call disables implicit env loading, uses unique project; preserve existing services/volumes, original staged Archify archive and primary old branch/PYC.
 
 L5. Job104 EXIT0: focused3controller suites52testsPASS; full12suites104testsPASS,lint/typecheck/buildPASS. Existing52tests preserved. Unitproof uses fakeDatabaseService/publiccontroller methods, not HTTP-envelope/real-DB proof. Runtimehealth stillpending. Coverage-only/passive exception: no meaningfulREDbecauseproductionbehaviorunchanged; do notinventafailedrun. T1implementationoutcomeobserved; T2verificationnotyetcomplete; no commits/publication/CI claimed.
+
+L6. Source96a7722b11eb6237bc9e58b0edcbd1d4ce8f58ee; job104focused52newunitcases/full104tests12suites/lint/types/buildPASS. Job105EXIT1: PostgreSQLunhealthy; backendneverstarted, no livehealthproof. Scopedcleanupremovedcontainers/networkandretainedownedvolume; originalPGlogsnotcapturedbeforecleanup, rootcauseUNKNOWN. Read-onlytask-projectstateempty;hostprojectfilesystem15GBfree(notproofofcause);parallel#66runtime12scenariospassedseparately,notretroactive#62pass. Job107reproducessameownedprojectandpreservedvolumewithboundedfailurelogsinstalledBEFOREcleanup; unchangedsource/healthchecks/timeouts,noblindretryorpermissionchange. T2remainsin_progress;no currentlivePASS/publicationclaimed.
+
+L7. Same-owned-project/same-preserved-volume reproduction107EXIT0: actualPostgreSQL/backendhealthy; GET http://127.0.0.1:32771/health HTTP200andexact{"status":"ok"}. No source/healthcheck/config/timeoutchange; original105startupfailureNOTreproducedandrootcauseremainsUNKNOWN,notretroactivelyPASS. Reproductioninstalledboundedfailurecapturebeforecleanup. Owncontainers/networkremoved,volume/imagesretained;URLnolongerlive. CurrentfunctionalproofPASS plus104static/unit/fullchecks; no furtherretries. #66maydeliverfirstperindependentplan;thisbranchmustsynchronize/revalidateafteritsmergebeforefinalCI.
