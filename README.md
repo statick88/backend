@@ -178,3 +178,7 @@ Project tracking: <https://github.com/users/statick88/projects/9>.
 ## Parallel issue workflow
 
 See the [reproducible Archify workflow](docs/workflow/README.md) for the editable source, checked PNG preview, explained steps and pinned local HTML/SVG regeneration. The workflow describes delivery controls, not business acceptance.
+
+## Technical acceptance scenarios
+
+See [RF-01–03 scenarios](docs/acceptance-scenarios.md) for explicitly authorized technical preconditions, actions and observable outcomes. Technical scope approval does not establish business or academic acceptance.
