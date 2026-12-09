@@ -1,6 +1,6 @@
 # Flujo de una issue
 
-Este diagrama describe una única issue autorizada: alcance, autoridad, worktree, plan, cambio, pruebas, CI/merge, recibo y cierre seguro. No aprueba ni implementa una issue concreta, no certifica aceptación de negocio y no cierra tarjetas ni Projects.
+Este diagrama describe una única issue autorizada: alcance, autoridad, worktree, plan, cambio, pruebas, CI/merge, recibo y cierre seguro. Tras una implementación autorizada y verificada, el flujo continúa por las operaciones autorizadas; no termina solo porque el cambio sea local. No aprueba ni implementa una issue concreta, no certifica aceptación de negocio y no cierra tarjetas ni Projects.
 
 - [Ver el flujo PNG](parallel-issues.workflow.png).
 - [Editar la fuente Archify](parallel-issues.workflow.json).
@@ -30,15 +30,28 @@ No lea `.env` ni credenciales. Todas las llamadas Compose llevan `COMPOSE_DISABL
 
 | Paso | Acción segura | Evidencia que se conserva | Puerta de salida |
 | --- | --- | --- | --- |
-| 1 | Lea la issue, AC, dependencias y fuera de alcance; compruebe el prerrequisito real. | Matriz issue→AC y brechas. | Si falta un requisito, retenga el trabajo e informe; no invente contratos. |
-| 2 | Confirme autoridad humana explícita o concesión vigente del host para cada operación. | Alcance y destino autorizados. | Push no autoriza merge; publicación no equivale a aceptación ni cierre de tarjeta. |
-| 3 | Cree una rama/worktree propios desde main reciente; asigne superficie y Compose únicos. | Ruta, rama, proyecto y puerto asignado. | Preserve cambios ajenos y exclusiones privadas; no reutilice un checkout ajeno. |
+| 1 | Lea la issue, AC, dependencias y fuera de alcance; compruebe el prerrequisito real y la elegibilidad independiente de cada candidata. | Matriz issue→AC, propiedad y brechas. | Si falta un requisito, retenga el trabajo e informe; no invente contratos ni cuente una issue ya entregada como candidata nueva. |
+| 2 | Resuelva autoridad humana directa o concesión vigente del host para **cada** operación: commit, publicar, PR, merge, recibo y retiro. | Alcance, destino y procedencia de autoridad. | Permiso de editar localmente no autoriza commit; una concesión parcial no escala a merge. Publicación no equivale a aceptación ni cierre. No repita una confirmación genérica ya cubierta por una concesión válida. |
+| 3 | Cree una rama/worktree propios desde la rama por defecto reciente; asigne superficie y Compose únicos. | Ruta, rama, proyecto y puerto asignado. | Preserve cambios ajenos y exclusiones privadas; no reutilice un checkout ajeno. |
 | 4 | Escriba reglas observables y registro ODD; guarde espejo Engram cuando corresponda. | AC, límites, decisiones y siguiente paso. | No afirme sincronización automática de Engram desde shell ni aprobación empresarial. |
 | 5 | Ante conducta pública determinista, observe RED/GREEN y preservación; para docs o cobertura sin cambio de conducta, declare la excepción. | Comandos/resultados o excepción explícita. | No fabrique RED ni amplíe el contrato. |
-| 6 | Ejecute checks configurados y, cuando aplique, HTTP público/PG real en un proyecto aislado. | Estado, URL real, JSON y límite mock/PG. | Estático no sustituye dinámico; mocks no prueban persistencia real. Capture fallos antes de limpiar. |
-| 7 | Evalúe riesgo/RDD; siga revisión/consentimiento nativo cuando corresponda. Publique solo con autoridad y espere CI requerida en el SHA exacto antes de merge autorizado. | Commit, PR, SHA, checks y autoridad aplicable. | No use CI de una cabeza anterior; assessment/revisión no conceden autoridad de entrega. No existe segundo PR obligatorio. |
-| 8 | Confirme el recibo Engram antes de retirar trabajo. | Issue, commit, PR, pruebas, límites, siguiente paso y estado Git. | Si falta ACK o hay cambios no preservados, conserve el worktree. |
-| 9 | Limpie solo recursos propios autorizados y retire el worktree limpio/publicado/fusionado; informe resultados y límites. | Recibo y limpieza observada. | Sin borrado de volúmenes, force ni ramas automáticos; no cierre issues ni Projects por inferencia. |
+| 6 | Ejecute checks configurados y, cuando aplique, HTTP público/PG real en un proyecto aislado. Si cambios propios verificados siguen sin commit y la autoridad lo cubre, inspecciónelos, haga stage solo de rutas exactas y cree un Conventional Commit; asocie la evidencia al head resultante. | Estado, URL real, JSON, SHA y límite mock/PG. | Para docs pasivos, runtime solo cuando sea pertinente; CI PR configurada sigue siendo obligatoria. Estático no sustituye dinámico; mocks no prueban persistencia real. Cambios ajenos o propiedad ambigua se conservan. |
+| 7 | Evalúe riesgo/RDD; siga revisión y consentimiento nativo cuando corresponda. Publique/actualice PR solo con autoridad y espere CI requerida en el SHA exacto. | Commit, PR, SHA, checks y autoridad aplicable. | No use CI de una cabeza anterior. Si cambia el head o la base, sincronice correctamente y obtenga CI nueva. Assessment/revisión no conceden autoridad. |
+| 8 | Con autoridad vigente que cubra merge y CI exacta aprobada, haga el merge normal descubierto y confirme que alcanzó la rama destino. Guarde recibo Engram completo y confirme ACK. | Merge confirmado; issue, commit/head, PR, autoridad, checks, pruebas, límites, siguiente paso y estado Git en el recibo. | Un token exacto de consentimiento/mantenimiento nativo sigue siendo obligatorio. Sin ACK, no retire trabajo. |
+| 9 | Inspeccione el worktree propio para estado tracked, untracked e ignored. Retírelo sin force solo si está limpio, publicado, fusionado, con recibo ACK y autorizado. | Recibo, inspección y limpieza observada. | Preserve rama principal, ramas, volúmenes, worktrees y cambios ajenos; no cierre issues ni Projects por inferencia. |
+
+## Matriz de resultados de entrega
+
+| Situación | Resultado obligatorio |
+| --- | --- |
+| Concesión completa válida | Tras commit autorizado de cambios propios, continúe por publicación, PR, CI del head exacto, merge normal, recibo/ACK y retiro propio limpio. |
+| Solo cambios locales | Verifique y conserve el worktree; no haga commit sin esa autoridad e informe qué operación carece de autoridad. |
+| Solo publicación/PR | Publique únicamente lo cubierto y conserve el worktree; no infiera autorización de merge. |
+| CI fallida o no disponible | Conserve trabajo y evidencia; no declare merge, recibo ni limpieza exitosos. |
+| Cambio de head o rama por defecto | Sincronice con la base actual cuando esté autorizado y espere CI requerida nueva para ese head. |
+| Worktree sucio o ajeno | No lo retire; preserve cambios, archivos ignorados/no rastreados y propiedad ajena. |
+| Falta ACK de Engram | Conserve el worktree hasta recibir y registrar ACK. |
+| Consentimiento nativo pendiente | Detenga esa operación hasta el token/requisito nativo exacto; las reglas locales no lo sustituyen. |
 
 Ante un requisito ausente, fallo de check, cambio de main, recibo fallido o estado no preservado, conserve el trabajo y exponga la condición que falta. Diagnostique antes de repetir; no cambie credenciales, dependencias o configuración global para forzar un resultado. Una caída de PostgreSQL solo se induce cuando el alcance lo exige, sobre recursos propios y con recuperación preparada.
 
