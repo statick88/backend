@@ -11,7 +11,7 @@ S4. Selected: "Fuente + captura PNG (recomendado)"
 S5. Selected preview: "Se versionan el JSON de Archify, una captura PNG comprobada y la guía con licencia. Los HTML/SVG originales se preservan sin modificar, pero no se incluyen en el commit. Hay que comprobar la captura antes de publicarla."
 
 ## Tasks
-T1 | S1-S2 | worker (context backstop): read pinned Archify authoring contract; author JSON and an explanatory runbook using current project evidence | done: Workflow v2 candidate with 13 explained steps, runbook and pinned license authored; structural checks passed | commit: pending.
+T1 | S1-S2 | worker (context backstop): read pinned Archify authoring contract; author JSON and an explanatory runbook using current project evidence | done: Workflow v2 candidate with 13 explained steps, runbook and pinned license authored; structural checks passed | commit: 17ac100b0a5c0d973442a4282959f6d6dea8f752.
 T2 | S1-S5 | parent: preserve original verified exports; check selected PNG/source, adapted guide and fresh pinned reproduction in clean delivery worktree | done: PNG checked; current finalize all4gatesPASS/0diagnostics; HTML/SVGbyte-identical after owned short-TMPDIR correction; guide/13steps verified | commit: pending.
 T3 | S1-S5 | parent: publish source/checked PNG/runbook/license with exact-head CI and receipt ACK; retire only clean delivery worktree, retain unchanged original export archive | in_progress | commit: pending.
 
@@ -27,3 +27,5 @@ L7. User: "corrijamos esta seccion Siguen declarados los dos enlaces rotos hered
 L8. Current correction plan: odd/tasks/reference-workflow-repair.md. Exact original source88ca0ba.../PNG4f6f8989.../Apache license copied; original PNG inspected directly and signature/dimensions1440x2400 checked. New local reproduction job96 under isolated owned .atl; no result claimed yet. Historical 2026-12-07 receipts remain historical, not reused as new provenance.
 
 L9. Current job97 officialfinalize all4gatesPASS/0diagnostics plusSVGexportPASS; HTMLc016918... andSVG30d078b8...byte-identical, JSON88ca0ba.../PNG4f6f8989...unchanged. Firstattempt96failedonlyChromiumsocketpathlength; actualcallercontextfixedwithshort ownedprojectTMPDIR, new output/evidence, no sandbox/tool/generator change. Source/PNG/guide/license publication choice honored; HTML/SVG keptlocal, no whitespace-check suppression. Original archivedworktree/staging untouched. Main delivery/CI/receipts remain pending.
+
+L10. Versioned source/PNG/runbook/license unit17ac100b0a5c0d973442a4282959f6d6dea8f752; functional/visual/reference/whitespace verification observed. Slice strategy single-pr (~464ownlines plus202third-partylicense), original archival staging unchanged. Native assessment currentlyMEDIUM/reviewDuefalse; normal CI/publication/EngramACK and correction-worktree retirement pending. Original archive is intentionally retained under human S5, not a still-blocked delivery.
