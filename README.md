@@ -175,6 +175,8 @@ The workflow validates standalone Compose configuration, both public Compose con
 
 Project tracking: <https://github.com/users/statick88/projects/9>.
 
+[Historical scope matrix for the eight epics](docs/scope-matrix.md).
+
 ## Single-issue workflow
 
 See the [reproducible Archify workflow](docs/workflow/README.md) for one authorized issue: editable source, checked PNG preview, explained steps and pinned local HTML/SVG regeneration. The workflow describes delivery controls, not business acceptance.
