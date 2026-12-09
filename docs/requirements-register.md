@@ -4,9 +4,9 @@
 
 ## Alcance y evidencia
 
-La ficha autoritativa del proyecto define una plataforma web con IA e inteligencia de negocios para gestionar inventarios, pedidos, abastecimiento y distribución en Calva y Calva Cía. Ltda., Loja, para propietarios, administradores y colaboradores ([contexto local](github-project-context.md)).
+El [contexto C4](architecture/c4-context.md) describe como arquitectura planificada una plataforma para inventarios, pedidos y distribución, con recomendaciones de abastecimiento e indicadores operativos para Calva y Calva Cía. Ltda. No acredita implementación completa ni reglas de negocio de la empresa.
 
-La investigación pública disponible identifica a la entidad como comercio/distribuidor de Loja, pero no acredita catálogo vigente, precios, existencias, proveedores ni políticas comerciales ([propuesta de contrato de productos](calva-y-calva-product-contract-proposal.md)). Por ello, los contratos técnicos listados abajo no se presentan como reglas operativas reales de la empresa.
+El [contrato de productos](product-contract.md) limita el catálogo técnico a `id`, `name` y `category`, y excluye SKU, precios, existencias, proveedores y demás datos comerciales. Por ello, los contratos técnicos listados abajo no se presentan como reglas operativas reales de la empresa.
 
 ## Requisitos funcionales trazables
 
@@ -26,7 +26,7 @@ La investigación pública disponible identifica a la entidad como comercio/dist
 
 | ID | Requisito verificable | Evidencia | Estado |
 |---|---|---|---|
-| RNF-01 | Mantener trazabilidad entre evidencia pública, decisiones técnicas y requisitos; no atribuir a la empresa datos no revelados ni acceder a sistemas privados. | `reports/calva-y-calva-product-contract-proposal.md` | Obligatorio. |
+| RNF-01 | Mantener trazabilidad entre evidencia pública, decisiones técnicas y requisitos; no atribuir a la empresa datos no revelados ni acceder a sistemas privados. | Pendiente de fuente verificable; el árbol publicado no aporta la investigación antes citada. | Obligatorio. |
 | RNF-02 | Preservar integridad referencial entre producto→pedido y pedido→distribución mediante UUID y claves foráneas PostgreSQL. | `docs/order-contract.md`, `docs/distribution-contract.md` | Implementado técnicamente. |
 | RNF-03 | Rechazar entradas inválidas sin persistir cambios no autorizados; distinguir errores de IA: `400`, `503` y `502`. | [backend#23](https://github.com/statick88/backend/issues/23) y contrato IA local | Pendiente de publicación del backend. |
 | RNF-04 | Informar indisponibilidad mediante `/health` cuando PostgreSQL no esté listo. | `src/app.controller.ts` | Implementado técnicamente. |

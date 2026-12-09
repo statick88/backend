@@ -1,0 +1,265 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Flujo autorizado para dos issues en paralelo",
+    "locale": "es",
+    "subtitle": "Dos ramas independientes; integración serial, evidencia reproducible y cierre conservador.",
+    "output": "docs/workflow/parallel-issues.workflow.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/statick88/backend.git",
+      "provider": "github",
+      "revision": "6a3e4757a8bfc7fe11a0c2c88afc3d5f852e0d76"
+    },
+    "legend": {
+      "mode": "all",
+      "entries": {
+        "external": { "label": "Autoridad o seguimiento" },
+        "security": { "label": "Límite o decisión" },
+        "backend": { "label": "Trabajo y evidencia" },
+        "database": { "label": "Registro retenido" },
+        "messagebus": { "label": "Transición o CI" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "coordination", "label": "Coordinación y autoridad" },
+    { "id": "issue_a", "label": "Issue A — rama y worktree propios" },
+    { "id": "issue_b", "label": "Issue B — rama y worktree propios" },
+    { "id": "integration", "label": "Integración serial y archivo" },
+    { "id": "exceptions", "label": "Retención ante fallo", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "scope", "label": "Alcance", "fromCol": 0, "toCol": 1, "variant": "emphasis" },
+    { "id": "execution_delivery", "label": "Trabajo paralelo; entrega serial", "fromCol": 2, "toCol": 5, "variant": "dashed" }
+  ],
+  "groups": [
+    { "id": "a_work", "label": "Carril A", "lane": "issue_a", "fromCol": 3, "toCol": 5, "variant": "emphasis" },
+    { "id": "b_work", "label": "Carril B", "lane": "issue_b", "fromCol": 3, "toCol": 5, "variant": "emphasis" },
+    { "id": "serial_delivery", "label": "Entrega secuencial", "lane": "integration", "fromCol": 5, "toCol": 5, "variant": "security" },
+    { "id": "hold", "label": "No borrar ni inventar", "lane": "exceptions", "fromCol": 2, "toCol": 5, "variant": "security" }
+  ],
+  "nodes": [
+    {
+      "id": "intake",
+      "lane": "coordination",
+      "col": 0,
+      "width": 150,
+      "type": "external",
+      "label": "1. Alcance",
+      "sublabel": "AC y prerrequisitos",
+      "explanation": "Acción: leer la descripción exacta, criterios de aceptación y prerrequisitos verificables de cada issue. Evidencia: matriz issue→AC y hallazgos de dependencias. Puerta de salida: ambos alcances son concretos; si falta un requisito, se retiene el carril y se informa, sin inventar contrato.",
+      "sources": [{ "path": ".pi/skills/backend-issue-flow/SKILL.md", "line": 13, "end_line": 16, "label": "alcance y requisitos" }]
+    },
+    {
+      "id": "authority",
+      "lane": "coordination",
+      "col": 1,
+      "width": 150,
+      "type": "security",
+      "label": "2. Autoridad",
+      "sublabel": "autoridad de entrega",
+      "explanation": "Acción: confirmar autoridad humana explícita o una concesión vigente del host que cubra cada operación; reservar publicación y merge para autoridad válida. Evidencia: alcance autorizado, rama objetivo y responsable de entrega. Puerta de salida: no se infiere merge de un permiso de push; push, PR y merge no cierran por sí solos un issue.",
+      "sources": [{ "path": ".pi/skills/backend-delivery-guardrails/SKILL.md", "line": 10, "end_line": 16, "label": "autoridad remota" }]
+    },
+    {
+      "id": "isolate",
+      "lane": "coordination",
+      "col": 2,
+      "width": 150,
+      "type": "backend",
+      "label": "3. Worktrees",
+      "sublabel": "ramas y Compose únicos",
+      "explanation": "Acción: crear dos ramas y worktrees independientes desde main reciente; asignar superficies de edición y nombres Compose únicos. Evidencia: rutas, ramas, proyecto Compose y puertos loopback efímeros por carril. Puerta de salida: no se comparte checkout ni se toca trabajo ajeno; se conserva todo cambio preexistente y toda exclusión privada.",
+      "sources": [{ "path": "README.md", "line": 103, "end_line": 121, "label": "aislamiento de worktrees" }]
+    },
+    {
+      "id": "a_spec",
+      "lane": "issue_a",
+      "col": 3,
+      "width": 150,
+      "type": "backend",
+      "label": "4. A: plan",
+      "sublabel": "ODD y registro Engram",
+      "explanation": "Acción: convertir el alcance A en reglas observables y un ODD por issue; guardar un espejo mediante la herramienta de memoria del agente cuando corresponda. Evidencia: AC mapeados, límites y siguiente paso. Puerta de salida: no se afirma sincronización automática de Engram desde shell; el registro conserva issue, límites y decisiones.",
+      "sources": [{ "path": ".pi/skills/backend-issue-flow/SKILL.md", "line": 26, "end_line": 33, "label": "mapeo y salida" }]
+    },
+    {
+      "id": "a_build",
+      "lane": "issue_a",
+      "col": 4,
+      "width": 150,
+      "type": "backend",
+      "label": "5. A: cambio",
+      "sublabel": "RED/GREEN si aplica",
+      "explanation": "Acción: para conducta con prueba pública determinista, observar RED, implementar mínimo, observar GREEN y preservar una conducta compartida; para documentación, declarar por qué no hay RED. Evidencia: comando, salida y excepción documentada. Puerta de salida: no se fabrica RED ni se amplía el contrato fuera del issue.",
+      "sources": [{ "path": ".pi/skills/backend-issue-flow/SKILL.md", "line": 18, "end_line": 30, "label": "disciplina TDD" }]
+    },
+    {
+      "id": "a_prove",
+      "lane": "issue_a",
+      "col": 5,
+      "width": 150,
+      "type": "database",
+      "label": "6. A: pruebas",
+      "sublabel": "estático + HTTP público",
+      "explanation": "Acción: ejecutar las verificaciones configuradas y, si cambia ejecución, probar HTTP público en un proyecto Compose aislado y registrar la URL asignada. Evidencia: comandos, estados, URL, JSON exacto y límite mock/PG real. Puerta de salida: análisis estático no sustituye prueba dinámica; mocks no prueban persistencia PostgreSQL real.",
+      "sources": [{ "path": "docs/test-evidence.md", "line": 13, "end_line": 27, "label": "matriz de evidencia" }]
+    },
+    {
+      "id": "b_spec",
+      "lane": "issue_b",
+      "col": 3,
+      "width": 150,
+      "type": "backend",
+      "label": "7. B: plan",
+      "sublabel": "ODD y registro Engram",
+      "explanation": "Acción: repetir para B el ODD, la matriz de aceptación y el registro de límites sin copiar decisiones no verificadas de A. Evidencia: AC B, dependencias comprobadas y anotación de memoria del agente cuando se guarde. Puerta de salida: B conserva autonomía; una etiqueta de dependencia no prueba que su prerrequisito exista.",
+      "sources": [{ "path": ".pi/skills/backend-issue-flow/SKILL.md", "line": 13, "end_line": 16, "label": "dependencias reales" }]
+    },
+    {
+      "id": "b_build",
+      "lane": "issue_b",
+      "col": 4,
+      "width": 150,
+      "type": "backend",
+      "label": "8. B: cambio",
+      "sublabel": "RED/GREEN si aplica",
+      "explanation": "Acción: aplicar TDD solo cuando B cambia conducta pública reproducible; de otro modo documentar la excepción y hacer una comprobación proporcional. Evidencia: RED/ GREEN observados o excepción explícita, más caso de preservación cuando se toca código compartido. Puerta de salida: fallos de prueba pasan a diagnóstico acotado, no a reintentos automáticos ni a reiniciar presupuesto.",
+      "sources": [{ "path": ".pi/skills/backend-issue-flow/SKILL.md", "line": 18, "end_line": 30, "label": "decisión de pruebas" }]
+    },
+    {
+      "id": "b_prove",
+      "lane": "issue_b",
+      "col": 5,
+      "width": 150,
+      "type": "database",
+      "label": "9. B: pruebas",
+      "sublabel": "estático + HTTP público",
+      "explanation": "Acción: producir para B evidencia estática completa y evidencia dinámica cuando aplique, con Compose aislado, puerto descubierto por la herramienta y limpieza solo de recursos propios autorizados. Evidencia: resultados, URL real y alcance de la prueba. Puerta de salida: una caída solo se induce sobre PostgreSQL probado como propio y con recuperación instalada primero.",
+      "sources": [{ "path": ".pi/skills/backend-verification/SKILL.md", "line": 13, "end_line": 31, "label": "verificación aislada" }]
+    },
+    {
+      "id": "integrate",
+      "lane": "integration",
+      "col": 5,
+      "yOffset": -180,
+      "width": 150,
+      "type": "messagebus",
+      "label": "10. Primer merge",
+      "sublabel": "CI en SHA exacto",
+      "explanation": "Acción: preparar un commit propio y abrir el primer PR solo con autoridad; esperar CI requerida y autoridad nativa en la cabeza exacta antes del primer merge. Evidencia: issue, commit, PR, SHA exacto y checks requeridos. Puerta de salida: no se combinan candidatos; publicar no es aprobación, merge ni finalización del issue.",
+      "sources": [{ "path": ".pi/skills/backend-delivery-guardrails/SKILL.md", "line": 26, "end_line": 30, "label": "entrega controlada" }]
+    },
+    {
+      "id": "revalidate",
+      "lane": "integration",
+      "col": 5,
+      "yOffset": -60,
+      "width": 150,
+      "type": "messagebus",
+      "label": "11. CI + merge B",
+      "sublabel": "actualizar y CI nueva",
+      "explanation": "Acción: tras el primer merge autorizado, actualizar el segundo PR contra main nuevo, repetir evidencia afectada y esperar CI nueva aprobada en su cabeza actual antes del segundo merge. Evidencia: SHA actualizado, checks requeridos y autoridad nativa. Puerta de salida: no se archiva ni se salta el segundo merge con CI de una cabeza anterior.",
+      "sources": [{ "path": ".pi/skills/backend-delivery-guardrails/SKILL.md", "line": 21, "end_line": 30, "label": "CI en cabeza exacta" }]
+    },
+    {
+      "id": "archive",
+      "lane": "integration",
+      "col": 5,
+      "yOffset": 60,
+      "width": 150,
+      "type": "database",
+      "label": "12. Recibo Engram",
+      "sublabel": "antes de limpiar",
+      "explanation": "Acción: guardar y confirmar el recibo del agente antes de toda limpieza; incluir issue, commit, PR, pruebas, límites y siguiente paso. Evidencia: recibo confirmado y estado del worktree. Puerta de salida: si falla el guardado de Engram o hay cambios sucios/no preservados, se mantiene el worktree y se informa el bloqueo.",
+      "sources": [{ "path": "odd/tasks/issue-48-data-model.md", "line": 14, "end_line": 19, "label": "plan histórico y guardas" }]
+    },
+    {
+      "id": "report",
+      "lane": "integration",
+      "col": 5,
+      "yOffset": 180,
+      "width": 150,
+      "type": "external",
+      "label": "13. Cierre seguro",
+      "sublabel": "solo recursos propios",
+      "explanation": "Acción: solo después del recibo confirmado, detener ejecutores y contenedores/red propios y retirar el worktree limpio con git worktree remove; emitir informe parcial o completo. Evidencia: limpieza acotada y reporte de resultados/límites. Puerta de salida: no usar force, no borrar ramas automáticamente y no cerrar issues ni Projects por el informe.",
+      "sources": [{ "path": "README.md", "line": 152, "end_line": 157, "label": "limpieza Compose propia" }, { "path": ".pi/skills/backend-verification/SKILL.md", "line": 27, "end_line": 31, "label": "recursos de la tarea" }]
+    },
+    {
+      "id": "hold_requirements",
+      "lane": "exceptions",
+      "col": 2,
+      "width": 150,
+      "type": "security",
+      "label": "Retener",
+      "sublabel": "requisito faltante",
+      "explanation": "Acción: detener solo el carril cuyo requisito o criterio falta. Evidencia: brecha concreta y artefacto ausente. Puerta de salida: esperar aclaración o prerrequisito verificable; no derivar contratos, aprobación ni esquema de una etiqueta.",
+      "sources": [{ "path": ".pi/skills/backend-issue-flow/SKILL.md", "line": 21, "end_line": 24, "label": "bloqueo por requisito" }]
+    },
+    {
+      "id": "diagnose",
+      "lane": "exceptions",
+      "col": 5,
+      "width": 150,
+      "type": "security",
+      "label": "Diagnosticar",
+      "sublabel": "corrección acotada",
+      "explanation": "Acción: capturar el comando y error, diagnosticar y aplicar una corrección acotada si existe. Evidencia: fallo y resultado de la comprobación repetida. Puerta de salida: conservar trabajo y reportar el límite si no se resuelve; no ocultar fallos ni cambiar credenciales o dependencias.",
+      "sources": [{ "path": ".pi/skills/backend-verification/SKILL.md", "line": 19, "end_line": 25, "label": "fallos de verificación" }]
+    },
+    {
+      "id": "keep_worktree",
+      "lane": "exceptions",
+      "col": 4,
+      "width": 150,
+      "type": "security",
+      "label": "Conservar worktree",
+      "sublabel": "recibo o estado inseguro",
+      "explanation": "Acción: mantener el worktree y los recursos propios cuando no se puede confirmar archivo o limpieza segura. Evidencia: estado de Git y detalle del bloqueo. Puerta de salida: solo retomar con preservación confirmada y autoridad aplicable.",
+      "sources": [{ "path": ".pi/skills/backend-delivery-guardrails/SKILL.md", "line": 10, "end_line": 16, "label": "límites de entrega" }]
+    }
+  ],
+  "edges": [
+    { "from": "intake", "to": "authority", "label": "AC listos", "variant": "emphasis", "role": "main" },
+    { "from": "authority", "to": "isolate", "label": "autoridad", "variant": "security", "role": "main" },
+    { "from": "isolate", "to": "a_spec", "label": "carril A", "variant": "emphasis", "role": "branch" },
+    { "from": "isolate", "to": "b_spec", "label": "carril B", "variant": "emphasis", "role": "branch" },
+    { "from": "intake", "to": "hold_requirements", "label": "AC o requisito falta", "variant": "security", "role": "error" },
+    { "from": "a_spec", "to": "a_build", "label": "reglas", "variant": "default", "role": "main" },
+    { "from": "a_build", "to": "a_prove", "label": "cambio mínimo", "variant": "default", "role": "main" },
+    { "from": "a_build", "to": "diagnose", "label": "check falla", "variant": "security", "role": "error" },
+    { "from": "b_spec", "to": "b_build", "label": "reglas", "variant": "default", "role": "main" },
+    { "from": "b_build", "to": "b_prove", "label": "cambio mínimo", "variant": "default", "role": "main" },
+    { "from": "b_build", "to": "diagnose", "label": "check falla", "variant": "security", "role": "error" },
+    { "from": "a_prove", "to": "integrate", "label": "evidencia A", "variant": "emphasis", "role": "main" },
+    { "from": "b_prove", "to": "integrate", "label": "evidencia B", "variant": "emphasis", "role": "main" },
+    { "from": "integrate", "to": "revalidate", "label": "merge autorizado", "variant": "security", "role": "main" },
+    { "from": "revalidate", "to": "archive", "label": "CI nueva aprobada", "variant": "default", "role": "main" },
+    { "from": "archive", "to": "report", "label": "recibo confirmado", "variant": "emphasis", "role": "main" },
+    { "from": "archive", "to": "keep_worktree", "label": "archivo/estado inseguro", "variant": "security", "role": "error" },
+    { "from": "diagnose", "to": "keep_worktree", "label": "límite alcanzado", "variant": "security", "role": "error" }
+  ],
+  "cards": [
+    {
+      "dot": "amber",
+      "title": "Lectura de evidencia",
+      "items": [
+        "Estático: lint, tipos, pruebas y build configurados.",
+        "Dinámico: HTTP público, estado y JSON exacto en URL descubierta.",
+        "Mock no equivale a PostgreSQL real; una smoke real tampoco cubre todo."
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Límites de cierre",
+      "items": [
+        "El merge requiere autoridad y CI requerida en la cabeza exacta.",
+        "El informe no cierra issues ni Projects.",
+        "Sin recibo Engram confirmado y worktree limpio, no hay limpieza."
+      ]
+    }
+  ]
+}

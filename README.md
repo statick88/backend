@@ -174,3 +174,7 @@ Use `/reload` in an active Pi session after these skills are added or changed. T
 The workflow validates standalone Compose configuration, both public Compose contracts, the immutable container checks, and the standalone runtime health endpoint. CI becomes active only after this workflow is published to GitHub; required checks remain a repository ruleset decision.
 
 Project tracking: <https://github.com/users/statick88/projects/9>.
+
+## Parallel issue workflow
+
+See the [reproducible Archify workflow](docs/workflow/README.md) for the editable source, checked PNG preview, explained steps and pinned local HTML/SVG regeneration. The workflow describes delivery controls, not business acceptance.
