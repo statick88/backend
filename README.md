@@ -182,3 +182,7 @@ See the [reproducible Archify workflow](docs/workflow/README.md) for one authori
 ## Technical acceptance scenarios
 
 See [RF-01–03 scenarios](docs/acceptance-scenarios.md) for explicitly authorized technical preconditions, actions and observable outcomes. Technical scope approval does not establish business or academic acceptance.
+
+## Proposed Scrum evidence protocol
+
+See the [proposed Scrum events, artifacts, and review evidence](docs/scrum-artifacts-events-evidence.md). It distinguishes Scrum concepts and anticipated reviewable records from project practice, delivery traceability, and acceptance.
