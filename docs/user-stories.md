@@ -62,13 +62,13 @@ No se agregan fidelización, segmentación de clientes, CRM, pagos, facturación
 
 ## Trazabilidad y futura validación
 
-| Historia | Actor | Capacidad contextual | Requisito | Evidencia que permite evaluar el resultado |
-|---|---|---|---|---|
-| HU-01 | Grupo de usuarios de `R-C1`; asignación individual pendiente. | Inventarios: catálogo técnico, no stock. | RF-01 | Contrato de productos y evidencia técnica acotada; validación comercial pendiente. |
-| HU-02 | Mismo grupo contextual; asignación individual pendiente. | Pedidos. | RF-02 | Contrato de pedidos y persistencia/rechazos identificados por la guía. |
-| HU-03 | Mismo grupo contextual; asignación individual pendiente. | Distribución. | RF-03/RF-05 | Contrato técnico de estados; no aprobación logística ni recorrido frontend validado aquí. |
-| HU-04 | Mismo grupo contextual; asignación individual pendiente. | Recomendaciones. | RF-04/RF-07 | Contrato y datos IA pendientes; no se declara satisfecho un recorrido integral. |
-| HU-05 | Mismo grupo contextual; asignación individual pendiente. | Indicadores. | RF-06 | Catálogo/fuente pendientes; no se declara satisfecha la historia. |
+| Historia | Actor | Capacidad contextual | Requisito | Evidencia que permite evaluar el resultado | Escenario de aceptación previsto | Estado de revisión |
+|---|---|---|---|---|---|---|
+| HU-01 | Grupo de usuarios de `R-C1`; asignación individual pendiente. | Inventarios: catálogo técnico, no stock. | RF-01 | Contrato de productos y evidencia técnica acotada; validación comercial pendiente. | [P01, P02 y P03](acceptance-scenarios.md#rf-01--technical-product-catalog) (técnicos previstos). | Revisión comercial pendiente; referencias técnicas no son PASS ni aceptación empresarial o académica. |
+| HU-02 | Mismo grupo contextual; asignación individual pendiente. | Pedidos. | RF-02 | Contrato de pedidos y persistencia/rechazos identificados por la guía. | [O01, O02 y O03](acceptance-scenarios.md#rf-02--technical-product-requests) (técnicos previstos). | Revisión comercial pendiente; referencias técnicas no son PASS ni aceptación empresarial o académica. |
+| HU-03 | Mismo grupo contextual; asignación individual pendiente. | Distribución. | RF-03/RF-05 | Contrato técnico de estados; no aprobación logística ni recorrido frontend validado aquí. | [D01, D02, D03, D04, D05 y D06](acceptance-scenarios.md#rf-03--technical-distribution-state-sequence) (técnicos previstos para RF-03). | Revisión logística pendiente; no hay aceptación frontend de RF-05 ni aceptación empresarial o académica. |
+| HU-04 | Mismo grupo contextual; asignación individual pendiente. | Recomendaciones. | RF-04/RF-07 | Contrato y datos IA pendientes; no se declara satisfecho un recorrido integral. | PENDIENTE DE ESCENARIO / REVISIÓN. | PENDIENTE DE ESCENARIO / REVISIÓN. |
+| HU-05 | Mismo grupo contextual; asignación individual pendiente. | Indicadores. | RF-06 | Catálogo/fuente pendientes; no se declara satisfecha la historia. | PENDIENTE DE ESCENARIO / REVISIÓN. | PENDIENTE DE ESCENARIO / REVISIÓN. |
 
 Los resultados observables son criterios de lectura de las historias, no actas de aceptación. La evidencia técnica existente no resuelve por sí sola las dudas de negocio del registro. Las asignaciones por actor deben validarse antes de derivar permisos.
 
