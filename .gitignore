@@ -8,3 +8,8 @@ coverage
 
 # Generated local skill discovery index.
 /.atl/
+
+# Archify local exports: version source, PNG preview and runbook instead.
+/docs/workflow/*.workflow.html
+/docs/workflow/*.workflow.svg
+/docs/workflow/*.delivery.json
