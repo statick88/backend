@@ -12,6 +12,7 @@ semantics, API fields, or integration work.
 | [Order](order-contract.md) | `POST` and `GET` under `/api/orders` | [`test/orders.e2e-spec.ts`](../test/orders.e2e-spec.ts) | HTTP tests use an in-memory `DatabaseService` replacement; they cover documented order behavior, not PostgreSQL persistence. |
 | [Distribution](distribution-contract.md) | `POST`, `GET`, and `PATCH` under `/api/distributions` | [`test/distributions.e2e-spec.ts`](../test/distributions.e2e-spec.ts) | HTTP tests use an in-memory `DatabaseService` replacement; they cover documented distribution behavior, not PostgreSQL persistence. |
 | [Health](../README.md#backend-development-baseline) | `GET /health` | [`test/health.e2e-spec.ts`](../test/health.e2e-spec.ts) | The test replaces the database provider and covers ready/unavailable HTTP responses, not a live connection. |
+| [Validation and error contract](api-validation-error-contract.md) | Existing health, product, order, and distribution rejection paths only | [`test/health.e2e-spec.ts`](../test/health.e2e-spec.ts), [`test/products.e2e-spec.ts`](../test/products.e2e-spec.ts), [`test/orders.e2e-spec.ts`](../test/orders.e2e-spec.ts), [`test/distributions.e2e-spec.ts`](../test/distributions.e2e-spec.ts) | Records observed statuses, asserted bodies where available, parser limits, and mock-only no-persistence evidence; it adds no operation or pending inventory/AI contract. |
 
 The API contracts define the public resource fields, operations, and rejection
 boundaries. The test files are the current behavior-level artifacts; this index
