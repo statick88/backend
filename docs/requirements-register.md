@@ -38,19 +38,19 @@ El [contrato de productos](product-contract.md) limita el catálogo técnico a `
 
 | ID | Duda abierta | Responsable de validación |
 |---|---|---|
-| D-01 | Catálogo real: SKU, precios, stock, proveedor, impuestos, unidades, bajas y disponibilidad. | Representante autorizado de inventario/comercial de Calva y Calva. |
-| D-02 | Semántica de pedido: cliente, dirección, pago, reserva, cancelación, estados y cumplimiento. | Responsable comercial y de operaciones de Calva y Calva. |
-| D-03 | Operación de distribución: transportista, destino, rutas, fechas, costos, comprobantes y excepciones. | Responsable de logística/despacho de Calva y Calva. |
-| D-04 | Indicadores: definición, fórmula, fuente, período, unidad, umbrales y propietario del dato. | Responsable de negocio y responsable BI/analítica designados por Calva y Calva. |
-| D-05 | Recomendaciones: fuentes, regla/modelo, significado operativo de `REVIEW`, explicaciones y evaluación. | Responsable de abastecimiento de Calva y Calva y responsable IA/datos del proyecto. |
-| D-06 | Autenticación, autorización, privacidad, retención, auditoría, respaldos, disponibilidad y rendimiento. | Patrocinador del proyecto para prioridad; líder técnico/seguridad para especificación y pruebas. |
-| D-07 | Enrutamiento y despliegue same-origin entre navegador y backend. | Liderazgo técnico de frontend, backend e infraestructura. |
+| D-01 | Catálogo real: SKU, precios, stock, proveedor, impuestos, unidades, bajas y disponibilidad. | No asignado; pendiente de validación. |
+| D-02 | Semántica de pedido: cliente, dirección, pago, reserva, cancelación, estados y cumplimiento. | No asignado; pendiente de validación. |
+| D-03 | Operación de distribución: transportista, destino, rutas, fechas, costos, comprobantes y excepciones. | No asignado; pendiente de validación. |
+| D-04 | Indicadores: definición, fórmula, fuente, período, unidad, umbrales y propietario del dato. | No asignado; pendiente de validación. |
+| D-05 | Recomendaciones: fuentes, regla/modelo, significado operativo de `REVIEW`, explicaciones y evaluación. | No asignado; pendiente de validación. |
+| D-06 | Autenticación, autorización, privacidad, retención, auditoría, respaldos, disponibilidad y rendimiento. | No asignado; pendiente de validación. |
+| D-07 | Enrutamiento y despliegue same-origin entre navegador y backend. | No asignado; pendiente de validación. |
 
 ## Registro de validación de las dudas — #79
 
 Las fuentes de esta matriz son **previstas y todavía no aportadas como validación**. Cada decisión sigue pendiente; una implementación técnica no confirma por sí sola reglas comerciales, permisos, datos o aceptación empresarial. El [contexto C4](architecture/c4-context.md) respalda las capacidades de alto nivel, no las respuestas a estas dudas.
 
-La tabla anterior se conserva como antecedente, incluidas sus referencias de validación. Esta ampliación **no asigna responsables ni fechas**, no crea obligaciones nominales y no convierte una fuente prevista en evidencia recibida.
+La tabla anterior conserva las siete preguntas, pero **no asigna responsables**: cada designación sigue pendiente de validación. Las fuentes previstas de esta matriz no acreditan responsabilidades ni fechas, no crean obligaciones nominales y no se convierten en evidencia recibida.
 
 | Duda | Fuente prevista, no acreditada como recibida | Decisión pendiente | Capacidad que quedaría afectada y trazabilidad | Estado de validación |
 |---|---|---|---|---|
