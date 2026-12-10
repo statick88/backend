@@ -8,6 +8,25 @@ This repository provides the NestJS backend. It exposes `GET /health`, which ret
 
 It has no API wiring between applications, authentication, or versioned migrations. Its local Compose environment includes PostgreSQL for connection, readiness behavior, and persistent product, order, and distribution schemas. See the [C4 architecture](docs/architecture/README.md) for system boundaries, container responsibilities, and implemented versus planned relationships.
 
+## Developer quick start
+
+Use Docker Engine with a ready daemon, Docker Compose v2 (including `up --wait`), Git, and an HTTP client such as `curl`. From this repository, validate and run the existing containerized checks, then start an isolated backend project:
+
+```sh
+COMPOSE_DISABLE_ENV_FILE=1 docker compose -p backend-local -f compose.yaml config --quiet
+COMPOSE_DISABLE_ENV_FILE=1 docker compose -p backend-local -f compose.yaml run --build --rm --no-deps backend-check
+COMPOSE_DISABLE_ENV_FILE=1 BACKEND_PORT=13001 docker compose -p backend-local -f compose.yaml up --build --wait --wait-timeout 180 backend
+curl --fail --silent --show-error http://127.0.0.1:13001/health
+```
+
+The default loopback port is `3000`; choose a free `BACKEND_PORT` and a project name you own when parallel worktrees need another port. The expected health response is exactly `{"status":"ok"}`. `backend-check` runs lint, types, Jest HTTP tests with a replaced database provider, and the Nest build; it is not a real-PostgreSQL persistence check. Stop only your named project without deleting its data:
+
+```sh
+COMPOSE_DISABLE_ENV_FILE=1 docker compose -p backend-local -f compose.yaml down --remove-orphans
+```
+
+For the three sibling repositories, real PostgreSQL smoke, evidence boundaries, diagnostics, safe cleanup, and the required pre-pull-request unit/functional/integration gate, follow the canonical [local QA guide](docs/local-qa.md). The intended published dev-branch URL is <https://github.com/statick88/backend/blob/dev/docs/local-qa.md>; this local draft does not mean that branch is published.
+
 ## Startup and module organization
 
 `src/main.ts` bootstraps the root `AppModule`, which composes the health, product, order, and distribution controllers.
@@ -56,14 +75,14 @@ A distribution has a server-generated UUID `id`, a required existing order UUID 
 
 The coordinated stack needs three published repositories checked out as siblings: `frontend`, `backend`, and `ai-service`. The versioned entrypoint is `backend/compose.stack.yaml`; it includes each repository's own `compose.yaml`, so every build context and read-only source mount remains in that repository even when the parent directory is relocated.
 
-> **Published baseline:** all three repositories provide their Compose files on `main`. Keep sibling clones up to date before using this entrypoint. Coordinated startup does not configure browser-to-backend routing or recommendation inference.
+> **Published runtime baseline:** all three repositories provide their Compose files on `main`. Coordinated startup does not configure browser-to-backend routing or recommendation inference.
 
-Fork or clone each canonical repository, then place the three clones under one parent directory (replace `statick88` with your fork owner when applicable):
+For coordinated onboarding, use compatible `dev` revisions. Run the following clones only after all three remote `dev` branches are published; this local draft does not establish their publication. Otherwise, obtain maintainer-provided compatible isolated snapshots, record each exact commit, and place them under the same parent directory. Replace `statick88` with your fork owner when applicable:
 
 ```bash
-git clone https://github.com/statick88/frontend.git frontend
-git clone https://github.com/statick88/backend.git backend
-git clone https://github.com/statick88/ai-service.git ai-service
+git clone --branch dev https://github.com/statick88/frontend.git frontend
+git clone --branch dev https://github.com/statick88/backend.git backend
+git clone --branch dev https://github.com/statick88/ai-service.git ai-service
 cd backend
 export COMPOSE_DISABLE_ENV_FILE=1
 export COMPOSE_FILE=compose.stack.yaml
