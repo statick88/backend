@@ -46,6 +46,7 @@ Este mapa ordena decisiones e integraciones por la evidencia existente. No convi
 
 ## Referencias inmediatas
 
+- La [propuesta de backlog de #83](backlog-dependency-sequence.md) aplica estas precedencias sin calendario ni asignaciones y sin declarar dependencias cumplidas.
 - Para las operaciones existentes, consulte los contratos técnicos enlazados en cada fila.
 - Para decisiones de datos o acceso, conserve el estado pendiente hasta una aprobación explícita.
 - Para un resultado de prueba, consulte su evidencia específica; este mapa no registra ejecuciones.
