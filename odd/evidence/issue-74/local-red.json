@@ -1,0 +1,25 @@
+{
+  "issue": 74,
+  "scope": "local functional lint probe; not native PR evidence or fork/security execution",
+  "job": "job-29",
+  "exitCode": 1,
+  "manifestCommand": "npm run lint",
+  "diagnostic": "/app/src/config/port.spec.ts:1:10 error 'DEFAULT_PORT' is defined but never used @typescript-eslint/no-unused-vars",
+  "problems": { "errors": 1, "warnings": 0 },
+  "suggestedCorrection": "Restore the original DEFAULT_PORT expectation/use; do not remove the import or weaken the lint rule.",
+  "logPath": "/tmp/gpIVKkZH/gentle-jobs-IXmZqF/job-29.log",
+  "toolchainImage": "sha256:8ff80fbf93b86b6dfd07113ae639b2735aa8c0792512beda73994576d5464ea8",
+  "sandbox": {
+    "pullPolicy": "never; existing local toolchain only",
+    "network": "none, isolated container loopback only",
+    "rootFilesystem": "read-only",
+    "targetMount": "only src/config/port.spec.ts mounted read-only at /app/src/config/port.spec.ts",
+    "scratch": "private container /tmp tmpfs 64 MiB; discarded on exit",
+    "user": "1000:1000",
+    "capabilities": "all dropped; no-new-privileges",
+    "limits": { "cpus": 2, "memoryMiB": 1024, "pids": 128, "openFiles": 1024, "fileBytes": 67108864, "wallSeconds": 90 },
+    "environment": { "initial": "empty via env -i", "PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/tmp/ci74-home", "TMPDIR": "/tmp" }
+  },
+  "notExecuted": ["typecheck", "Jest", "Nest build", "runtime", "PostgreSQL smoke"],
+  "nativeRed": "pending; this local probe is not native PR proof"
+}

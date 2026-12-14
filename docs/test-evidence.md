@@ -49,6 +49,12 @@ The single controlled native RED in [draft PR #182](https://github.com/statick88
 
 The test is restored exactly to original blob `ee2e03f26f8f9f95f9413aea98022e783dea2ab6` (323 bytes), with zero final test diff. The [local restored-file receipt](../odd/evidence/issue-76/local-green.json) records an actual successful `backend-check`: lint, types, 104 Jest tests in 12 suites, and the declared `nest build` using existing configuration. It is local build proof, not native PR or runtime proof. The final documentation/evidence candidate still requires its own native `verify` and postmerge check; later outcomes and SHAs are retained in PR #182 and Engram, without another commit solely to record that same head's CI result. Final production, workflow, manifest and test diffs remain zero.
 
+## Static CI configuration evidence — #74
+
+The existing static pipeline is the versioned CI `verify` workflow and its existing containerized checks; this change adds no workflow, manifest, rule, helper, or dependency. The controlled local lint probe changed only the default-port assertion from `DEFAULT_PORT` to `3000`, leaving its import untouched. The [isolated local receipt](../odd/evidence/issue-74/local-red.json) records exit 1 with exactly one `@typescript-eslint/no-unused-vars` error at `src/config/port.spec.ts:1:10`: `'DEFAULT_PORT' is defined but never used`. The evidence-based correction is to restore the original `DEFAULT_PORT` use, not remove the import or weaken lint. Native draft RED and exact-file restoration/GREEN are still pending.
+
+AC3 is deliberately adjusted: «Aceptar revisión de configuración, con límite explícito». The configuration inventory records declared events, permissions, checkout credential persistence, and public secret-reference names only. It does **not** test fork execution, certify secret withholding or runtime secret absence, or perform an attack test. Issue #74's native runtime-token observation remains pending; an Issue #76 run is not Issue #74 execution. Native cache or artifact behavior is not evidence of repository-write token permissions.
+
 ## Pending capabilities
 
 AI integration, inventory, authentication, and other unimplemented business capabilities have no test command or evidence claim here. They remain pending until an applicable public manifest, contract, and test artifact exist. In particular, no dependency approval is inferred from this guide.

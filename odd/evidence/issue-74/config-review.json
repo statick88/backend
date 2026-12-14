@@ -1,0 +1,32 @@
+{
+  "issue": 74,
+  "source_ref": {
+    "base": "2947414b37e91b44d5ceb09bb8b21d8c5b4c886c",
+    "workflow": ".github/workflows/ci.yml"
+  },
+  "workflow_events": [
+    "pull_request",
+    "push (branches: main)",
+    "workflow_dispatch"
+  ],
+  "permissions": {
+    "top_level": {
+      "contents": "read"
+    },
+    "job_level": null,
+    "job_level_note": "The verify job declares no job-level permissions; the top-level contents: read applies."
+  },
+  "checkout": {
+    "action": "actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09",
+    "persist_credentials": false
+  },
+  "public_secret_reference_names": [],
+  "elevated_event_permission_or_reference_paths": [],
+  "boundaries": {
+    "review_scope": "configuration and observed permissions only",
+    "fork_execution_or_secret_withholding_certification": "not tested",
+    "native_runtime_token_observation": "pending for issue 74; issue 76 execution is not issue 74 execution",
+    "github_token": "An implicit platform GITHUB_TOKEN may exist with the declared bounded permissions; this review does not claim that the token is nonexistent or that all runtime secrets are absent.",
+    "cache_and_artifacts": "Native cache or artifact behavior is not repository-write token permission evidence."
+  }
+}
