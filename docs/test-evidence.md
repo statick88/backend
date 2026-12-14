@@ -41,6 +41,14 @@ The single controlled RED in [draft PR #181](https://github.com/statick88/backen
 
 The corrected head `53def244fd268b2fc989e30e318c45d90df4045b` restores the test byte-for-byte to its original blob `ee2e03f26f8f9f95f9413aea98022e783dea2ab6` (323 bytes); its final test diff against the base is zero. Its native [`verify` job](https://github.com/statick88/backend/actions/runs/49358765947/job/151899737822) passed lint, types, 104 Jest tests in 12 suites, the Nest build, 10 Python contract tests, runtime health and PostgreSQL smoke. See the [GREEN receipt](../odd/evidence/issue-75/green.json). The existing command chain executes module/config/controller rules and validation suites without a workflow change. Later evidence-only heads must pass their own required check; integration, postmerge verification and Project Done are separate from these observed RED/GREEN results.
 
+## Type-error and build evidence — #76
+
+The existing manifest chain is `npm run lint && npm run typecheck && npm run test:ci && npm run build`; it provides lint, TypeScript, Jest, and Nest-build checks without a new workflow, job, command, or dependency.
+
+The controlled RED is intended to prove that TypeScript error reporting reaches the PR: only the existing default-port test input changes from `undefined` to `{}`, so `typecheck` should report TS2345 at that call. It is not build proof: after the intentional typecheck failure, Jest, Nest build, runtime, and smoke checks are omitted by the chain. This draft-only experiment is controlled and must have one native RED; it is not a product defect.
+
+Before final verification, restore the complete test file exactly to its recorded original bytes. The final candidate must have zero test, production, workflow, and manifest diff; record later native outcomes in the PR and retained evidence rather than claiming them here.
+
 ## Pending capabilities
 
 AI integration, inventory, authentication, and other unimplemented business capabilities have no test command or evidence claim here. They remain pending until an applicable public manifest, contract, and test artifact exist. In particular, no dependency approval is inferred from this guide.
