@@ -1,0 +1,71 @@
+{
+  "repository": "statick88/backend",
+  "issue": 74,
+  "scope": "documentation-only mapping of historical #76 static-check evidence and bounded read-only public CI configuration review",
+  "historical76": {
+    "pullRequest": "https://github.com/statick88/backend/pull/182",
+    "red": {
+      "headSha": "588aaab9390fc0311c6379f983601ed2a23ac9c6",
+      "runId": 49363052731,
+      "jobId": 151915134287,
+      "jobUrl": "https://github.com/statick88/backend/actions/runs/49363052731/job/151915134287",
+      "lint": "passed",
+      "typecheckExitCode": 2,
+      "diagnostic": "src/config/port.spec.ts(5,24): error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.",
+      "notRun": ["Jest", "Nest build", "runtime", "smoke"],
+      "receipt": "odd/evidence/issue-76/red.json"
+    },
+    "restoredGreen": {
+      "headSha": "d0acd8c858b470b2a22c4b3f212fd2e241989ea9",
+      "runId": 49364195918,
+      "jobId": 151919227393,
+      "jobUrl": "https://github.com/statick88/backend/actions/runs/49364195918/job/151919227393",
+      "originalBlob": "ee2e03f26f8f9f95f9413aea98022e783dea2ab6",
+      "originalBytes": 323,
+      "proves": ["manifest typecheck", "Jest", "Nest build"],
+      "localReceipt": "odd/evidence/issue-76/local-green.json",
+      "limit": "Historical #76 GREEN is not a new #74 CI pass."
+    },
+    "correctionSuggestion": "Restore the original undefined input and file; do not cast, use ts-ignore, or disable checks."
+  },
+  "configurationInventory": {
+    "sourceRef": "2947414b37e91b44d5ceb09bb8b21d8c5b4c886c",
+    "source": ".github/workflows/ci.yml",
+    "events": ["pull_request", "push to main", "workflow_dispatch"],
+    "topLevelPermissions": ["contents: read"],
+    "jobPermissionOverrides": "none declared",
+    "checkoutPersistCredentials": false,
+    "explicitSecretReferenceNames": [],
+    "declaredPermissionElevations": []
+  },
+  "observedTokenFacts": {
+    "source": "historical internal observation from obsolete PR #183, not this documentation PR or a fork",
+    "jobUrl": "https://github.com/statick88/backend/actions/runs/49372292712/job/151948074039",
+    "runId": 49372292712,
+    "jobId": 151948074039,
+    "headSha": "de81f6927e6f62ad46370faf6fa2a7006bf88d8d",
+    "setupPermissions": ["Contents: read", "Metadata: read"],
+    "limits": [
+      "An implicit GITHUB_TOKEN exists; this is not an absence claim.",
+      "Secret source: Actions metadata does not prove exposure or withholding.",
+      "Cache write behavior is not repository-write token permission."
+    ]
+  },
+  "ac3": {
+    "humanAdjustment": "Aceptar revisión de configuración, con límite explícito",
+    "clarificationUrl": "https://github.com/statick88/backend/issues/74#issuecomment-7711046428",
+    "limits": [
+      "Fork execution was not performed or certified.",
+      "No runtime secret-absence guarantee is made.",
+      "No payloads, .env files, or credential values were read."
+    ]
+  },
+  "supersedingDeliveryScope": {
+    "permittedLabels": ["status:approved", "type:docs"],
+    "limit": "Labels are delivery metadata, not evidence of execution or fork certification."
+  },
+  "pending": [
+    "This documentation candidate must pass its own verify.",
+    "Later evidence is retained in the PR and Engram, not in a self-evidence commit loop."
+  ]
+}
