@@ -12,6 +12,8 @@ Este diagrama describe una única issue autorizada: alcance, autoridad, worktree
 
 Los nombres históricos `parallel-issues.workflow.*` se conservan únicamente para mantener válidos los enlaces publicados. Su contenido actual es de **una issue**, sin carril B ni un segundo PR/merge. Se versionan JSON, PNG comprobada, guía y licencia; HTML, SVG y recibos se generan localmente, sin minificar ni eludir comprobaciones de whitespace.
 
+Para una propuesta futura de elegibilidad de integración (sin configuración ni enforcement activo), vea la [política propuesta de integración](integration-gate-policy.md).
+
 ## Antes de empezar
 
 Use main reciente y preserve cambios ajenos. Asigne a la issue una rama, un worktree, una superficie permitida y un proyecto Compose propios. Git y Docker/Compose son requisitos del trabajo de aplicación; `python3` es necesario para sus contratos de configuración. Node 22+ y Chrome/Chromium solo son necesarios aquí para regenerar el diagrama.
