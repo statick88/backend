@@ -1,0 +1,34 @@
+{
+  "repository": "statick88/backend",
+  "issue": 76,
+  "pullRequest": "https://github.com/statick88/backend/pull/182",
+  "pullRequestDiagnosticComment": "https://github.com/statick88/backend/pull/182#issuecomment-7709970979",
+  "experiment": "single authorized draft-only TypeScript type-error assertion; not a production defect",
+  "headSha": "588aaab9390fc0311c6379f983601ed2a23ac9c6",
+  "baseSha": "657fbcaeeb41bc0f0143d65ac5bef1ddf802265a",
+  "runId": 49363052731,
+  "jobId": 151915134287,
+  "jobUrl": "https://github.com/statick88/backend/actions/runs/49363052731/job/151915134287",
+  "event": "pull_request",
+  "runConclusion": "failure",
+  "verifyConclusion": "failure",
+  "failingStep": "Run containerized checks",
+  "commandChain": "npm run lint && npm run typecheck && npm run test:ci && npm run build",
+  "lint": "passed before typecheck",
+  "typecheck": {
+    "command": "tsc --noEmit",
+    "diagnostic": "src/config/port.spec.ts(5,24): error TS2345: Argument of type '{}' is not assignable to parameter of type 'string'.",
+    "exitCode": 2
+  },
+  "originalTest": {
+    "blob": "ee2e03f26f8f9f95f9413aea98022e783dea2ab6",
+    "bytes": 323,
+    "sha256": "f3d961a650ab6237858b11a983c0e3f9df4211e8d2150955a65cea0ca7ca7dd2",
+    "assertion": "expect(resolvePort(undefined)).toBe(DEFAULT_PORT);"
+  },
+  "notExecutedAfterTypecheckFailure": ["Jest", "Nest build", "runtime", "smoke"],
+  "cleanup": "passed",
+  "nativeRedRuns": 1,
+  "retried": false,
+  "restorationAndGreen": "test restored; declared build and native GREEN remain pending"
+}

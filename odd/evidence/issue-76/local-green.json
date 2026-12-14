@@ -1,0 +1,21 @@
+{
+  "repository": "statick88/backend",
+  "issue": 76,
+  "scope": "local restored-file verification, not native PR proof",
+  "command": "COMPOSE_PROJECT_NAME=backend-issue76-preflight COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml run --build --rm --no-deps backend-check",
+  "job": "job-25",
+  "exitCode": 0,
+  "logPath": "/tmp/gpIVKkZH/gentle-jobs-IXmZqF/job-25.log",
+  "originalTestBlob": "ee2e03f26f8f9f95f9413aea98022e783dea2ab6",
+  "originalTestBytes": 323,
+  "originalTestSha256": "f3d961a650ab6237858b11a983c0e3f9df4211e8d2150955a65cea0ca7ca7dd2",
+  "testDiffAgainstBase": "zero",
+  "checks": {
+    "lint": "passed",
+    "typecheck": "passed",
+    "jest": { "passed": 104, "total": 104, "suitesPassed": 12, "suitesTotal": 12 },
+    "build": { "manifestCommand": "nest build", "result": "passed", "configuration": "existing nest-cli.json and tsconfig.build.json" }
+  },
+  "notClaimed": ["native corrected-head CI", "native final-head CI", "postmerge CI", "local runtime health or PostgreSQL smoke"],
+  "laterNativeEvidence": "Retain final-head and postmerge checks in PR comments/body and Engram without another candidate commit."
+}

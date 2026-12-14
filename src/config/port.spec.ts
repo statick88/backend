@@ -2,7 +2,7 @@ import { DEFAULT_PORT, resolvePort } from './port';
 
 describe('resolvePort', () => {
   it('uses the documented default when PORT is absent', () => {
-    expect(resolvePort({})).toBe(DEFAULT_PORT);
+    expect(resolvePort(undefined)).toBe(DEFAULT_PORT);
   });
 
   it('preserves an explicitly configured port', () => {
