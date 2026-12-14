@@ -30,6 +30,8 @@ Las tres filas son una descomposición de los beneficiarios ya nombrados, no tre
 
 Estas interacciones corresponden al grupo aprobado. La matriz no asigna una interacción a un actor individual como permiso concedido, ni agrega capacidades.
 
+La [matriz actor-capacidad de #80](actor-capability-matrix.md) desglosa productos, inventario, pedidos, distribución, recomendaciones e indicadores y conserva las asignaciones individuales sin evidencia como hipótesis; no decide autorización.
+
 ## Registro de incógnitas
 
 | Relación o decisión | Estado | Evidencia necesaria para cambiarlo |
