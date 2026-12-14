@@ -33,6 +33,14 @@ The controller-unit artifacts are [`test/products.controller.spec.ts`](../test/p
 
 For focused reproduction, use `COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml run --build --rm --no-deps backend-check npm run test:ci -- --runTestsByPath test/products.controller.spec.ts test/orders.controller.spec.ts test/distributions.controller.spec.ts`. Use a unique `COMPOSE_PROJECT_NAME` for isolation. Follow it with the normal `backend-check` command above for lint, types, the full suite and build. This coverage-only addition does not change production behavior and therefore has no artificial RED step; record actual results separately from this procedure.
 
+## Unit CI evidence — #75
+
+The existing manifest declares `test:ci` as `jest --runInBand`; the Dockerfile check stage runs it in the existing `npm run lint && npm run typecheck && npm run test:ci && npm run build` chain. No new workflow, job or command is needed.
+
+The single controlled RED in [draft PR #181](https://github.com/statick88/backend/pull/181) at `5d8bdaee643bc075bcd73aebf79294a3ed54a42c` produced a failing [`verify` job](https://github.com/statick88/backend/actions/runs/49358057167/job/151897221155): lint and types passed, then the deliberately wrong default-port expectation failed with `Expected: 3001` / `Received: 3000` at `src/config/port.spec.ts:6:36`. Jest reported 1 failed / 103 passed tests; the check exited 1 and subsequent build/runtime/smoke did not run. This is failure-propagation evidence, not a product defect; the PostgreSQL failure artifact is not the Jest diagnostic. The [retained RED receipt](../odd/evidence/issue-75/red.json) preserves the native head, log URL and diagnostic beyond the transient experiment.
+
+The corrected head `53def244fd268b2fc989e30e318c45d90df4045b` restores the test byte-for-byte to its original blob `ee2e03f26f8f9f95f9413aea98022e783dea2ab6` (323 bytes); its final test diff against the base is zero. Its native [`verify` job](https://github.com/statick88/backend/actions/runs/49358765947/job/151899737822) passed lint, types, 104 Jest tests in 12 suites, the Nest build, 10 Python contract tests, runtime health and PostgreSQL smoke. See the [GREEN receipt](../odd/evidence/issue-75/green.json). The existing command chain executes module/config/controller rules and validation suites without a workflow change. Later evidence-only heads must pass their own required check; integration, postmerge verification and Project Done are separate from these observed RED/GREEN results.
+
 ## Pending capabilities
 
 AI integration, inventory, authentication, and other unimplemented business capabilities have no test command or evidence claim here. They remain pending until an applicable public manifest, contract, and test artifact exist. In particular, no dependency approval is inferred from this guide.

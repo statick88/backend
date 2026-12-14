@@ -1,0 +1,42 @@
+{
+  "repository": "statick88/backend",
+  "issue": 75,
+  "pullRequest": "https://github.com/statick88/backend/pull/181",
+  "experiment": "single authorized draft-only unit assertion failure; not a production defect",
+  "headSha": "5d8bdaee643bc075bcd73aebf79294a3ed54a42c",
+  "baseSha": "10f760d10e0be47d5ad524cbd91f518f983fb9a6",
+  "runId": 49358057167,
+  "jobId": 151897221155,
+  "jobUrl": "https://github.com/statick88/backend/actions/runs/49358057167/job/151897221155",
+  "event": "pull_request",
+  "runConclusion": "failure",
+  "verifyConclusion": "failure",
+  "watchExitCode": 1,
+  "failingStep": "Run containerized checks",
+  "commandChain": "npm run lint && npm run typecheck && npm run test:ci && npm run build",
+  "manifestTestCommand": "jest --runInBand",
+  "lint": "passed before Jest",
+  "typecheck": "passed before Jest",
+  "diagnostic": {
+    "file": "src/config/port.spec.ts",
+    "location": "6:36",
+    "test": "resolvePort › uses the documented default when PORT is absent",
+    "assertion": "expect(resolvePort(undefined)).toBe(DEFAULT_PORT + 1);",
+    "expected": 3001,
+    "received": 3000,
+    "tests": { "failed": 1, "passed": 103, "total": 104 },
+    "suites": { "failed": 1, "passed": 11, "total": 12 },
+    "exitDiagnostic": "Process completed with exit code 1."
+  },
+  "originalTest": {
+    "blob": "ee2e03f26f8f9f95f9413aea98022e783dea2ab6",
+    "bytes": 323,
+    "sha256": "f3d961a650ab6237858b11a983c0e3f9df4211e8d2150955a65cea0ca7ca7dd2",
+    "assertion": "expect(resolvePort(undefined)).toBe(DEFAULT_PORT);"
+  },
+  "skippedAfterFailure": ["Start and probe runtime", "Run PostgreSQL persistence smoke", "Nest build after failing test:ci"],
+  "failureDiagnosticsAndCleanup": "succeeded; PostgreSQL artifact is not the Jest diagnostic source",
+  "nativeRedRuns": 1,
+  "retried": false,
+  "restorationAndGreen": "required before merge; recorded separately"
+}
