@@ -33,6 +33,10 @@ The controller-unit artifacts are [`test/products.controller.spec.ts`](../test/p
 
 For focused reproduction, use `COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml run --build --rm --no-deps backend-check npm run test:ci -- --runTestsByPath test/products.controller.spec.ts test/orders.controller.spec.ts test/distributions.controller.spec.ts`. Use a unique `COMPOSE_PROJECT_NAME` for isolation. Follow it with the normal `backend-check` command above for lint, types, the full suite and build. This coverage-only addition does not change production behavior and therefore has no artificial RED step; record actual results separately from this procedure.
 
+## Unit CI evidence — #75
+
+The existing manifest declares `test:ci` as `jest --runInBand`; the Dockerfile check stage runs it in the existing `npm run lint && npm run typecheck && npm run test:ci && npm run build` chain. For the controlled draft-PR probe, retain the native check's exact failing Jest diagnostic, check conclusion, and verify-log receipt to show that a unit-test failure blocks the check. Then restore the temporary assertion and retain equivalent native GREEN receipts. This guide records the procedure only: no #75 native RED or GREEN outcome has been observed yet.
+
 ## Pending capabilities
 
 AI integration, inventory, authentication, and other unimplemented business capabilities have no test command or evidence claim here. They remain pending until an applicable public manifest, contract, and test artifact exist. In particular, no dependency approval is inferred from this guide.
