@@ -35,7 +35,11 @@ For focused reproduction, use `COMPOSE_DISABLE_ENV_FILE=1 docker compose -f comp
 
 ## Unit CI evidence — #75
 
-The existing manifest declares `test:ci` as `jest --runInBand`; the Dockerfile check stage runs it in the existing `npm run lint && npm run typecheck && npm run test:ci && npm run build` chain. For the controlled draft-PR probe, retain the native check's exact failing Jest diagnostic, check conclusion, and verify-log receipt to show that a unit-test failure blocks the check. Then restore the temporary assertion and retain equivalent native GREEN receipts. This guide records the procedure only: no #75 native RED or GREEN outcome has been observed yet.
+The existing manifest declares `test:ci` as `jest --runInBand`; the Dockerfile check stage runs it in the existing `npm run lint && npm run typecheck && npm run test:ci && npm run build` chain. No new workflow, job or command is needed.
+
+The single controlled RED in [draft PR #181](https://github.com/statick88/backend/pull/181) at `5d8bdaee643bc075bcd73aebf79294a3ed54a42c` produced a failing [`verify` job](https://github.com/statick88/backend/actions/runs/49358057167/job/151897221155): lint and types passed, then the deliberately wrong default-port expectation failed with `Expected: 3001` / `Received: 3000` at `src/config/port.spec.ts:6:36`. Jest reported 1 failed / 103 passed tests; the check exited 1 and subsequent build/runtime/smoke did not run. This is failure-propagation evidence, not a product defect; the PostgreSQL failure artifact is not the Jest diagnostic. The [retained RED receipt](../odd/evidence/issue-75/red.json) preserves the native head, log URL and diagnostic beyond the transient experiment.
+
+Before GREEN or merge, restore the test byte-for-byte to its original blob `ee2e03f26f8f9f95f9413aea98022e783dea2ab6` and retain corrected-head verification separately. Native GREEN is pending at this record's revision; RED alone does not complete #75.
 
 ## Pending capabilities
 
