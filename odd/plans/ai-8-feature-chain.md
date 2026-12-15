@@ -58,13 +58,15 @@ rewrite the parent's history to manufacture a clean diff.
 
 ## Current contract and evidence boundary
 
-The working backend correction uses `status`; the currently published AI document
-at `864d82c768e18c254f3e7c89fb22d328ee6717f6` uses `kind`.
-Both owners acknowledge this difference. Pin one joint version before changing
-source, the discriminator, contract documentation, C1, or the final verification.
-The shared recommendation preserves the corrected backend and publishes a new AI
-Status-document successor; this recommendation is not the coordinator's decision.
-Do not reuse historical AI `d41` as the final agreement by default.
+The current public AI agreement is pinned at
+`f0ccf6103876929a3e72aad61750957a94892975` (consumer blob
+`96ad7021bf914f5f8fa210b1596ebda440dccbd2`, exact CI49596452032 SUCCESS).
+Its `status` facade matches backend providerf43. AI864d/Kind and d41 remain historical;
+there is no pending discriminator, product/ML or review-strategy choice.
+The corrected code/test candidate is `c8491bb26798d58893547e265a111d26c596bae2`.
+[Current C1 evidence](../evidence/ai-8-c1-current/receipt.md) records actual3/3 calls,
+serverPOST200/200/422, and original launcher failure plus successful owned cleanup
+recovery; no historical receipt is renamed. Source/test blobs remain unchanged.
 
 The corrected working validator checks representation/configuration/input/FKs,
 method states/reasons/count types, abstention and a zero-count baseline; it does
@@ -95,9 +97,9 @@ env-file loading with `COMPOSE_DISABLE_ENV_FILE=1`.
 
 - [x] Human feature-chain selection and default baseline recorded.
 - [x] Existing dirty source/history preserved, independent plan-only tracker created.
-- [ ] Joint facade/document pin selected before source changes.
-- [ ] Complete child 1 and child 2: risk-item-2 commits with their tests/docs.
-- [ ] Actual corrected C1 and C2 evidence, frozen refs, owned cleanup and current-base CI.
+- [x] Current joint Status agreement publicly pinned and aligned; no facade flip.
+- [x] Child1 #190 /00d and child2 #191 /c849: risk-item-2 source/tests/docs with current-base CI.
+- [x] Corrected executable snapshot c849: real C1, C2, own cleanup/recovery and per-base CI observed.
 - [ ] One final independent verifier over the entire client/matrix and public full-pinned AI docs/ODD.
 - [ ] Complete tracker required CI on its current base; only then normal protected merge and postmerge checks.
 - [ ] Both-repository integration/CI and coordinated issue/Project completion.
