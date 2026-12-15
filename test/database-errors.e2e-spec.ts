@@ -8,6 +8,7 @@ import type { Server } from 'node:http';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
+import { isDeepStrictEqual } from 'node:util';
 import { Pool } from 'pg';
 import request from 'supertest';
 
@@ -24,11 +25,16 @@ const CHILD_MAX_BUFFER = 1_024 * 1_024;
 
 interface ChildResult {
   completed: true;
-  status: number;
-  body: unknown;
+  successStatus: number;
+  successBodyExact: boolean;
+  successQueryDelta: number;
+  failureStatus: number;
+  failureEnvelopeExact: boolean;
+  failureQueryDelta: number;
   constructorUsesSyntheticConfig: boolean;
-  queryDelta: number;
   endCalls: number;
+  successBodyContainsCanary: boolean;
+  failureBodyContainsCanary: boolean;
 }
 
 function isChildResult(value: unknown): value is ChildResult {
@@ -37,12 +43,17 @@ function isChildResult(value: unknown): value is ChildResult {
   }
 
   const result = value as Record<string, unknown>;
-  if (result.completed !== true || typeof result.status !== 'number' || typeof result.constructorUsesSyntheticConfig !== 'boolean'
-    || typeof result.queryDelta !== 'number' || typeof result.endCalls !== 'number') {
-    return false;
-  }
-
-  return 'body' in result;
+  return result.completed === true
+    && typeof result.successStatus === 'number'
+    && typeof result.successBodyExact === 'boolean'
+    && typeof result.successQueryDelta === 'number'
+    && typeof result.failureStatus === 'number'
+    && typeof result.failureEnvelopeExact === 'boolean'
+    && typeof result.failureQueryDelta === 'number'
+    && typeof result.constructorUsesSyntheticConfig === 'boolean'
+    && typeof result.endCalls === 'number'
+    && typeof result.successBodyContainsCanary === 'boolean'
+    && typeof result.failureBodyContainsCanary === 'boolean';
 }
 
 function parseChildResult(stdout: string): ChildResult | undefined {
@@ -72,7 +83,12 @@ function containsCanary(value: string): boolean {
 if (process.env[CHILD_FLAG] === '1') {
   describe('Database error child probe', () => {
     it('captures the public product-query failure boundary', async () => {
-      const query = jest.fn<Promise<{ rows: never[] }>, [statement: string]>(() => Promise.resolve({ rows: [] }));
+      const fixture = {
+        id: '52000000-0000-4000-8000-000000000001',
+        name: 'Issue 52 fixture',
+        category: 'Adapter evidence',
+      };
+      const query = jest.fn<Promise<{ rows: typeof fixture[] }>, [statement: string]>(() => Promise.resolve({ rows: [fixture] }));
       const end = jest.fn(() => Promise.resolve());
       jest.mocked(Pool).mockImplementation(() => ({
         query,
@@ -85,23 +101,45 @@ if (process.env[CHILD_FLAG] === '1') {
       await app.init();
 
       const poolOptions = jest.mocked(Pool).mock.calls[0]?.[0];
-      const queryCountBeforeRequest = query.mock.calls.length;
-      query.mockRejectedValueOnce(new Error(`driver rejected ${CANARY_URI} user=${CANARY_USER} password=${CANARY_PASSWORD}`));
-      const response = await (async () => {
+      const observations = await (async () => {
+        const queryCountBeforeSuccess = query.mock.calls.length;
+
         try {
-          return await request(app.getHttpServer() as Server).get('/api/products');
+          const successResponse = await request(app.getHttpServer() as Server).get('/api/products');
+          const successBodyExact = isDeepStrictEqual(successResponse.body, { products: [fixture] });
+          const successQueryDelta = query.mock.calls.length - queryCountBeforeSuccess;
+          const serializedSuccessBody = JSON.stringify(successResponse.body);
+          const successBodyContainsCanary = typeof serializedSuccessBody === 'string' && containsCanary(serializedSuccessBody);
+
+          const inputError = new Error(`driver rejected ${CANARY_URI} user=${CANARY_USER} password=${CANARY_PASSWORD}`);
+          query.mockRejectedValueOnce(inputError);
+          const queryCountBeforeFailure = query.mock.calls.length;
+          const failureResponse = await request(app.getHttpServer() as Server).get('/api/products');
+          const failureBody: unknown = failureResponse.body as unknown;
+          const failureEnvelopeExact = isDeepStrictEqual(failureBody, { statusCode: 500, message: 'Internal server error' });
+          const failureQueryDelta = query.mock.calls.length - queryCountBeforeFailure;
+          const serializedFailureBody = JSON.stringify(failureBody);
+          const failureBodyContainsCanary = typeof serializedFailureBody === 'string' && containsCanary(serializedFailureBody);
+
+          return {
+            successStatus: successResponse.status,
+            successBodyExact,
+            successQueryDelta,
+            failureStatus: failureResponse.status,
+            failureEnvelopeExact,
+            failureQueryDelta,
+            successBodyContainsCanary,
+            failureBodyContainsCanary,
+          };
         } finally {
           await app.close();
         }
       })();
 
-      const responseBody: unknown = response.body as unknown;
       const candidate: unknown = {
         completed: true,
-        status: response.status,
-        body: responseBody,
+        ...observations,
         constructorUsesSyntheticConfig: poolOptions?.connectionString === SYNTHETIC_DATABASE_URL,
-        queryDelta: query.mock.calls.length - queryCountBeforeRequest,
         endCalls: end.mock.calls.length,
       };
       if (!isChildResult(candidate)) {
@@ -163,34 +201,36 @@ if (process.env[CHILD_FLAG] === '1') {
           return;
         }
 
-        const bodySerialized = JSON.stringify(result.body);
-        const bodyIsSerialized = typeof bodySerialized === 'string';
-        const body = result.body;
-        const genericEnvelope = typeof body === 'object' && body !== null
-          && 'message' in body && body.message === 'Internal server error'
-          && 'statusCode' in body && body.statusCode === 500;
         const observation = {
-          status: result.status,
-          genericEnvelope,
+          successStatus: result.successStatus,
+          successBodyExact: result.successBodyExact,
+          successQueryDelta: result.successQueryDelta,
+          failureStatus: result.failureStatus,
+          failureEnvelopeExact: result.failureEnvelopeExact,
+          failureQueryDelta: result.failureQueryDelta,
           syntheticConfig: result.constructorUsesSyntheticConfig,
-          queryDelta: result.queryDelta,
           endCalls: result.endCalls,
-          bodyIsSerialized,
-          httpBodyContainsCanary: bodyIsSerialized && containsCanary(bodySerialized),
+          successBodyContainsCanary: result.successBodyContainsCanary,
+          failureBodyContainsCanary: result.failureBodyContainsCanary,
           stdoutContainsCanary: containsCanary(stdout),
           stderrContainsCanary: containsCanary(stderr),
+          safeDiagnosticPresent: stderr.includes('Database query failed'),
         };
 
         expect(observation).toEqual({
-          status: 500,
-          genericEnvelope: true,
+          successStatus: 200,
+          successBodyExact: true,
+          successQueryDelta: 1,
+          failureStatus: 500,
+          failureEnvelopeExact: true,
+          failureQueryDelta: 1,
           syntheticConfig: true,
-          queryDelta: 1,
           endCalls: 1,
-          bodyIsSerialized: true,
-          httpBodyContainsCanary: false,
+          successBodyContainsCanary: false,
+          failureBodyContainsCanary: false,
           stdoutContainsCanary: false,
           stderrContainsCanary: false,
+          safeDiagnosticPresent: true,
         });
       } finally {
         rmSync(scratch, { recursive: true, force: true });
