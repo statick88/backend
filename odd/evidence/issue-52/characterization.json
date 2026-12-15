@@ -1,0 +1,83 @@
+{
+  "repository": "statick88/backend",
+  "issue": 52,
+  "scope": "one local synthetic Pool.query failure on public GET /api/products; no real credentials, DB or external service",
+  "sourceBase": "d037f69ca0f3b67d04251fc09a847380b2354f99",
+  "testFile": "test/database-errors.e2e-spec.ts",
+  "testBlob": "a2073cba2d32f268da07bd45e24fe28b73857dbe",
+  "job": "job-44",
+  "exitCode": 1,
+  "logPath": "/tmp/gpIVKkZH/gentle-jobs-IXmZqF/job-44.log",
+  "commands": "npm run lint && npm run typecheck && npm run test:ci -- --runTestsByPath test/database-errors.e2e-spec.ts",
+  "lint": "passed",
+  "typecheck": "passed",
+  "childHarness": {
+    "exitedSuccessfully": true,
+    "spawnedWithoutError": true,
+    "timedOut": false,
+    "markerPresent": true
+  },
+  "observations": {
+    "status": 500,
+    "genericEnvelope": true,
+    "syntheticConfig": true,
+    "queryDelta": 1,
+    "endCalls": 1,
+    "bodyIsSerialized": true,
+    "httpBodyContainsCanary": false,
+    "stdoutContainsCanary": false,
+    "stderrContainsCanary": true
+  },
+  "assertion": "canary absence across HTTP/stdout/stderr",
+  "assertionLocation": "test/database-errors.e2e-spec.ts:184:29",
+  "jest": {
+    "failed": 1,
+    "total": 1,
+    "suitesFailed": 1,
+    "suitesTotal": 1
+  },
+  "meaning": "At least one entirely invented URI/user/password canary appears in captured child stderr with the real framework ConsoleLogger. The HTTP envelope remains generic and Pool close is called once.",
+  "notEstablished": [
+    "real credential exposure",
+    "real pg driver necessarily emits credentials",
+    "all CRUD paths",
+    "universal secret absence",
+    "mock as real PostgreSQL persistence",
+    "explicit client.release lifecycle"
+  ],
+  "sandbox": {
+    "image": "sha256:8ff80fbf93b86b6dfd07113ae639b2735aa8c0792512beda73994576d5464ea8",
+    "pull": "never",
+    "network": "none",
+    "rootToolchainAndTestMount": "read-only",
+    "environment": "empty allowlist; child receives only safe keys and literal synthetic DATABASE_URL",
+    "limits": "user1000/caps-drop-all/no-new-privileges/pids128/memory2g/cpus2/nofile1024/file64MiB/wall120s; private tmp256MiB/dist128MiB"
+  },
+  "productionChanges": "none; only new test and ODD artifacts",
+  "nextStep": "Report exact reproduction and minimal DatabaseService.listProducts boundary for scope review BEFORE production sanitization/logger/guard/global-handler changes. Independent final verification remains pending, not bypassed.",
+  "independentVerification": {
+    "task": "mxob92qe-o-i9qz",
+    "sourceBase": "d037f69ca0f3b67d04251fc09a847380b2354f99",
+    "testBlob": "a2073cba2d32f268da07bd45e24fe28b73857dbe",
+    "sourceBinding": "verified by command before runtime",
+    "exitCode": 1,
+    "stdoutTruncated": false,
+    "jests": {
+      "failed": 1,
+      "total": 1,
+      "suitesFailed": 1,
+      "suitesTotal": 1,
+      "timeSeconds": 14.234
+    },
+    "result": "same synthetic stderr canary independently reproduced; HTTP protected and one query/end observed",
+    "ac1": "unmet",
+    "ac2": "supported by pinned existing real-PostgreSQL smoke, not freshly executed",
+    "setupFailure": false,
+    "unavailable": false,
+    "timedOut": false,
+    "retried": false,
+    "limitations": "bounded synthetic GET/query failure only; no actual credential exposure, driver behavior or universal leakage claim",
+    "productionChanges": "none",
+    "nativeApproval": "none; RDD off, continuation not executed"
+  }
+}

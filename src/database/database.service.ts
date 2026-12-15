@@ -49,7 +49,9 @@ export class DatabaseService implements OnModuleInit, OnModuleDestroy {
 
   async listProducts(): Promise<Product[]> {
     await this.initializeSchema();
-    const result = await this.pool.query<Product>('SELECT id, name, category FROM products ORDER BY name, id');
+    const result = await this.pool.query<Product>('SELECT id, name, category FROM products ORDER BY name, id').catch(() => {
+      throw new Error('Database query failed');
+    });
     return result.rows;
   }
 
