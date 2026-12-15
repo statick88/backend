@@ -224,6 +224,9 @@ process.stdin.on("end", () => {
 assert_rejection_leaves_collections_unchanged 400 '{"message":"Bad Request","statusCode":400}' \
   --request POST "${base_url}/api/products" --header 'Content-Type: application/json' \
   --data '{"name":" ","category":"Verification"}'
+assert_rejection_leaves_collections_unchanged 400 '{"message":"Bad Request","statusCode":400}' \
+  --request PATCH "${base_url}/api/products/${product_id}" --header 'Content-Type: application/json' \
+  --data '{"name":"Rejected partial product update","category":" "}'
 assert_rejection_leaves_collections_unchanged 404 '{"message":"Not Found","statusCode":404}' \
   --request POST "${base_url}/api/orders" --header 'Content-Type: application/json' \
   --data '{"productId":"00000000-0000-4000-8000-000000000000","quantity":1}'
