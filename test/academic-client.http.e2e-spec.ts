@@ -1,10 +1,18 @@
 import { ConsoleLogger } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
+import { execFile } from 'node:child_process';
 import { createServer, Server } from 'node:http';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
 
 import { AcademicClientService, AcademicOutcome } from '../src/academic/academic-client.service';
 
 const CANARY = 'ACADEMIC_SYNTHETIC_PRIVATE_VALUE';
+const CHILD_FLAG = 'ACADEMIC_CONSUMER_LOG_CHILD';
+const REAL_PYTHON_MODE = process.env.ACADEMIC_REAL_PYTHON;
+if (REAL_PYTHON_MODE !== undefined && REAL_PYTHON_MODE !== '1') {
+  throw new Error('Academic real-Python harness mode must be exactly 1');
+}
 const P1 = '00000000-0000-4000-8000-000000000001';
 const P2 = '00000000-0000-4000-8000-000000000002';
 
@@ -163,6 +171,33 @@ const scenarios: Scenario[] = [
     outcome: 'invalid_response',
     response: { ...original, input: emptyInput },
   },
+  {
+    name: 'rejects a method with an incompatible count type',
+    outcome: 'invalid_response',
+    response: { ...original, baseline: { ...original.baseline, order_record_count: CANARY } },
+  },
+  {
+    name: 'rejects incompatible method configuration',
+    outcome: 'invalid_response',
+    response: { ...original, configuration: { ...original.configuration, prototype: CANARY } },
+  },
+  {
+    name: 'rejects an unexpected method status',
+    outcome: 'invalid_response',
+    response: { ...original, prototype: { ...original.prototype, status: CANARY } },
+  },
+  {
+    name: 'rejects additional remote fields rather than returning them',
+    outcome: 'invalid_response',
+    response: { ...original, trace: CANARY },
+  },
+  {
+    name: 'keeps the harness URL independent from the payload',
+    outcome: 'invalid_input',
+    status: 422,
+    response: { errors: [CANARY] },
+    payloadTarget: true,
+  },
 ];
 
 async function listen(server: Server): Promise<number> {
@@ -275,10 +310,81 @@ async function runScenario(scenario: Scenario): Promise<void> {
   }
 }
 
-describe('Academic client C2 fundamental/configuration safety', () => {
-  for (const scenario of scenarios) {
-    it(scenario.name, async () => {
-      await runScenario(scenario);
-    }, 10000);
+if (REAL_PYTHON_MODE === '1') {
+  const invalidInput = {
+    ...snapshot(),
+    products: snapshot().products.map((product) => ({ ...product, name: ' ' })),
+    orders: snapshot().orders.map((order) => ({ ...order, quantity: 0 })),
+  };
+  const realCases: { name: string; input: unknown; expected: unknown }[] = [
+    { name: 'validates the original complete Python record', input: snapshot(), expected: { status: 'ok', record: original } },
+    { name: 'validates Python abstention', input: emptyInput, expected: { status: 'abstain', record: emptyRecord } },
+    { name: 'maps the actual Python 422 without remote details', input: invalidInput, expected: { status: 'invalid_input' } },
+  ];
+  describe('Academic client C1 real Python', () => {
+    for (const scenario of realCases) {
+      it(scenario.name, async () => {
+        const attempts: number[] = [];
+        const before = structuredClone(scenario.input);
+        const moduleRef = await Test.createTestingModule({
+          providers: [{
+            provide: AcademicClientService,
+            useFactory: () => new AcademicClientService({
+              targetUrl: 'http://127.0.0.1:8000/academic/prototype',
+              onAttempt: () => { attempts.push(1); },
+            }),
+          }],
+        }).setLogger(new ConsoleLogger()).compile();
+        try {
+          const result = await moduleRef.get(AcademicClientService).evaluate(scenario.input);
+          expect(result).toStrictEqual(scenario.expected);
+          expect(attempts).toEqual([1]);
+          expect(scenario.input).toEqual(before);
+        } finally {
+          await moduleRef.close();
+        }
+      }, 10000);
+    }
+  });
+} else {
+  describe('Academic client C2 rule', () => {
+    for (const scenario of scenarios) {
+      it(scenario.name, async () => {
+        await runScenario(scenario);
+      }, 10000);
+    }
+  });
+
+  if (process.env[CHILD_FLAG] !== '1') {
+    describe('Academic client real output privacy', () => {
+      it('keeps remote canaries out of actual stdout and stderr', async () => {
+        const requireFromHere = createRequire(__filename);
+        const jestCli = join(requireFromHere.resolve('jest/package.json'), '..', 'bin', 'jest.js');
+        const execution = await new Promise<{ code: number | string; stdout: string; stderr: string }>((resolve) => {
+          execFile(process.execPath, [jestCli, '--runInBand', '--runTestsByPath', __filename], {
+            timeout: 25000,
+            maxBuffer: 1024 * 1024,
+            env: {
+              PATH: '/usr/local/bin:/usr/bin:/bin',
+              HOME: '/tmp/academic-client-home',
+              TMPDIR: '/tmp',
+              NODE_ENV: 'test',
+              [CHILD_FLAG]: '1',
+            },
+          }, (error, stdout, stderr) => {
+            resolve({
+              code: error === null ? 0 : typeof error.code === 'number' ? error.code : 'spawn_error',
+              stdout,
+              stderr,
+            });
+          });
+        });
+        expect({
+          childExit: execution.code,
+          stdoutContainsCanary: execution.stdout.includes(CANARY),
+          stderrContainsCanary: execution.stderr.includes(CANARY),
+        }).toEqual({ childExit: 0, stdoutContainsCanary: false, stderrContainsCanary: false });
+      }, 30000);
+    });
   }
-});
+}
