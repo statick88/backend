@@ -1,3 +1,5 @@
+> Las quince filas de #49 se conservan como análisis histórico. La decisión posterior de #192, separada al final, establece solo el límite técnico de ingreso del backend.
+
 # Matriz de necesidades y límites de acceso pendientes
 
 Esta matriz cubre [#49](https://github.com/statick88/backend/issues/49). Relaciona los tres actores contextuales de Calva y Calva con las cinco capacidades del [contexto C4](architecture/c4-context.md), **sin conceder acceso ni seleccionar un mecanismo de autenticación**.
@@ -55,3 +57,20 @@ La selección posterior de una estrategia o mecanismo corresponde a una decisió
 - Cada fila diferencia una necesidad por validar de un límite aprobado o implementado; no hay acceso concedido por omisión.
 - No se selecciona proveedor, protocolo ni rol no aprobado.
 - La relación contextual `R-C1` y los estados pendientes de negocio y acceso no cambian.
+
+## Decisión técnica posterior: ingreso #192
+
+Google identifica cuentas explícitamente autorizadas por configuración del
+servidor, mediante `sub` verificado. En las APIs técnicas actuales:
+
+| Rol de aplicación | Consultas | Escrituras existentes |
+| --- | --- | --- |
+| `admin` | Permitidas | Permitidas |
+| `collaborator` | Permitidas | Denegadas |
+
+Solo `GET /health` es público y devuelve disponibilidad mínima, sin datos
+sensibles. Un rol enviado por el cliente no concede acceso; una política
+desconocida se deniega. Esto no asigna permisos empresariales a propietarios
+contextuales, no ratifica datos comerciales ni concede acceso al servicio IA.
+No hay alta abierta, dominios implícitos ni identidad de servicio.
+Los valores privados de cuentas y tokens se configuran fuera del repositorio.

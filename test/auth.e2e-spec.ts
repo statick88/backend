@@ -5,12 +5,13 @@ import type { Server } from 'node:http';
 import request from 'supertest';
 
 import { AppController } from '../src/app.controller';
+import { AppModule } from '../src/app.module';
 import { AccessGuard } from '../src/auth/access.guard';
 import { PublicHealth, RequiresAccess } from '../src/auth/access-policy';
 import { AUTH_CONFIG } from '../src/auth/auth.config';
 import { GoogleTokenVerifier } from '../src/auth/google-token.verifier';
 import { DatabaseService } from '../src/database/database.service';
-import { adminAuthorization, collaboratorAuthorization, authFixtureConfig, createVerifierFixture } from './helpers/auth-fixture';
+import { adminAuthorization, collaboratorAuthorization, authFixtureConfig, createVerifierFixture, withAuthFixture } from './helpers/auth-fixture';
 
 interface RecordFixture { id: number; name: string }
 let records: RecordFixture[] = [];
@@ -145,5 +146,69 @@ describe('Real ingress guard over HTTP (synthetic identity, not Google login)', 
       .expect(401).expect({ message: 'Unauthorized', statusCode: 401 });
     expect(verifier.verify).not.toHaveBeenCalled();
     expect(write).not.toHaveBeenCalled();
+  });
+});
+
+describe('Actual AppModule business ingress integration', () => {
+  let app: INestApplication;
+  let server: Server;
+  const product = { id: '00000000-0000-4000-8000-000000000001', name: 'Synthetic', category: 'Test' };
+  const order = { id: '00000000-0000-4000-8000-000000000002', productId: product.id, quantity: 1 };
+  const distribution = { id: '00000000-0000-4000-8000-000000000003', orderId: order.id, status: 'pending' };
+  const writes = jest.fn();
+  const database = {
+    isReady: () => Promise.resolve(true),
+    listProducts: () => Promise.resolve([product]),
+    listOrders: () => Promise.resolve([order]),
+    listDistributions: () => Promise.resolve([distribution]),
+    findProduct: () => Promise.resolve(product),
+    findOrder: () => Promise.resolve(order),
+    findDistribution: () => Promise.resolve(distribution),
+    createProduct: () => { writes(); return Promise.resolve(product); },
+    updateProduct: () => { writes(); return Promise.resolve(product); },
+    createOrder: () => { writes(); return Promise.resolve(order); },
+    createDistribution: () => { writes(); return Promise.resolve(distribution); },
+    updateDistribution: () => { writes(); return Promise.resolve({ ...distribution, status: 'in_transit' }); },
+  };
+  const queryPaths = [
+    '/api/products', '/api/products/' + product.id,
+    '/api/orders', '/api/orders/' + order.id,
+    '/api/distributions', '/api/distributions/' + distribution.id,
+  ];
+  const writeCases = [
+    ['post', '/api/products', { name: 'new', category: 'test' }],
+    ['patch', '/api/products/' + product.id, { name: 'updated' }],
+    ['post', '/api/orders', { productId: product.id, quantity: 1 }],
+    ['post', '/api/distributions', { orderId: order.id }],
+    ['patch', '/api/distributions/' + distribution.id, { status: 'in_transit' }],
+  ] as const;
+
+  beforeAll(async () => {
+    const moduleRef = await withAuthFixture(Test.createTestingModule({ imports: [AppModule] }))
+      .overrideProvider(DatabaseService).useValue(database).compile();
+    app = moduleRef.createNestApplication();
+    await app.init();
+    server = app.getHttpServer() as Server;
+  });
+  beforeEach(() => writes.mockClear());
+  afterAll(async () => { await app.close(); });
+
+  it.each(queryPaths)('rejects anonymous queries at %s', async (path) => {
+    await request(server).get(path).expect(401).expect({ message: 'Unauthorized', statusCode: 401 });
+    expect(writes).not.toHaveBeenCalled();
+  });
+  it.each(queryPaths)('preserves authorized query bodies for both roles at %s', async (path) => {
+    const admin = await request(server).get(path).set('Authorization', adminAuthorization).expect(200);
+    await request(server).get(path).set('Authorization', collaboratorAuthorization).expect(200).expect(admin.body);
+    expect(writes).not.toHaveBeenCalled();
+  });
+  it.each(writeCases)('rejects anonymous %s %s before database writes', async (method, path, body) => {
+    await request(server)[method](path).send(body).expect(401).expect({ message: 'Unauthorized', statusCode: 401 });
+    expect(writes).not.toHaveBeenCalled();
+  });
+  it.each(writeCases)('rejects collaborator %s %s before database writes', async (method, path, body) => {
+    await request(server)[method](path).set('Authorization', collaboratorAuthorization).send(body)
+      .expect(403).expect({ message: 'Forbidden', statusCode: 403 });
+    expect(writes).not.toHaveBeenCalled();
   });
 });

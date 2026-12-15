@@ -1,0 +1,9 @@
+# Explicit test-only runtime. Never deploy this overlay.
+services:
+  backend:
+    build:
+      target: check
+    command:
+      - sh
+      - -ec
+      - npm run build && exec node test/helpers/auth-smoke.bootstrap.cjs
