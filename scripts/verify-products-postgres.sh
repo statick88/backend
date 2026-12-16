@@ -8,8 +8,14 @@ base_url="http://127.0.0.1:${backend_port}"
 export COMPOSE_DISABLE_ENV_FILE=1
 export BACKEND_PORT="${backend_port}"
 
-docker compose -p "${project_name}" -f compose.yaml up -d --build --wait
+docker compose -p "${project_name}" -f compose.yaml -f compose.auth-smoke.yaml up -d --build --wait --wait-timeout 180
 curl --fail --silent --show-error "${base_url}/health" >/dev/null
+
+# Only this explicit test runtime accepts the finite synthetic identities via DI.
+business_authorization='Bearer synthetic-admin'
+curl() {
+  command curl --header "Authorization: ${business_authorization}" "$@"
+}
 
 snapshot_collections() {
   local products orders distributions
@@ -257,5 +263,24 @@ process.stdin.on("end", () => {
   if (!Array.isArray(response.distributions) || !response.distributions.some((distribution) => distribution.id === id && distribution.status === "in_transit")) process.exit(1);
 });
 ' "${distribution_id}"
+
+# Queries still work as collaborator; each denied write preserves all collections.
+business_authorization='Bearer synthetic-collaborator'
+assert_rejection_leaves_collections_unchanged 403 '{"message":"Forbidden","statusCode":403}' \
+  --request POST "${base_url}/api/products" --header 'Content-Type: application/json' \
+  --data '{"name":"Denied product","category":"Verification"}'
+assert_rejection_leaves_collections_unchanged 403 '{"message":"Forbidden","statusCode":403}' \
+  --request PATCH "${base_url}/api/products/${product_id}" --header 'Content-Type: application/json' \
+  --data '{"name":"Denied update"}'
+assert_rejection_leaves_collections_unchanged 403 '{"message":"Forbidden","statusCode":403}' \
+  --request POST "${base_url}/api/orders" --header 'Content-Type: application/json' \
+  --data "{\"productId\":\"${product_id}\",\"quantity\":1}"
+assert_rejection_leaves_collections_unchanged 403 '{"message":"Forbidden","statusCode":403}' \
+  --request POST "${base_url}/api/distributions" --header 'Content-Type: application/json' \
+  --data "{\"orderId\":\"${order_id}\"}"
+assert_rejection_leaves_collections_unchanged 403 '{"message":"Forbidden","statusCode":403}' \
+  --request PATCH "${base_url}/api/distributions/${distribution_id}" --header 'Content-Type: application/json' \
+  --data '{"status":"delivered"}'
+business_authorization='Bearer synthetic-admin'
 
 echo "PostgreSQL product, order, and distribution API verification passed."

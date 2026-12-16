@@ -1,5 +1,6 @@
 import { BadRequestException, Body, Controller, Get, NotFoundException, Param, Post } from '@nestjs/common';
 
+import { RequiresAccess } from '../auth/access-policy';
 import { DatabaseService } from '../database/database.service';
 import type { Order } from './order';
 
@@ -55,6 +56,7 @@ export class OrdersController {
   constructor(private readonly database: DatabaseService) {}
 
   @Post()
+  @RequiresAccess('write')
   async create(@Body() body: unknown): Promise<Order> {
     const order = validateOrder(body);
     if ((await this.database.findProduct(order.productId)) === undefined) {
@@ -65,11 +67,13 @@ export class OrdersController {
   }
 
   @Get()
+  @RequiresAccess('query')
   async list(): Promise<{ orders: Order[] }> {
     return { orders: await this.database.listOrders() };
   }
 
   @Get(':id')
+  @RequiresAccess('query')
   async get(@Param('id') id: string): Promise<Order> {
     validateId(id);
     const order = await this.database.findOrder(id);

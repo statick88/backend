@@ -1,3 +1,5 @@
+> El análisis histórico de #87 se conserva abajo. El alcance posterior aprobado para #192 está separado al final; no reescribe aquella entrega documental.
+
 # Estrategia de autenticación — decisión pendiente
 
 Este documento cubre [backend#87](https://github.com/statick88/backend/issues/87). Compara alternativas, riesgos y criterios para una decisión futura; **no selecciona ni aprueba** una estrategia y no autoriza su implementación.
@@ -53,3 +55,58 @@ Tampoco implementa autenticación o autorización, concede acceso, modifica cont
 
 - La comparación anterior enumera alternativas, sus supuestos y límites, junto con riesgos y criterios de validación revisables.
 - El estado PENDIENTE y las no-decisiones impiden interpretar este documento como selección, aprobación o implementación de autenticación.
+
+## Alcance posterior aprobado: #192
+
+La decisión posterior de [#192](https://github.com/statick88/backend/issues/192)
+autoriza Google y cuentas explícitamente aprobadas: administradores modifican,
+colaboradores consultan y solo `GET /health` permanece público. No modifica
+retroactivamente el alcance documental de #49/#87.
+
+La primera unidad incorporó configuración y el adaptador de verificación sin
+activar el guard. La unidad de integración registra el guard global y las
+políticas explícitas de negocio junto con su cobertura CI/PostgreSQL; el código
+no acredita por sí solo un despliegue protegido.
+
+| Nombre de configuración | Contrato server-side |
+| --- | --- |
+| `GOOGLE_CLIENT_ID` | Audiencia OAuth explícita, no vacía y sin espacios de relleno. |
+| `AUTH_AUTHORIZED_ACCOUNTS` | Objeto JSON no vacío: Google `sub` → `admin` o `collaborator`. |
+
+Los valores se aprovisionan manualmente fuera del repositorio. No hay alta
+abierta, dominio implícito, rol enviado por el cliente ni identidad de servicio.
+La configuración ausente o inválida debe detener el arranque con
+`Authentication configuration is required and must be valid`, sin su valor
+ni causa original. Antes de un arranque correcto no se puede servir health.
+
+El adaptador usa [google-auth-library 10.5.0](https://github.com/googleapis/google-auth-library-nodejs/tree/v10.5.0)
+y `OAuth2Client.verifyIdToken`, siempre con audiencia requerida. El SDK verifica
+firma, issuer y ventana temporal; solo se utiliza el `sub` verificado para
+consultar roles del servidor. No implementamos criptografía JWT propia.
+Las pruebas del adaptador reemplazan el SDK: no prueban un login Google real.
+Los fallos se sanitizan a Unauthorized, sin token, claims ni cause.
+
+El subárbol `rimraf@5.0.10` incorporado por el SDK fija `glob` 14.0.6 y
+`minimatch` 11.0.10 mediante overrides acotados, para conservar la política de
+dependencias existente y corregir los avisos de glob del nuevo subárbol.
+No se relajan los tests de seguridad ni se actualizan paquetes preexistentes.
+Las correcciones publicadas se contrastan con [minimatch 11.0.10](https://github.com/advisories/GHSA-3924-r96c-gp9w)
+y [glob 14.0.6](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g).
+La instalación limpia, la compatibilidad del nuevo subárbol y el audit son
+comprobaciones distintas del login Google real, que estas pruebas no realizan.
+
+### Núcleo de autorización y límite de activación
+
+El guard aplica políticas explícitas por handler: `query` para ambos roles y
+`write` solo para `admin`; una política desconocida se rechaza. El principal
+proviene del verificador y el rol del mapa server-side, nunca de headers o body.
+Solo el handler marcado y la ruta exacta `GET /health` se eximen. Los errores
+son 401/403 genéricos, sin detalles del token ni de la verificación.
+Las pruebas HTTP del núcleo usan handlers sintéticos bajo `test/` y el
+controlador health real; no publican nuevos endpoints de producción.
+El registro global y las políticas de negocio se integran junto con la
+configuración CI y cobertura PostgreSQL autorizada. El smoke usa un bootstrap
+solo del target check, sustituye únicamente el verificador y conserva config,
+guard, política y DB reales. El runtime normal no incluye ese archivo ni acepta
+identidades sintéticas. El estado verificado y la publicación se registran por
+separado; ninguna prueba inyectada acredita login Google real.

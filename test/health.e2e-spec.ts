@@ -4,15 +4,16 @@ import type { Server } from 'node:http';
 import request from 'supertest';
 import { AppModule } from '../src/app.module';
 import { DatabaseService } from '../src/database/database.service';
+import { withAuthFixture } from './helpers/auth-fixture';
 
 describe('Health endpoint', () => {
   let app: INestApplication;
   const database = { isReady: jest.fn<Promise<boolean>, []>() };
 
   beforeAll(async () => {
-    const moduleRef = await Test.createTestingModule({
+    const moduleRef = await withAuthFixture(Test.createTestingModule({
       imports: [AppModule],
-    })
+    }))
       .overrideProvider(DatabaseService)
       .useValue(database)
       .compile();

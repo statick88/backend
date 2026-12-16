@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { isDeepStrictEqual } from 'node:util';
 import { Pool } from 'pg';
-import request from 'supertest';
+import { authorizedRequest as request, withAuthFixture } from './helpers/auth-fixture';
 
 import { AppModule } from '../src/app.module';
 
@@ -96,7 +96,7 @@ if (process.env[CHILD_FLAG] === '1') {
         end,
       }) as unknown as Pool);
 
-      const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+      const moduleRef = await withAuthFixture(Test.createTestingModule({ imports: [AppModule] })).compile();
       const app: INestApplication = moduleRef.createNestApplication({ logger: new ConsoleLogger() });
       await app.init();
 

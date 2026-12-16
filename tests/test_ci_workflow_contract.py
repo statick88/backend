@@ -23,6 +23,11 @@ def step(name: str) -> str:
 
 
 class CiWorkflowContractTests(unittest.TestCase):
+    def test_required_job_supplies_only_synthetic_auth_configuration(self) -> None:
+        self.assertIn("GOOGLE_CLIENT_ID: synthetic-client.apps.googleusercontent.com", WORKFLOW)
+        self.assertIn('AUTH_AUTHORIZED_ACCOUNTS: \'{"synthetic-admin":"admin","synthetic-collaborator":"collaborator"}\'', WORKFLOW)
+        self.assertNotIn("AUTH_BYPASS", WORKFLOW)
+
     def test_postgres_smoke_runs_after_runtime_probe_in_required_verify_job(self) -> None:
         runtime_index = WORKFLOW.index("- name: Start and probe runtime")
         smoke_index = WORKFLOW.index("- name: Run PostgreSQL persistence smoke")

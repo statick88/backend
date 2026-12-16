@@ -1,7 +1,7 @@
 import type { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import type { Server } from 'node:http';
-import request from 'supertest';
+import { authorizedRequest as request, withAuthFixture } from './helpers/auth-fixture';
 
 import { AppModule } from '../src/app.module';
 import { DatabaseService } from '../src/database/database.service';
@@ -29,7 +29,7 @@ describe('Order endpoints', () => {
 
   beforeAll(async () => {
     database.isReady.mockResolvedValue(true);
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
+    const moduleRef = await withAuthFixture(Test.createTestingModule({ imports: [AppModule] }))
       .overrideProvider(DatabaseService)
       .useValue(database)
       .compile();
