@@ -92,3 +92,16 @@ Las correcciones publicadas se contrastan con [minimatch 11.0.10](https://github
 y [glob 14.0.6](https://github.com/advisories/GHSA-c6wh-w8c3-cv3g).
 La instalación limpia, la compatibilidad del nuevo subárbol y el audit son
 comprobaciones distintas del login Google real, que estas pruebas no realizan.
+
+### Núcleo de autorización y límite de activación
+
+El guard aplica políticas explícitas por handler: `query` para ambos roles y
+`write` solo para `admin`; una política desconocida se rechaza. El principal
+proviene del verificador y el rol del mapa server-side, nunca de headers o body.
+Solo el handler marcado y la ruta exacta `GET /health` se eximen. Los errores
+son 401/403 genéricos, sin detalles del token ni de la verificación.
+Las pruebas HTTP del núcleo usan handlers sintéticos bajo `test/` y el
+controlador health real; no publican nuevos endpoints de producción.
+El registro global y las políticas de negocio se activan en la siguiente unidad,
+junto con configuración CI y cobertura PostgreSQL autorizada. El núcleo aislado
+no acredita por sí solo que las APIs actuales estén protegidas.
