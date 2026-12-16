@@ -31,9 +31,9 @@ S8. ROOT verification and authority, verbatim: “Test-first through public HTTP
 “Local implementation is approved; remote code publication/protected labels/merge still require the applicable exact/native authority and verified guards—do not import192's closed outcome as this unit's proof.”
 
 ## Tasks
-T1 | S1,S7-S8 | parent: one issue/Project membership, clean registered worktree and explicit backend tracking | in_progress | issue197OPENlabels[]; Project itemPVTI_lAHOAEMR8s4BrZ68zhR7PIY; plancommit pending
-T2 | S1-S4,S7-S8 | parent inline capability context + HTTP tests/docs; Risk:item2(authentication/authorization) | pending | commit pending
-T3 | S5-S8 | parent inline browser config/shared transport + HTTP tests/docs/optional Compose contract; Risk:item2(CORS security policy) | pending | commit pending
+T1 | S1,S7-S8 | parent: one issue/Project membership, clean registered worktree and explicit backend tracking | done | d4942838af715c224d0729a1231458c6682e9fbc; issue197OPENlabels[]/Projectmembership/cleanregisteredWT observed
+T2 | S1-S4,S7-S8 | parent inline capability context + HTTP tests/docs; Risk:item2(authentication/authorization) | done | 112RED8failed;113GREENfocus8/full17017suites/linttypesbuild13contracts/cleanup0; commit pending
+T3 | S5-S8 | parent inline browser config/shared transport + HTTP tests/docs/optional Compose contract; Risk:item2(CORS security policy) | in_progress | browser parser/shared bootstrap HTTP RED tests next
 T4 | S1-S8 | parent focused/full/contracts/runtime/realPG + assess(item2) and own independent verifier, then parent reported-command spotcheck | pending | self/assessment/independent evidence pending
 T5 | S7-S8 | parent local work-unit freeze and Root evidence handoff; remote code/labels/PR/merge NOT part of authority | pending | source remains local
 
@@ -70,3 +70,9 @@ Disclose authored estimate before expanding a review unit, keep tests/docs with 
 L2. Root reviewed COMPLETE proposal2654, one captured source batch f29 integrated into currentmain5ccb; no additional discovery needed. No duplicate sweep per explicit ROOT instruction. Fresh statick88ADMIN/backend target/issues+blank-enabled/no matching forms or CONTRIBUTING; blank structured issue197 created ONCE/110EXIT0, exact body/title/readback OPEN labelsEMPTY. One Project9membership add/readback itemPVTI_lAHOAEMR8s4BrZ68zhR7PIY; Status absent, not inferred approved/Todo. Native/uncertain remote failures stop mutation, no permission probing.
 L3. Worktree111EXIT0 exact fetched currentmain5ccb, clean new feature branch registered .worktrees/auth-context-browser-transport. Root estimate disclosed before source: capabilities300–400 authored; transport350–500 cohesive authored, tests/docs together, advisory400/no golf. No generated changes planned. Background subagent policy OFF: independent parallel-background writer reason cannot be delivered, so default dependent execution is sequential inline; no writer by file count. A future actual context-backstop routing signal will be honored, not invented.
 L4. This document + explicit backend Engram mirror + visible Todo created BEFORE first implementation/test source write. No source/private env/credentials/system installations/Render/outbound AI auth/192amendment/187S9 repair. Scope is local validated work units; no remote-code delivery or protected metadata inferred from issue creation.
+
+L5. Tracking plancommitd4942838af715c224d0729a1231458c6682e9fbc73? actual72addedlines observed. T1DONE; T2starts8-rule publicHTTPcontextRED, existing SDK/fixtures/bootstrap/AuthConfig untouched. Parent work sequential inline because background writer policyOFF; full/independentverification follows ownRisk2 plan, no192proofinheritance.
+
+L6. Context112ACTUALHTTPRED8failed/8/6.722sEXIT1/cleanup0, no moduleload/setupfailure. Implementedminimumnewquerycontroller+guardPOST-admissionfreshfrozenprojection+docs; currentSDK/AuthConfig/helper/bootstrap untouched. Sourcechangesonlyallowedpaths. GREENfocused/full/contractsnext; no claimbeforeobserved.
+
+L7. Context113GREENEXIT0/50s: focus8PASS, full170/17suites16.753s, lint/types/Nestbuild and13PythoncontractsPASS; cleanup0/networkremoved/scratchremoved/no-v. SourcebehaviorexactS2/S3, existingS4verifier/AuthConfig/fixture/bootstrap untouched; docs/readme updatedwithinallowlist. T2DONEoutcomeandchecksobserved; T3startsnext, no independent/nativeapproval/runtimeGoogle/Renderclaims. Todo planreviewedmatchesactualwork, no source/codepublication.
