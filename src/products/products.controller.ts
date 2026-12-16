@@ -1,5 +1,6 @@
 import { BadRequestException, Body, Controller, Get, NotFoundException, Param, Patch, Post } from '@nestjs/common';
 
+import { RequiresAccess } from '../auth/access-policy';
 import { DatabaseService } from '../database/database.service';
 import type { Product, ProductChanges } from './product';
 
@@ -66,17 +67,20 @@ export class ProductsController {
   constructor(private readonly database: DatabaseService) {}
 
   @Post()
+  @RequiresAccess('write')
   async create(@Body() body: unknown): Promise<Product> {
     const changes = validateFields(validateObject(body), PRODUCT_FIELDS) as ProductInput;
     return this.database.createProduct(changes.name, changes.category);
   }
 
   @Get()
+  @RequiresAccess('query')
   async list(): Promise<{ products: Product[] }> {
     return { products: await this.database.listProducts() };
   }
 
   @Get(':id')
+  @RequiresAccess('query')
   async get(@Param('id') id: string): Promise<Product> {
     validateId(id);
     const product = await this.database.findProduct(id);
@@ -88,6 +92,7 @@ export class ProductsController {
   }
 
   @Patch(':id')
+  @RequiresAccess('write')
   async update(@Param('id') id: string, @Body() body: unknown): Promise<Product> {
     validateId(id);
     const changes = validateFields(validateObject(body), []);

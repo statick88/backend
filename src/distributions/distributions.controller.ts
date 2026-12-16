@@ -1,5 +1,6 @@
 import { BadRequestException, Body, Controller, Get, NotFoundException, Param, Patch, Post } from '@nestjs/common';
 
+import { RequiresAccess } from '../auth/access-policy';
 import { DatabaseService } from '../database/database.service';
 import { DISTRIBUTION_STATUSES, type Distribution, type DistributionStatus } from './distribution';
 
@@ -67,6 +68,7 @@ export class DistributionsController {
   constructor(private readonly database: DatabaseService) {}
 
   @Post()
+  @RequiresAccess('write')
   async create(@Body() body: unknown): Promise<Distribution> {
     const input = validateCreate(body);
     if ((await this.database.findOrder(input.orderId)) === undefined) {
@@ -77,11 +79,13 @@ export class DistributionsController {
   }
 
   @Get()
+  @RequiresAccess('query')
   async list(): Promise<{ distributions: Distribution[] }> {
     return { distributions: await this.database.listDistributions() };
   }
 
   @Get(':id')
+  @RequiresAccess('query')
   async get(@Param('id') id: string): Promise<Distribution> {
     validateId(id);
     const distribution = await this.database.findDistribution(id);
@@ -93,6 +97,7 @@ export class DistributionsController {
   }
 
   @Patch(':id')
+  @RequiresAccess('write')
   async update(@Param('id') id: string, @Body() body: unknown): Promise<Distribution> {
     validateId(id);
     const input = validateUpdate(body);

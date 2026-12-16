@@ -1,4 +1,8 @@
+import { Test } from '@nestjs/testing';
+
+import { AppModule } from '../src/app.module';
 import { resolveAuthConfig } from '../src/auth/auth.config';
+import { DatabaseService } from '../src/database/database.service';
 
 const errorMessage = 'Authentication configuration is required and must be valid';
 const audience = 'synthetic-client.apps.googleusercontent.com';
@@ -41,5 +45,19 @@ describe('Server-owned authentication configuration', () => {
       expect((error as Error).message).toBe(errorMessage);
       expect((error as Error & { cause?: unknown }).cause).toBeUndefined();
     }
+  });
+});
+
+describe('Actual root-module mandatory auth configuration', () => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it.each([
+    ['absent audience', { AUTH_AUTHORIZED_ACCOUNTS: accounts }],
+    ['malformed accounts', { GOOGLE_CLIENT_ID: audience, AUTH_AUTHORIZED_ACCOUNTS: 'SYNTHETIC_PRIVATE_CONFIG' }],
+  ])('fails startup with %s before an application can serve health', async (_name, environment) => {
+    jest.replaceProperty(process, 'env', { NODE_ENV: 'test', ...environment });
+    await expect(Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(DatabaseService).useValue({ isReady: () => Promise.resolve(true) }).compile())
+      .rejects.toThrow(errorMessage);
   });
 });

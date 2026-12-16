@@ -7,6 +7,7 @@ import { Pool } from 'pg';
 import request from 'supertest';
 
 import { AppModule } from '../src/app.module';
+import { withAuthFixture } from './helpers/auth-fixture';
 
 // Public, synthetic development configuration; never use ambient credentials.
 const databaseUrl = 'postgresql://postgres@database.invalid:5432/backend_test';
@@ -36,7 +37,7 @@ describe('Application configuration', () => {
 
   it('initializes the root application with valid configuration and serves health', async () => {
     jest.replaceProperty(process, 'env', { NODE_ENV: 'test', DATABASE_URL: databaseUrl });
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    const moduleRef = await withAuthFixture(Test.createTestingModule({ imports: [AppModule] })).compile();
     app = moduleRef.createNestApplication();
     await app.init();
 
@@ -65,7 +66,7 @@ describe('Application configuration', () => {
       return Promise.resolve({ rows: [] });
     });
     jest.replaceProperty(process, 'env', { NODE_ENV: 'test', DATABASE_URL: databaseUrl });
-    const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    const moduleRef = await withAuthFixture(Test.createTestingModule({ imports: [AppModule] })).compile();
     app = moduleRef.createNestApplication();
     await app.init();
 
@@ -83,7 +84,7 @@ describe('Application configuration', () => {
   ])('rejects %s required database configuration before opening a pool', async (_label, environment) => {
     jest.replaceProperty(process, 'env', environment);
 
-    await expect(Test.createTestingModule({ imports: [AppModule] }).compile())
+    await expect(withAuthFixture(Test.createTestingModule({ imports: [AppModule] })).compile())
       .rejects.toThrow('DATABASE_URL is required');
     expect(Pool).not.toHaveBeenCalled();
     expect(query).not.toHaveBeenCalled();

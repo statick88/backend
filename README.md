@@ -6,13 +6,49 @@ This repository provides the NestJS backend. It exposes `GET /health`, which ret
 {"status":"ok"}
 ```
 
-It has no API wiring between applications, authentication, or versioned migrations. Its local Compose environment includes PostgreSQL for connection, readiness behavior, and persistent product, order, and distribution schemas. See the [C4 architecture](docs/architecture/README.md) for system boundaries, container responsibilities, and implemented versus planned relationships.
+Business APIs require Google-verified, explicitly authorized accounts under issue #192. There is no cross-application API wiring or versioned migration mechanism. Its local Compose environment includes PostgreSQL for connection, readiness behavior, and persistent product, order, and distribution schemas. See the [C4 architecture](docs/architecture/README.md) for system boundaries, container responsibilities, and implemented versus planned relationships.
 
 ## Startup and module organization
 
 `src/main.ts` bootstraps the root `AppModule`, which composes the health, product, order, and distribution controllers.
 
 The service resolves `PORT` from the environment. When `PORT` is absent, it starts on port `3000`. This fallback is intentional and is covered by tests, so a missing optional port configuration remains visible in the documented startup behavior without requiring a `.env` file or exposing a secret.
+
+## Incoming API access
+
+Set `GOOGLE_CLIENT_ID` (required Google OAuth audience) and
+`AUTH_AUTHORIZED_ACCOUNTS` (required nonempty JSON object mapping stable Google
+`sub` identifiers to `admin` or `collaborator`) manually before startup or any
+Compose command below. Do not commit account values or tokens. There are no
+synthetic runtime defaults, implicit domains, open registration or client-owned roles.
+
+The default verifier is the official Google SDK. Requests use
+`Authorization: Bearer <Google ID token>`; signature, issuer, audience and time
+validation precede the server-owned account/role policy. Missing or invalid
+identity returns exactly `{"message":"Unauthorized","statusCode":401}`;
+unlisted accounts, disallowed writes and missing handler policies return
+`{"message":"Forbidden","statusCode":403}`. No token, claims or upstream cause
+is returned.
+
+| Effect on existing APIs | Admin | Collaborator | Anonymous |
+| --- | --- | --- | --- |
+| Products/orders/distributions collection and by-ID queries | Allow | Allow | Deny |
+| Existing creates, product updates and distribution transitions | Allow | Deny | Deny |
+| Exact `GET /health` | Public | Public | Public |
+
+Policies are explicit per handler, not inferred from HTTP verbs. The existing
+business responses below apply to authorized requests; input-validation
+`400/404` contracts remain unchanged after authorization.
+Only `GET /health` is public: with valid startup configuration it returns
+`200 {"status":"ok"}` or DB-readiness `503 {"status":"unavailable"}`.
+Absent/invalid auth configuration stops boot with
+`Authentication configuration is required and must be valid`; no health
+response can be served before successful boot.
+
+This protects incoming backend routes only. It introduces no outgoing AI
+headers, service identity, frontend login implementation or Render deployment.
+Historical #49/#87 documents remain historical analyses; see
+[the later scope](docs/authentication-strategy.md#alcance-posterior-aprobado-192).
 
 ## Product catalog API
 
@@ -137,7 +173,32 @@ docker compose -f compose.yaml up -d --build
 
 ## Standalone backend development
 
-The standalone backend Compose file remains the primary pull-request coverage and can be used without private sibling checkouts. It mounts only `./src` read-only at `/app/src`; dependencies come from the image built from the committed lockfile.
+The standalone backend Compose file remains the primary pull-request coverage and can be used without private sibling checkouts.
+
+For isolated checks only, explicitly select the public synthetic configuration:
+
+```bash
+export GOOGLE_CLIENT_ID=synthetic-client.apps.googleusercontent.com
+export AUTH_AUTHORIZED_ACCOUNTS='{"synthetic-admin":"admin","synthetic-collaborator":"collaborator"}'
+```
+
+These values are fixtures, not production accounts. The ordinary image still
+uses real Google verification and does not accept the smoke's fake credentials.
+The real-PG smoke explicitly selects `compose.auth-smoke.yaml`, the existing
+check image and a bootstrap under `test/` that overrides **only** the verifier.
+The real config parser, global guard, role policy and PostgreSQL stay active.
+No production image/entrypoint selects that bootstrap; no bypass flag exists.
+
+```bash
+COMPOSE_DISABLE_ENV_FILE=1 npm run test:products:postgres
+```
+
+The smoke bounds startup readiness with a 180-second wait. It preserves
+authorized success/body/state and `400/404` immutability
+checks, then proves all five collaborator writes return `403` without changing
+any of the three collections. Identity injection proves authorization and real
+persistence behavior, not a real Google login. Use an owned isolated project;
+never point this smoke at production data or delete persistent volumes. It mounts only `./src` read-only at `/app/src`; dependencies come from the image built from the committed lockfile.
 
 ```bash
 COMPOSE_DISABLE_ENV_FILE=1 docker compose -f compose.yaml config --quiet

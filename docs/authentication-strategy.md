@@ -63,8 +63,10 @@ autoriza Google y cuentas explícitamente aprobadas: administradores modifican,
 colaboradores consultan y solo `GET /health` permanece público. No modifica
 retroactivamente el alcance documental de #49/#87.
 
-La primera unidad incorpora configuración y el adaptador de verificación; no
-activa por sí sola un guard global ni acredita un despliegue protegido.
+La primera unidad incorporó configuración y el adaptador de verificación sin
+activar el guard. La unidad de integración registra el guard global y las
+políticas explícitas de negocio junto con su cobertura CI/PostgreSQL; el código
+no acredita por sí solo un despliegue protegido.
 
 | Nombre de configuración | Contrato server-side |
 | --- | --- |
@@ -102,6 +104,9 @@ Solo el handler marcado y la ruta exacta `GET /health` se eximen. Los errores
 son 401/403 genéricos, sin detalles del token ni de la verificación.
 Las pruebas HTTP del núcleo usan handlers sintéticos bajo `test/` y el
 controlador health real; no publican nuevos endpoints de producción.
-El registro global y las políticas de negocio se activan en la siguiente unidad,
-junto con configuración CI y cobertura PostgreSQL autorizada. El núcleo aislado
-no acredita por sí solo que las APIs actuales estén protegidas.
+El registro global y las políticas de negocio se integran junto con la
+configuración CI y cobertura PostgreSQL autorizada. El smoke usa un bootstrap
+solo del target check, sustituye únicamente el verificador y conserva config,
+guard, política y DB reales. El runtime normal no incluye ese archivo ni acepta
+identidades sintéticas. El estado verificado y la publicación se registran por
+separado; ninguna prueba inyectada acredita login Google real.
