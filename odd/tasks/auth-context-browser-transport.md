@@ -32,9 +32,9 @@ S8. ROOT verification and authority, verbatim: “Test-first through public HTTP
 
 ## Tasks
 T1 | S1,S7-S8 | parent: one issue/Project membership, clean registered worktree and explicit backend tracking | done | d4942838af715c224d0729a1231458c6682e9fbc; issue197OPENlabels[]/Projectmembership/cleanregisteredWT observed
-T2 | S1-S4,S7-S8 | parent inline capability context + HTTP tests/docs; Risk:item2(authentication/authorization) | done | 112RED8failed;113GREENfocus8/full17017suites/linttypesbuild13contracts/cleanup0; commit pending
-T3 | S5-S8 | parent inline browser config/shared transport + HTTP tests/docs/optional Compose contract; Risk:item2(CORS security policy) | in_progress | browser parser/shared bootstrap HTTP RED tests next
-T4 | S1-S8 | parent focused/full/contracts/runtime/realPG + assess(item2) and own independent verifier, then parent reported-command spotcheck | pending | self/assessment/independent evidence pending
+T2 | S1-S4,S7-S8 | parent inline capability context + HTTP tests/docs; Risk:item2(authentication/authorization) | done | 112RED8failed;e929c4355f0eec6b0b1dbc43116ab7421c620357;112RED8/113GREENfocus8/full17017suites+13contracts/cleanup0
+T3 | S5-S8 | parent inline browser config/shared transport + HTTP tests/docs/optional Compose contract; Risk:item2(CORS security policy) | done | 114RED31failed4pass35/Compose1error;115GREENfocus43/full20519suites/14contracts/cleanup0; commit pending
+T4 | S1-S8 | parent focused/full/contracts/runtime/realPG + assess(item2) and own independent verifier, then parent reported-command spotcheck | in_progress | self115GREEN205/14; runtime/PG/assessment/ownindependent/parentspot pending
 T5 | S7-S8 | parent local work-unit freeze and Root evidence handoff; remote code/labels/PR/merge NOT part of authority | pending | source remains local
 
 ## Log
@@ -76,3 +76,9 @@ L5. Tracking plancommitd4942838af715c224d0729a1231458c6682e9fbc73? actual72added
 L6. Context112ACTUALHTTPRED8failed/8/6.722sEXIT1/cleanup0, no moduleload/setupfailure. Implementedminimumnewquerycontroller+guardPOST-admissionfreshfrozenprojection+docs; currentSDK/AuthConfig/helper/bootstrap untouched. Sourcechangesonlyallowedpaths. GREENfocused/full/contractsnext; no claimbeforeobserved.
 
 L7. Context113GREENEXIT0/50s: focus8PASS, full170/17suites16.753s, lint/types/Nestbuild and13PythoncontractsPASS; cleanup0/networkremoved/scratchremoved/no-v. SourcebehaviorexactS2/S3, existingS4verifier/AuthConfig/fixture/bootstrap untouched; docs/readme updatedwithinallowlist. T2DONEoutcomeandchecksobserved; T3startsnext, no independent/nativeapproval/runtimeGoogle/Renderclaims. Todo planreviewedmatchesactualwork, no source/codepublication.
+
+L8. ContextcohesiveLOCALcommit e929c4355f0eec6b0b1dbc43116ab7421c620357 actual208authored/9files belowforecastwithoutgolf. T3publicparser/sharedactualHTTPtests written, newmoduleBOUNDARYSTUBS(noCORS/configbehavior) allowmeaningfulREDnotmoduleloaderrors. OptionalComposecontractaddedtestfirst; existinghelpersunchangedexceptallowedcontractparameter. NoComposeforwardbeforeRED. Attemptedunnecessaryexacteditreturnedno-match/nochange; inspectedexistinglinealreadyvalidescapednewline, no syntaxfailure/testevidenceinvented. Todo reviewedT3inprogress/T4T5pending.
+
+L9. Browser114actualRED31failed4passed/35Jest2suites4.233s, functionalpreflight/header/body/configerrors(no modulefailure); separateCompose7tests1missingoptionalpassERROR/6PASS; cleanup0. ImplementedvalidatedcanonicalexactJSONorigins/sanitizederror, sharedstandardNestCORSsetupbeforeguards(no guardOPTIONSexemption), mainvalidatesBEFORENestcreation/listen, ComposeBAREnameonlypassthrough(no defaults/values/env_file/CIsecret). CurrentSDK/bootstrap/package/database untouched. GREENnext; no claimbeforeobserved.
+
+L10. Browser115GREENEXIT0/32s: focused43/3suitesPASS, full205/19suites9.587s, lint/types/Nestbuild14PythoncontractsPASS/cleanup0. StandardCORSallnamedpublicHTTPcasespassed, canonicalJSONvalidationandoptionalComposebare-nameforwardverified. Sharedsetupimportedbyactualmain/tests, no guardOPTIONSbypass. Docs/readmeupdatedinsideallowlistafterfunctionalcode(no executablechangeswhilecheckran). T3DONEchecksobserved, T4startsownruntime/realPG/read-onlyASSESSRisk2/independent—notnativeapprovalor192proof. No cookies/expiry/sdk/helper/CI/package/DBchanges.

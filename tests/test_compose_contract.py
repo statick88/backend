@@ -11,12 +11,17 @@ REPOSITORY = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = REPOSITORY / "compose.yaml"
 
 
-def compose_config(project_name: str, *, backend_port: str | None = None, auth_smoke: bool = False) -> dict:
+def compose_config(project_name: str, *, backend_port: str | None = None, auth_smoke: bool = False,
+                   browser_origins: str | None = None) -> dict:
     environment = os.environ | {
         "COMPOSE_DISABLE_ENV_FILE": "1",
         "GOOGLE_CLIENT_ID": "synthetic-client.apps.googleusercontent.com",
         "AUTH_AUTHORIZED_ACCOUNTS": '{"synthetic-admin":"admin","synthetic-collaborator":"collaborator"}',
     }
+    if browser_origins is None:
+        environment.pop("BROWSER_ALLOWED_ORIGINS", None)
+    else:
+        environment["BROWSER_ALLOWED_ORIGINS"] = browser_origins
     if backend_port is None:
         environment.pop("BACKEND_PORT", None)
     else:
@@ -108,6 +113,15 @@ class ComposeContractTests(unittest.TestCase):
         development = (REPOSITORY / "Dockerfile").read_text().split("FROM deps AS development", 1)[1]
         self.assertNotIn("COPY test", development)
         self.assertNotIn("AUTH_BYPASS", bootstrap)
+
+    def test_browser_origins_are_optional_name_only_passthrough(self) -> None:
+        absent = compose_config("browser-origins-absent")["services"]["backend"]["environment"]
+        self.assertIsNone(absent.get("BROWSER_ALLOWED_ORIGINS"))
+        origins = '["https://ui.example.test"]'
+        present = compose_config("browser-origins-present", browser_origins=origins)
+        self.assertEqual(present["services"]["backend"]["environment"]["BROWSER_ALLOWED_ORIGINS"], origins)
+        self.assertEqual(present["services"]["backend-check"].get("environment", {}), {})
+        self.assertIn("      BROWSER_ALLOWED_ORIGINS:\n", COMPOSE_FILE.read_text())
 
     def test_explicit_project_names_are_retained(self) -> None:
         config = compose_config("backend-contract-worktree")
