@@ -110,3 +110,19 @@ solo del target check, sustituye únicamente el verificador y conserva config,
 guard, política y DB reales. El runtime normal no incluye ese archivo ni acepta
 identidades sintéticas. El estado verificado y la publicación se registran por
 separado; ninguna prueba inyectada acredita login Google real.
+
+### Contexto autenticado de capacidades (backend197, unidad aditiva)
+
+`GET /api/auth/context` usa el mismo SDK, allowlist y guard global, con política
+explícita query. Devuelve solo `{"capabilities":["query","write"]}` para admin
+o `{"capabilities":["query"]}` para colaborador, con orden estable y
+`Cache-Control: no-store`. No devuelve identidad, rol, claims, tokens ni
+expiración. La proyección del servidor es inmutable y exclusiva de la petición;
+no hay caché del último principal ni segunda verificación.
+
+La petición no consulta ni modifica negocio/DB. El proveedor DB y su ciclo de
+arranque siguen existiendo. Las envolturas401/403, el retorno string del
+verificador y el bootstrap que sustituye solo el verificador se conservan.
+Consultar productos o probar una escritura no acredita admisión. Véase el
+[contrato de contexto](auth-context.md). No implica login Google real, sesión
+persistente ni despliegue, y no reabre backend192.

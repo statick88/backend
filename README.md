@@ -33,6 +33,7 @@ is returned.
 | Effect on existing APIs | Admin | Collaborator | Anonymous |
 | --- | --- | --- | --- |
 | Products/orders/distributions collection and by-ID queries | Allow | Allow | Deny |
+| [`GET /api/auth/context`](docs/auth-context.md), capabilities without business/DB calls | Allow | Allow | Deny |
 | Existing creates, product updates and distribution transitions | Allow | Deny | Deny |
 | Exact `GET /health` | Public | Public | Public |
 
