@@ -20,6 +20,7 @@ services:
       DATABASE_URL: postgresql://postgres@postgres:5432/backend
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?GOOGLE_CLIENT_ID is required}
       AUTH_AUTHORIZED_ACCOUNTS: ${AUTH_AUTHORIZED_ACCOUNTS:?AUTH_AUTHORIZED_ACCOUNTS is required}
+      BROWSER_ALLOWED_ORIGINS:
     depends_on:
       postgres:
         condition: service_healthy

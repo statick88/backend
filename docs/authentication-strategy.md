@@ -110,3 +110,41 @@ solo del target check, sustituye únicamente el verificador y conserva config,
 guard, política y DB reales. El runtime normal no incluye ese archivo ni acepta
 identidades sintéticas. El estado verificado y la publicación se registran por
 separado; ninguna prueba inyectada acredita login Google real.
+
+### Contexto autenticado de capacidades (backend197, unidad aditiva)
+
+`GET /api/auth/context` usa el mismo SDK, allowlist y guard global, con política
+explícita query. Devuelve solo `{"capabilities":["query","write"]}` para admin
+o `{"capabilities":["query"]}` para colaborador, con orden estable y
+`Cache-Control: no-store`. No devuelve identidad, rol, claims, tokens ni
+expiración. La proyección del servidor es inmutable y exclusiva de la petición;
+no hay caché del último principal ni segunda verificación.
+
+La petición no consulta ni modifica negocio/DB. El proveedor DB y su ciclo de
+arranque siguen existiendo. Las envolturas401/403, el retorno string del
+verificador y el bootstrap que sustituye solo el verificador se conservan.
+Consultar productos o probar una escritura no acredita admisión. Véase el
+[contrato de contexto](auth-context.md). No implica login Google real, sesión
+persistente ni despliegue, y no reabre backend192.
+
+### Transporte de navegador opcional por origen exacto
+
+`BROWSER_ALLOWED_ORIGINS` es un array JSON explícito de orígenes canónicos
+esquema/host/puerto; ausente o `[]` desactiva CORS. Configuración inválida
+detiene el arranque con `Browser origin configuration is invalid`, sin valor
+ni cause original. No admite wildcard, null, userinfo, path, query, fragment
+ni previews inferidos. Compose solo pasa el nombre opcional, sin default.
+
+El setup HTTP compartido por main y tests permite origen exacto/Vary:Origin,
+GET/POST/PATCH y Authorization/Content-Type, sin credenciales de cookies. El
+preflight vacío se resuelve antes de los guards sin verificador ni negocio/DB:
+es metadata de transporte, no autenticación. No existe exención OPTIONS
+universal en AccessGuard. Las peticiones reales mantienen Bearer y policy;
+los401/403 de origen admitido son legibles. Rechazar una concesión CORS no
+implica un403 universal. Solo health es público como dato de aplicación.
+
+API base, orígenes reales y client-ID son configuración humana pública posterior,
+no valores inventados ni bloqueo para estas pruebas sintéticas. CORS no crea un
+proxy, una sesión ni un despliegue. El bootstrap PG que sustituye únicamente el
+verificador queda intacto; las pruebas CORS usan el setup del runtime normal.
+Véase el [contrato aditivo](auth-context.md).

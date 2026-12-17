@@ -4,8 +4,9 @@ import { Reflector } from '@nestjs/core';
 import { ACCESS_EFFECT, PUBLIC_HEALTH, type AccessEffect } from './access-policy';
 import { AUTH_CONFIG, type AuthConfig } from './auth.config';
 import { GoogleTokenVerifier } from './google-token.verifier';
+import { createAuthContext, type AuthContextRequest } from './auth-context';
 
-interface AccessRequest {
+interface AccessRequest extends AuthContextRequest {
   method: string;
   path: string;
   headers: { authorization?: unknown };
@@ -47,6 +48,7 @@ export class AccessGuard implements CanActivate {
     }
     const effect = this.reflector.get<AccessEffect>(ACCESS_EFFECT, handler);
     if (effect === 'query' || (effect === 'write' && role === 'admin')) {
+      request.authContext = createAuthContext(role);
       return true;
     }
 

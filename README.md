@@ -33,6 +33,7 @@ is returned.
 | Effect on existing APIs | Admin | Collaborator | Anonymous |
 | --- | --- | --- | --- |
 | Products/orders/distributions collection and by-ID queries | Allow | Allow | Deny |
+| [`GET /api/auth/context`](docs/auth-context.md), capabilities without business/DB calls | Allow | Allow | Deny |
 | Existing creates, product updates and distribution transitions | Allow | Deny | Deny |
 | Exact `GET /health` | Public | Public | Public |
 
@@ -87,6 +88,23 @@ The distribution API is available under `/api/distributions` and persists distri
 | `PATCH` | `/api/distributions/:id` | `200` with the updated distribution |
 
 A distribution has a server-generated UUID `id`, a required existing order UUID `orderId`, and a `status` of `pending`, `in_transit`, or `delivered`. Creation always starts at `pending`; status can only move from `pending` to `in_transit` and then to `delivered`. Invalid JSON; missing or unsupported fields; non-UUID identifiers; invalid statuses; and backward, same-state, or skipped transitions return `400`. Missing orders and distributions return `404`. Distributions reference orders through a PostgreSQL foreign key. There are no addresses, carriers, tracking codes, locations, dates, recipients, routes, costs, stock, payments, or delete operations. See [the distribution contract](docs/distribution-contract.md) for details.
+
+## Optional browser transport
+
+For a separately hosted browser frontend, set `BROWSER_ALLOWED_ORIGINS` to an
+explicit JSON array of canonical exact origins. Absence or `[]` disables CORS;
+invalid supplied configuration stops startup with a sanitized error. Compose
+forwards only the optional name, without defaults or production origin values.
+See [the capability context and browser contract](docs/auth-context.md).
+
+Configured preflight exchanges transport metadata, not public business data or
+account admission. Actual requests retain Bearer/allowlist/policy enforcement.
+Only GET/POST/PATCH and Authorization/Content-Type are advertised, with exact
+origin/Vary:Origin and no cookie-credentials grant. Allowed-origin 401/403 remain
+readable; rejected origins/methods/headers receive no usable browser grant.
+CORS does not supply an API base URL or a same-origin proxy. Real origin/client-ID
+deployment values remain human-owned public configuration; no Render deployment
+or live Google-login claim is made here.
 
 ## Team stack: three sibling repositories
 
